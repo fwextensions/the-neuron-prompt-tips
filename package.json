@@ -1,0 +1,16 @@
+{
+	"name": "the-neuron-prompt-tips",
+	"version": "1.0.0",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"scrape": "node scripts/scrape-tips.js"
+	},
+	"dependencies": {
+		"cheerio": "^1.0.0",
+		"turndown": "^7.2.0"
+	},
+	"engines": {
+		"node": ">=18"
+	}
+}

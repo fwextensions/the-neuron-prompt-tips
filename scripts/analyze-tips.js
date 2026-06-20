@@ -513,34 +513,39 @@ const main = async () => {
 
 	for (const fileName of selectedFileNames) {
 		const filePath = path.join(options.tipsDir, fileName);
-		const content = await fs.readFile(filePath, "utf8");
 
-		if (!options.force && hasAnalysisFrontmatter(content)) {
-			console.log(`skip analyzed: ${filePath}`);
-			continue;
+		try {
+			const content = await fs.readFile(filePath, "utf8");
+
+			if (!options.force && hasAnalysisFrontmatter(content)) {
+				console.log(`skip analyzed: ${filePath}`);
+				continue;
+			}
+
+			const { markdown } = splitFrontmatter(content);
+			const rawAnalysis = await analyzeTip({
+				provider,
+				apiKey,
+				apiUrl,
+				model: options.model,
+				rubric,
+				fileName,
+				markdown,
+			});
+			const analysis = normalizeAnalysis(rawAnalysis);
+
+			if (options.dryRun) {
+				console.log(formatAnalysisForDisplay(filePath, analysis));
+				continue;
+			}
+
+			const nextContent = upsertAnalysisFrontmatter(content, analysis);
+
+			await fs.writeFile(filePath, nextContent, "utf8");
+			console.log(`analyzed: ${filePath}`);
+		} catch (error) {
+			console.error(`error: ${filePath}: ${error.message}`);
 		}
-
-		const { markdown } = splitFrontmatter(content);
-		const rawAnalysis = await analyzeTip({
-			provider,
-			apiKey,
-			apiUrl,
-			model: options.model,
-			rubric,
-			fileName,
-			markdown,
-		});
-		const analysis = normalizeAnalysis(rawAnalysis);
-
-		if (options.dryRun) {
-			console.log(formatAnalysisForDisplay(filePath, analysis));
-			continue;
-		}
-
-		const nextContent = upsertAnalysisFrontmatter(content, analysis);
-
-		await fs.writeFile(filePath, nextContent, "utf8");
-		console.log(`analyzed: ${filePath}`);
 	}
 };
 

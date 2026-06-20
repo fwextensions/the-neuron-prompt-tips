@@ -71,7 +71,7 @@ h3 {
 
 h1 {
 	font-size: clamp(2.75rem, 8vw, 6.5rem);
-	letter-spacing: -0.08em;
+	letter-spacing: -4%;
 }
 
 .hero-copy {

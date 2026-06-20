@@ -1,12 +1,58 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 
+const loadEnvFile = async (filePath) => {
+	try {
+		const content = await fs.readFile(filePath, "utf8");
+		for (const line of content.replace(/\r\n/g, "\n").split("\n")) {
+			const trimmed = line.trim();
+			if (!trimmed || trimmed.startsWith("#")) {
+				continue;
+			}
+			const equalsIndex = trimmed.indexOf("=");
+			if (equalsIndex === -1) {
+				continue;
+			}
+			const key = trimmed.slice(0, equalsIndex).trim();
+			const value = trimmed.slice(equalsIndex + 1).trim().replace(/^["']|["']$/g, "");
+			if (!(key in process.env)) {
+				process.env[key] = value;
+			}
+		}
+	} catch {
+		// .env file is optional
+	}
+};
+
+await loadEnvFile(path.join(process.cwd(), ".env"));
+
 const DEFAULT_TIPS_DIR = "tips";
 const DEFAULT_RUBRIC_FILE = "prompts/tip-analysis-rubric.md";
 const DEFAULT_SAMPLE_PER_MONTH = 4;
-const DEFAULT_API_URL = process.env.OPENAI_API_URL
+const DEFAULT_OPENAI_API_URL = process.env.OPENAI_API_URL
 	?? (process.env.OPENAI_BASE_URL ? `${process.env.OPENAI_BASE_URL.replace(/\/$/, "")}/chat/completions` : "https://api.openai.com/v1/chat/completions");
-const DEFAULT_MODEL = process.env.AI_MODEL ?? process.env.OPENAI_MODEL ?? "gpt-4o-mini";
+const DEFAULT_GEMINI_API_URL = "https://generativelanguage.googleapis.com/v1beta";
+const DEFAULT_MODEL = process.env.AI_MODEL ?? process.env.OPENAI_MODEL ?? process.env.GEMINI_MODEL ?? "gpt-5.4-mini";
+
+const isGeminiModel = (model) => model.toLowerCase().startsWith("gemini");
+const detectProvider = (model, explicit) => {
+	if (explicit) {
+		return explicit;
+	}
+	return isGeminiModel(model) ? "gemini" : "openai";
+};
+const resolveApiUrl = (provider, apiUrl) => {
+	if (apiUrl) {
+		return apiUrl;
+	}
+	return provider === "gemini" ? DEFAULT_GEMINI_API_URL : DEFAULT_OPENAI_API_URL;
+};
+const resolveApiKeyEnv = (provider) => {
+	if (provider === "gemini") {
+		return process.env.GEMINI_API_KEY ? "GEMINI_API_KEY" : "GOOGLE_API_KEY";
+	}
+	return "OPENAI_API_KEY";
+};
 
 const PROBLEM_TAGS = new Set([
 	"output_quality",
@@ -55,8 +101,9 @@ const parseArgs = (argv) => {
 		samplePerMonth: DEFAULT_SAMPLE_PER_MONTH,
 		months: undefined,
 		model: DEFAULT_MODEL,
-		apiUrl: DEFAULT_API_URL,
-		apiKeyEnv: "OPENAI_API_KEY",
+		provider: undefined,
+		apiUrl: undefined,
+		apiKeyEnv: undefined,
 		dryRun: false,
 		force: false,
 		limit: undefined,
@@ -80,6 +127,9 @@ const parseArgs = (argv) => {
 			index += 1;
 		} else if (arg === "--model") {
 			options.model = requireValue(arg, next);
+			index += 1;
+		} else if (arg === "--provider") {
+			options.provider = requireValue(arg, next);
 			index += 1;
 		} else if (arg === "--api-url") {
 			options.apiUrl = requireValue(arg, next);
@@ -144,12 +194,10 @@ const selectMonthlySamples = (fileNames, samplePerMonth) => {
 			return monthFileNames;
 		}
 
-		if (samplePerMonth === 1) {
-			return [monthFileNames[Math.floor(monthFileNames.length / 2)]];
-		}
+		const selectedIndexes = Array.from({ length: samplePerMonth }, (_, index) => index * 2)
+			.filter((idx) => idx < monthFileNames.length);
 
-		const selectedIndexes = new Set(Array.from({ length: samplePerMonth }, (_, index) => Math.round(index * (monthFileNames.length - 1) / (samplePerMonth - 1))));
-		return Array.from(selectedIndexes).map((index) => monthFileNames[index]);
+		return selectedIndexes.map((index) => monthFileNames[index]);
 	});
 };
 
@@ -178,9 +226,28 @@ const splitFrontmatter = (content) => {
 	};
 };
 
+const ANALYSIS_KEYS = new Set([
+	"problem_tags",
+	"technique_tags",
+	"artifact_type",
+	"agency_level",
+	"verification_level",
+	"context_strategy",
+	"tool_model_specificity",
+	"risk_governance",
+	"domains",
+	"summary",
+	"evidence",
+]);
+
+const isAnalysisKey = (line) => {
+	const keyMatch = line.match(/^([a-z_]+):/);
+	return keyMatch ? ANALYSIS_KEYS.has(keyMatch[1]) : false;
+};
+
 const hasAnalysisFrontmatter = (content) => splitFrontmatter(content).frontmatter
 	.split("\n")
-	.some((line) => line.startsWith("analysis_"));
+	.some(isAnalysisKey);
 
 const removeAnalysisFrontmatter = (frontmatter) => {
 	const lines = frontmatter.split("\n");
@@ -189,7 +256,7 @@ const removeAnalysisFrontmatter = (frontmatter) => {
 	for (let index = 0; index < lines.length; index += 1) {
 		const line = lines[index];
 
-		if (line.startsWith("analysis_")) {
+		if (isAnalysisKey(line)) {
 			while (index + 1 < lines.length && lines[index + 1].startsWith("  - ")) {
 				index += 1;
 			}
@@ -222,22 +289,17 @@ const serializeFrontmatterField = ([key, value]) => {
 };
 
 const serializeAnalysisFrontmatter = (analysis) => [
-	["analysis_schema_version", 1],
-	["analysis_analyzed_at", new Date().toISOString()],
-	["analysis_model", analysis.model],
-	["analysis_primary_problem", analysis.primary_problem],
-	["analysis_problem_tags", analysis.problem_tags],
-	["analysis_primary_technique", analysis.primary_technique],
-	["analysis_technique_tags", analysis.technique_tags],
-	["analysis_artifact_type", analysis.artifact_type],
-	["analysis_agency_level", analysis.agency_level],
-	["analysis_verification_level", analysis.verification_level],
-	["analysis_context_strategy", analysis.context_strategy],
-	["analysis_tool_model_specificity", analysis.tool_model_specificity],
-	["analysis_risk_governance", analysis.risk_governance],
-	["analysis_domains", analysis.domains],
-	["analysis_summary", analysis.summary],
-	["analysis_evidence", analysis.evidence],
+	["problem_tags", analysis.problem_tags],
+	["technique_tags", analysis.technique_tags],
+	["artifact_type", analysis.artifact_type],
+	["agency_level", analysis.agency_level],
+	["verification_level", analysis.verification_level],
+	["context_strategy", analysis.context_strategy],
+	["tool_model_specificity", analysis.tool_model_specificity],
+	["risk_governance", analysis.risk_governance],
+	["domains", analysis.domains],
+	["summary", analysis.summary],
+	["evidence", analysis.evidence],
 ].map(serializeFrontmatterField).join("\n");
 
 const upsertAnalysisFrontmatter = (content, analysis) => {
@@ -251,7 +313,15 @@ const upsertAnalysisFrontmatter = (content, analysis) => {
 
 const buildUserPrompt = (fileName, markdown) => `Analyze this prompt tip.\n\nFile: ${fileName}\n\nTip markdown:\n<<<TIP\n${markdown.trim()}\nTIP>>>`;
 
-const analyzeTip = async ({ apiKey, apiUrl, model, rubric, fileName, markdown }) => {
+const analyzeTip = async ({ provider, apiKey, apiUrl, model, rubric, fileName, markdown }) => {
+	if (provider === "gemini") {
+		return analyzeTipGemini({ apiKey, apiUrl, model, rubric, fileName, markdown });
+	}
+
+	return analyzeTipOpenAI({ apiKey, apiUrl, model, rubric, fileName, markdown });
+};
+
+const analyzeTipOpenAI = async ({ apiKey, apiUrl, model, rubric, fileName, markdown }) => {
 	const response = await fetch(apiUrl, {
 		method: "POST",
 		headers: {
@@ -283,6 +353,44 @@ const analyzeTip = async ({ apiKey, apiUrl, model, rubric, fileName, markdown })
 
 	const payload = await response.json();
 	const content = payload.choices?.[0]?.message?.content;
+
+	if (!content) {
+		throw new Error(`Analysis response did not include content for ${fileName}`);
+	}
+
+	return parseJsonContent(content);
+};
+
+const analyzeTipGemini = async ({ apiKey, apiUrl, model, rubric, fileName, markdown }) => {
+	const url = `${apiUrl}/models/${model}:generateContent?key=${apiKey}`;
+	const response = await fetch(url, {
+		method: "POST",
+		headers: {
+			"Content-Type": "application/json",
+		},
+		body: JSON.stringify({
+			systemInstruction: {
+				parts: [{ text: rubric }],
+			},
+			contents: [
+				{
+					role: "user",
+					parts: [{ text: buildUserPrompt(fileName, markdown) }],
+				},
+			],
+			generationConfig: {
+				temperature: 0,
+				responseMimeType: "application/json",
+			},
+		}),
+	});
+
+	if (!response.ok) {
+		throw new Error(`Analysis request failed for ${fileName}: ${response.status} ${await response.text()}`);
+	}
+
+	const payload = await response.json();
+	const content = payload.candidates?.[0]?.content?.parts?.[0]?.text;
 
 	if (!content) {
 		throw new Error(`Analysis response did not include content for ${fileName}`);
@@ -352,30 +460,17 @@ const normalizeScore = (value, fieldName) => {
 	return score;
 };
 
-const normalizeAnalysis = (rawAnalysis, model) => {
+const normalizeAnalysis = (rawAnalysis) => {
 	const problemTags = normalizeTags(rawAnalysis.problem_tags, PROBLEM_TAGS, "problem_tags");
 	const techniqueTags = normalizeTags(rawAnalysis.technique_tags, TECHNIQUE_TAGS, "technique_tags");
-	const primaryProblem = normalizeLabel(rawAnalysis.primary_problem);
-	const primaryTechnique = normalizeLabel(rawAnalysis.primary_technique);
 	const artifactType = normalizeLabel(rawAnalysis.artifact_type);
-
-	if (!problemTags.includes(primaryProblem)) {
-		throw new Error("primary_problem must be included in problem_tags");
-	}
-
-	if (!techniqueTags.includes(primaryTechnique)) {
-		throw new Error("primary_technique must be included in technique_tags");
-	}
 
 	if (!ARTIFACT_TYPES.has(artifactType)) {
 		throw new Error(`artifact_type is invalid: ${artifactType}`);
 	}
 
 	return {
-		model,
-		primary_problem: primaryProblem,
 		problem_tags: problemTags,
-		primary_technique: primaryTechnique,
 		technique_tags: techniqueTags,
 		artifact_type: artifactType,
 		agency_level: normalizeScore(rawAnalysis.agency_level, "agency_level"),
@@ -398,21 +493,20 @@ const main = async () => {
 	const selectedFileNames = selectMonthlySamples(fileNames, options.samplePerMonth)
 		.slice(0, options.limit ?? undefined);
 
-	if (options.dryRun) {
-		console.log(`dry run: selected ${selectedFileNames.length} files`);
-		for (const fileName of selectedFileNames) {
-			console.log(path.join(options.tipsDir, fileName));
-		}
-		return;
-	}
-
-	const apiKey = process.env[options.apiKeyEnv];
+	const provider = detectProvider(options.model, options.provider);
+	const apiUrl = resolveApiUrl(provider, options.apiUrl);
+	const apiKeyEnv = options.apiKeyEnv ?? resolveApiKeyEnv(provider);
+	const apiKey = process.env[apiKeyEnv];
 
 	if (!apiKey) {
-		throw new Error(`Missing API key. Set ${options.apiKeyEnv}, pass --api-key-env, or run --dry-run.`);
+		throw new Error(`Missing API key. Set ${apiKeyEnv} or pass --api-key-env.`);
 	}
 
 	const rubric = await fs.readFile(options.rubricFile, "utf8");
+
+	if (options.dryRun) {
+		console.log(`dry run: analyzing ${selectedFileNames.length} files via ${provider} (${options.model}) — no files will be written\n`);
+	}
 
 	for (const fileName of selectedFileNames) {
 		const filePath = path.join(options.tipsDir, fileName);
@@ -425,19 +519,54 @@ const main = async () => {
 
 		const { markdown } = splitFrontmatter(content);
 		const rawAnalysis = await analyzeTip({
+			provider,
 			apiKey,
-			apiUrl: options.apiUrl,
+			apiUrl,
 			model: options.model,
 			rubric,
 			fileName,
 			markdown,
 		});
-		const analysis = normalizeAnalysis(rawAnalysis, options.model);
+		const analysis = normalizeAnalysis(rawAnalysis);
+
+		if (options.dryRun) {
+			console.log(formatAnalysisForDisplay(filePath, analysis));
+			continue;
+		}
+
 		const nextContent = upsertAnalysisFrontmatter(content, analysis);
 
 		await fs.writeFile(filePath, nextContent, "utf8");
 		console.log(`analyzed: ${filePath}`);
 	}
+};
+
+const formatAnalysisForDisplay = (filePath, analysis) => {
+	const lines = [
+		`─`.repeat(72),
+		`📄 ${filePath}`,
+		`─`.repeat(72),
+		`  problem_tags:        ${analysis.problem_tags.join(", ")}`,
+		`  technique_tags:      ${analysis.technique_tags.join(", ")}`,
+		`  artifact_type:       ${analysis.artifact_type}`,
+		`  agency_level:        ${analysis.agency_level}`,
+		`  verification_level:  ${analysis.verification_level}`,
+		`  risk_governance:     ${analysis.risk_governance}`,
+		`  context_strategy:    ${analysis.context_strategy.join(", ") || "—"}`,
+		`  tool_model_specific: ${analysis.tool_model_specificity.join(", ") || "—"}`,
+		`  domains:             ${analysis.domains.join(", ") || "—"}`,
+		`  summary:             ${analysis.summary}`,
+	];
+
+	if (analysis.evidence.length > 0) {
+		lines.push(`  evidence:`);
+		for (const item of analysis.evidence) {
+			lines.push(`    • ${item}`);
+		}
+	}
+
+	lines.push("");
+	return lines.join("\n");
 };
 
 const printHelp = () => {
@@ -448,11 +577,12 @@ Options:
   --rubric <file>              Rubric prompt file. Default: prompts/tip-analysis-rubric.md
   --sample-per-month <count>   Evenly sample this many files per month. Default: 4
   --months <months>            Comma-separated month filter, e.g. 2025-06,2026-06
-  --model <model>              Chat model. Default: AI_MODEL, OPENAI_MODEL, or gpt-4o-mini
-  --api-url <url>              Chat completions endpoint. Default: OPENAI_API_URL, OPENAI_BASE_URL, or OpenAI
-  --api-key-env <name>         Environment variable containing API key. Default: OPENAI_API_KEY
+  --model <model>              Chat model. Default: AI_MODEL, OPENAI_MODEL, GEMINI_MODEL, or gpt-5.4-mini
+  --provider <provider>        API provider: openai or gemini. Auto-detected from model name
+  --api-url <url>              API endpoint URL. Default: OPENAI_API_URL, OPENAI_BASE_URL, or provider default
+  --api-key-env <name>         Environment variable containing API key. Default: OPENAI_API_KEY or GEMINI_API_KEY
   --limit <count>              Cap total files after monthly sampling
-  --dry-run                    Print selected files without calling the API or writing files
+  --dry-run                    Analyze and print results without writing to files
   --force                      Re-analyze files that already have analysis frontmatter
   --help                       Show this help
 `);

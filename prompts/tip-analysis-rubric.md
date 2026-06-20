@@ -79,10 +79,8 @@ Use integers from 0 to 4.
 Return this exact JSON shape:
 
 {
-  "primary_problem": "one problem tag",
-  "problem_tags": ["one or more problem tags"],
-  "primary_technique": "one technique tag",
-  "technique_tags": ["one or more technique tags"],
+  "problem_tags": ["one or more problem tags, most relevant first"],
+  "technique_tags": ["one or more technique tags, most relevant first"],
   "artifact_type": "one artifact type",
   "agency_level": 0,
   "verification_level": 0,
@@ -96,6 +94,7 @@ Return this exact JSON shape:
 
 ## Decision rules
 
+- List the most relevant tag first in each tags array; that first tag is the primary.
 - Prefer tags based on the actual recommended action, not the newsletter headline.
 - Use `domain_tool_use` when the value depends on a named tool, model, platform, or modality.
 - Use `agent_delegation` only when the AI is being assigned work, not merely asked a question.

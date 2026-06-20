@@ -43,8 +43,23 @@ const normalizeLine = (value) => value
 	.replace(/\s+/g, " ")
 	.trim();
 
+const stripFrontmatter = (markdown) => {
+	const normalized = markdown.replace(/\r\n/g, "\n");
+
+	if (!normalized.startsWith("---\n")) {
+		return normalized;
+	}
+
+	const endIndex = normalized.indexOf("\n---\n", 4);
+
+	return endIndex === -1
+		? normalized
+		: normalized.slice(endIndex + 5).replace(/^\n+/, "");
+};
+
 const parseTipFile = (fileName, markdown) => {
-	const lines = markdown.replace(/\r\n/g, "\n").split("\n");
+	const cleanMarkdown = stripFrontmatter(markdown);
+	const lines = cleanMarkdown.replace(/\r\n/g, "\n").split("\n");
 	const heading = lines.find((line) => line.startsWith("# ")) ?? "";
 	const sourceLine = lines.find((line) => line.startsWith("Source: ")) ?? "";
 	const date = fileName.match(/^(\d{4}-\d{2}-\d{2})/)?.[1] ?? "";
@@ -52,7 +67,7 @@ const parseTipFile = (fileName, markdown) => {
 	const source = normalizeLine(sourceLine.replace(/^Source:\s+/, ""));
 	const bodyStartIndex = lines.findIndex((line, index) => index > 0 && line.startsWith("# "));
 	const body = bodyStartIndex === -1
-		? markdown.trim()
+		? cleanMarkdown.trim()
 		: lines.slice(bodyStartIndex).join("\n").trim();
 
 	return {

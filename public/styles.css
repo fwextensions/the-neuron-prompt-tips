@@ -195,6 +195,12 @@ h1 {
 	color: #2a7a3a;
 }
 
+.tag-badge.custom {
+	background: #fff8e0;
+	color: #8f6a00;
+	border: 1px dashed #c4a030;
+}
+
 .tip-analysis-summary {
 	margin: 0 0 12px;
 	padding: 10px 14px;

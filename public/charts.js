@@ -91,6 +91,15 @@ const renderStackedBarChart = (container, analyzedTips, tagField, title) => {
 	container.innerHTML = svg + `<div class="tag-legend">${legend}</div>`;
 };
 
+const SCORE_DIMENSIONS = [
+	{ key: "agency_level", label: "Agency", color: "#d96d2e" },
+	{ key: "verification_level", label: "Verification", color: "#4a6da8" },
+	{ key: "user_technical_proficiency", label: "User Proficiency", color: "#7a4a8f" },
+	{ key: "execution_temporality", label: "Execution Time", color: "#2a7a3a" },
+	{ key: "data_permeability", label: "Data Access", color: "#a83a5a" },
+	{ key: "infrastructure_durability", label: "Infra Lifespan", color: "#8f7a2a" },
+];
+
 const renderScoreTrendChart = (container, analyzedTips) => {
 	const months = [...new Set(analyzedTips.map((tip) => tip.month))].sort();
 
@@ -100,33 +109,32 @@ const renderScoreTrendChart = (container, analyzedTips) => {
 	}
 
 	const width = Math.max(400, months.length * 50);
-	const height = 200;
+	const height = 240;
 	const padding = { top: 20, right: 20, bottom: 30, left: 40 };
 	const plotW = width - padding.left - padding.right;
 	const plotH = height - padding.top - padding.bottom;
 
-	const agencyData = months.map((month) => {
-		const tips = analyzedTips.filter((tip) => tip.month === month && typeof tip.agency_level === "number");
-		return tips.length > 0 ? tips.reduce((sum, t) => sum + t.agency_level, 0) / tips.length : null;
-	});
-	const verificationData = months.map((month) => {
-		const tips = analyzedTips.filter((tip) => tip.month === month && typeof tip.verification_level === "number");
-		return tips.length > 0 ? tips.reduce((sum, t) => sum + t.verification_level, 0) / tips.length : null;
-	});
-
 	const xScale = (i) => padding.left + (i / Math.max(months.length - 1, 1)) * plotW;
-	const yScale = (val) => padding.top + plotH - (val / 4) * plotH;
+	const yScale = (val) => padding.top + plotH - ((val - 1) / 4) * plotH;
 
 	const buildPath = (data) => {
 		const points = data.map((val, i) => (val === null ? null : `${xScale(i)},${yScale(val)}`)).filter(Boolean);
 		return points.length > 0 ? `M ${points.join(" L ")}` : "";
 	};
 
+	const dimensionData = SCORE_DIMENSIONS.map((dim) => ({
+		...dim,
+		data: months.map((month) => {
+			const tips = analyzedTips.filter((tip) => tip.month === month && typeof tip[dim.key] === "number");
+			return tips.length > 0 ? tips.reduce((sum, t) => sum + t[dim.key], 0) / tips.length : null;
+		}),
+	}));
+
 	let svg = `<svg viewBox="0 0 ${width} ${height}" xmlns="http://www.w3.org/2000/svg">`;
 
-	for (let level = 0; level <= 4; level++) {
+	for (let level = 1; level <= 5; level++) {
 		const y = yScale(level);
-		svg += `<line x1="${padding.left}" y1="${y}" x2="${width - padding.right}" y2="${y}" stroke="#eadfce" stroke-width="1"/>`;
+		svg += `<line x1="${padding.left}" y1="${y}" x2="${width - padding.right}" y2="${y}" stroke="#eadfce" stroke-width="1"${level === 3 ? ' stroke-dasharray="4 3"' : ""}/>`;
 		svg += `<text x="${padding.left - 6}" y="${y + 3}" text-anchor="end" font-size="9" fill="#766d60">${level}</text>`;
 	}
 
@@ -134,25 +142,21 @@ const renderScoreTrendChart = (container, analyzedTips) => {
 		svg += `<text x="${xScale(i)}" y="${height - 8}" text-anchor="middle" font-size="9" fill="#766d60">${month}</text>`;
 	});
 
-	svg += `<path d="${buildPath(agencyData)}" fill="none" stroke="#d96d2e" stroke-width="2"/><circle/>`;
-	agencyData.forEach((val, i) => {
-		if (val !== null) {
-			svg += `<circle cx="${xScale(i)}" cy="${yScale(val)}" r="3" fill="#d96d2e"><title>Agency ${months[i]}: ${val.toFixed(1)}</title></circle>`;
-		}
-	});
-
-	svg += `<path d="${buildPath(verificationData)}" fill="none" stroke="#4a6da8" stroke-width="2"/>`;
-	verificationData.forEach((val, i) => {
-		if (val !== null) {
-			svg += `<circle cx="${xScale(i)}" cy="${yScale(val)}" r="3" fill="#4a6da8"><title>Verification ${months[i]}: ${val.toFixed(1)}</title></circle>`;
-		}
-	});
+	for (const dim of dimensionData) {
+		svg += `<path d="${buildPath(dim.data)}" fill="none" stroke="${dim.color}" stroke-width="1.5" opacity="0.85"/>`;
+		dim.data.forEach((val, i) => {
+			if (val !== null) {
+				svg += `<circle cx="${xScale(i)}" cy="${yScale(val)}" r="2.5" fill="${dim.color}"><title>${dim.label} ${months[i]}: ${val.toFixed(1)}</title></circle>`;
+			}
+		});
+	}
 
 	svg += "</svg>";
 
 	const legend = '<div class="tag-legend">'
-		+ '<span class="tag-legend-item"><span class="tag-legend-swatch" style="background:#d96d2e"></span>Agency level</span>'
-		+ '<span class="tag-legend-item"><span class="tag-legend-swatch" style="background:#4a6da8"></span>Verification level</span>'
+		+ SCORE_DIMENSIONS.map((dim) =>
+			`<span class="tag-legend-item"><span class="tag-legend-swatch" style="background:${dim.color}"></span>${dim.label}</span>`,
+		).join("")
 		+ '</div>';
 
 	container.innerHTML = svg + legend;
@@ -232,13 +236,30 @@ const renderTipTags = (tip) => {
 		badges.push(`<span class="tag-badge artifact">${formatTagLabel(tip.artifact_type)}</span>`);
 	}
 	if (typeof tip.agency_level === "number") {
-		badges.push(`<span class="tag-badge score">Agency ${tip.agency_level}</span>`);
+		badges.push(`<span class="tag-badge score">Agency: ${tip.agency_level}</span>`);
 	}
 	if (typeof tip.verification_level === "number") {
-		badges.push(`<span class="tag-badge score">Verification ${tip.verification_level}</span>`);
+		badges.push(`<span class="tag-badge score">Verification: ${tip.verification_level}</span>`);
+	}
+	if (typeof tip.user_technical_proficiency === "number") {
+		badges.push(`<span class="tag-badge score">Proficiency: ${tip.user_technical_proficiency}</span>`);
+	}
+	if (typeof tip.execution_temporality === "number") {
+		badges.push(`<span class="tag-badge score">Temporality: ${tip.execution_temporality}</span>`);
+	}
+	if (typeof tip.data_permeability === "number") {
+		badges.push(`<span class="tag-badge score">Permeability: ${tip.data_permeability}</span>`);
+	}
+	if (typeof tip.infrastructure_durability === "number") {
+		badges.push(`<span class="tag-badge score">Durability: ${tip.infrastructure_durability}</span>`);
 	}
 	if (tip.risk_governance) {
 		badges.push(`<span class="tag-badge risk">Risk/Governance</span>`);
+	}
+	if (Array.isArray(tip.custom_tags) && tip.custom_tags.length > 0) {
+		badges.push(...tip.custom_tags.map((tag) =>
+			`<span class="tag-badge custom" title="${escapeHtml(tip.custom_tag_rationale ?? "")}">${formatTagLabel(tag)}</span>`,
+		));
 	}
 
 	const summary = tip.summary ? `<p class="tip-analysis-summary">${escapeHtml(tip.summary)}</p>` : "";

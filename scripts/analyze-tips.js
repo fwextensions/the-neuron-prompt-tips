@@ -232,10 +232,16 @@ const ANALYSIS_KEYS = new Set([
 	"artifact_type",
 	"agency_level",
 	"verification_level",
+	"user_technical_proficiency",
+	"execution_temporality",
+	"data_permeability",
+	"infrastructure_durability",
 	"context_strategy",
 	"tool_model_specificity",
 	"risk_governance",
 	"domains",
+	"custom_tags",
+	"custom_tag_rationale",
 	"summary",
 	"evidence",
 ]);
@@ -297,10 +303,16 @@ const serializeAnalysisFrontmatter = (analysis) => [
 	["artifact_type", analysis.artifact_type],
 	["agency_level", analysis.agency_level],
 	["verification_level", analysis.verification_level],
+	["user_technical_proficiency", analysis.user_technical_proficiency],
+	["execution_temporality", analysis.execution_temporality],
+	["data_permeability", analysis.data_permeability],
+	["infrastructure_durability", analysis.infrastructure_durability],
 	["context_strategy", analysis.context_strategy],
 	["tool_model_specificity", analysis.tool_model_specificity],
 	["risk_governance", analysis.risk_governance],
 	["domains", analysis.domains],
+	["custom_tags", analysis.custom_tags],
+	["custom_tag_rationale", analysis.custom_tag_rationale],
 	["summary", analysis.summary],
 	["evidence", analysis.evidence],
 ].map(serializeFrontmatterField).join("\n");
@@ -456,8 +468,8 @@ const normalizeLabels = (values, fieldName) => {
 const normalizeScore = (value, fieldName) => {
 	const score = Number(value);
 
-	if (!Number.isInteger(score) || score < 0 || score > 4) {
-		throw new Error(`${fieldName} must be an integer from 0 to 4`);
+	if (!Number.isInteger(score) || score < 1 || score > 5) {
+		throw new Error(`${fieldName} must be an integer from 1 to 5`);
 	}
 
 	return score;
@@ -478,10 +490,16 @@ const normalizeAnalysis = (rawAnalysis) => {
 		artifact_type: artifactType,
 		agency_level: normalizeScore(rawAnalysis.agency_level, "agency_level"),
 		verification_level: normalizeScore(rawAnalysis.verification_level, "verification_level"),
+		user_technical_proficiency: normalizeScore(rawAnalysis.user_technical_proficiency, "user_technical_proficiency"),
+		execution_temporality: normalizeScore(rawAnalysis.execution_temporality, "execution_temporality"),
+		data_permeability: normalizeScore(rawAnalysis.data_permeability, "data_permeability"),
+		infrastructure_durability: normalizeScore(rawAnalysis.infrastructure_durability, "infrastructure_durability"),
 		context_strategy: normalizeLabels(rawAnalysis.context_strategy, "context_strategy"),
 		tool_model_specificity: normalizeLabels(rawAnalysis.tool_model_specificity, "tool_model_specificity"),
 		risk_governance: Boolean(rawAnalysis.risk_governance),
 		domains: normalizeLabels(rawAnalysis.domains, "domains"),
+		custom_tags: normalizeLabels(rawAnalysis.custom_tags, "custom_tags").slice(0, 2),
+		custom_tag_rationale: normalizeString(rawAnalysis.custom_tag_rationale),
 		summary: normalizeString(rawAnalysis.summary),
 		evidence: Array.isArray(rawAnalysis.evidence) ? rawAnalysis.evidence.slice(0, 3).map(normalizeString).filter(Boolean) : [],
 	};
@@ -557,12 +575,18 @@ const formatAnalysisForDisplay = (filePath, analysis) => {
 		`  problem_tags:        ${analysis.problem_tags.join(", ")}`,
 		`  technique_tags:      ${analysis.technique_tags.join(", ")}`,
 		`  artifact_type:       ${analysis.artifact_type}`,
-		`  agency_level:        ${analysis.agency_level}`,
-		`  verification_level:  ${analysis.verification_level}`,
-		`  risk_governance:     ${analysis.risk_governance}`,
+		`  agency_level:           ${analysis.agency_level}`,
+		`  verification_level:     ${analysis.verification_level}`,
+		`  user_tech_proficiency:  ${analysis.user_technical_proficiency}`,
+		`  execution_temporality:  ${analysis.execution_temporality}`,
+		`  data_permeability:      ${analysis.data_permeability}`,
+		`  infra_durability:       ${analysis.infrastructure_durability}`,
+		`  risk_governance:        ${analysis.risk_governance}`,
 		`  context_strategy:    ${analysis.context_strategy.join(", ") || "—"}`,
 		`  tool_model_specific: ${analysis.tool_model_specificity.join(", ") || "—"}`,
 		`  domains:             ${analysis.domains.join(", ") || "—"}`,
+		`  custom_tags:         ${analysis.custom_tags.join(", ") || "—"}`,
+		`  custom_rationale:    ${analysis.custom_tag_rationale || "—"}`,
 		`  summary:             ${analysis.summary}`,
 	];
 

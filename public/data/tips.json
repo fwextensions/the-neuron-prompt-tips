@@ -1,5 +1,5 @@
 {
-	"generatedAt": "2026-06-20T01:39:22.977Z",
+	"generatedAt": "2026-06-20T04:09:29.296Z",
 	"totalTips": 392,
 	"months": [
 		{
@@ -100,7 +100,33 @@
 			"month": "2025-01",
 			"title": "😺 New year, new AI?",
 			"source": "https://www.theneurondaily.com/p/new-year-new-ai",
-			"markdown": "# Prompt Tip of the Day\n\n**Check this out:** Tina Huang [condenses](https://youtu.be/p09yRj47kNM?feature=shared&utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=new-year-new-ai) Google's [9-hour prompt engineering course](https://www.coursera.org/google-learn/prompting-essentials?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=new-year-new-ai) into a 20-minute masterclass, where she introduces two memorable frameworks to help your prompting:\n\n-   **TCREI** (“Tiny Crabs Ride Enormous Iguanas”) for crafting prompts.\n\n-   **RSST** (“Ramen Saves Tragic Idiots”) for improving them.\n\nThe video includes real examples of these frameworks in action, plus a mini-quiz at the end to help you remember everything (*science approved!).*\n\n**Our favorite insight:** When prompts fail, try “switching to analogous tasks.” Need a marketing plan? Tina says the results are usually WAY more compelling."
+			"markdown": "# Prompt Tip of the Day\n\n**Check this out:** Tina Huang [condenses](https://youtu.be/p09yRj47kNM?feature=shared&utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=new-year-new-ai) Google's [9-hour prompt engineering course](https://www.coursera.org/google-learn/prompting-essentials?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=new-year-new-ai) into a 20-minute masterclass, where she introduces two memorable frameworks to help your prompting:\n\n-   **TCREI** (“Tiny Crabs Ride Enormous Iguanas”) for crafting prompts.\n\n-   **RSST** (“Ramen Saves Tragic Idiots”) for improving them.\n\nThe video includes real examples of these frameworks in action, plus a mini-quiz at the end to help you remember everything (*science approved!).*\n\n**Our favorite insight:** When prompts fail, try “switching to analogous tasks.” Need a marketing plan? Tina says the results are usually WAY more compelling.",
+			"problem_tags": [
+				"output_quality"
+			],
+			"technique_tags": [
+				"prompt_structure",
+				"prompt_wording"
+			],
+			"artifact_type": "conceptual_advice",
+			"agency_level": 1,
+			"verification_level": 1,
+			"context_strategy": [
+				"analogous_framing",
+				"prompt_frameworks"
+			],
+			"tool_model_specificity": [],
+			"risk_governance": false,
+			"domains": [
+				"marketing",
+				"general_prompting"
+			],
+			"summary": "Recommends using the TCREI and RSST frameworks for prompt engineering, and suggests framing prompts as analogous tasks to get more compelling results.",
+			"evidence": [
+				"TCREI (“Tiny Crabs Ride Enormous Iguanas”) for crafting prompts.",
+				"RSST (“Ramen Saves Tragic Idiots”) for improving them.",
+				"When prompts fail, try “switching to analogous tasks.”"
+			]
 		},
 		{
 			"id": "2025-01-14",
@@ -116,7 +142,38 @@
 			"month": "2025-01",
 			"title": "😺 GPT ‘bout to run your life",
 			"source": "https://www.theneurondaily.com/p/gpt-bout-to-run-your-life",
-			"markdown": "# Prompt Tip of the Day\n\nLooking for better AI outputs? Creator Vicky Zhao says we're doing it wrong. Instead of prompting ChatGPT better, [she recommends](https://youtu.be/yqq_U2fxd2U?feature=shared&utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=gpt-bout-to-run-your-life) a 3-step workflow using [Elicit](https://elicit.com/?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=gpt-bout-to-run-your-life) (for research), [NotebookLM](https://notebooklm.google.com/?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=gpt-bout-to-run-your-life), and [Claude](https://claude.ai/?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=gpt-bout-to-run-your-life) to find and digest academic research.\n\nThe result: turning vague advice like “improve communication” into detailed, research-backed action plans."
+			"markdown": "# Prompt Tip of the Day\n\nLooking for better AI outputs? Creator Vicky Zhao says we're doing it wrong. Instead of prompting ChatGPT better, [she recommends](https://youtu.be/yqq_U2fxd2U?feature=shared&utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=gpt-bout-to-run-your-life) a 3-step workflow using [Elicit](https://elicit.com/?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=gpt-bout-to-run-your-life) (for research), [NotebookLM](https://notebooklm.google.com/?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=gpt-bout-to-run-your-life), and [Claude](https://claude.ai/?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=gpt-bout-to-run-your-life) to find and digest academic research.\n\nThe result: turning vague advice like “improve communication” into detailed, research-backed action plans.",
+			"problem_tags": [
+				"research_synthesis",
+				"domain_tool_use",
+				"output_quality"
+			],
+			"technique_tags": [
+				"tool_routing",
+				"context_engineering"
+			],
+			"artifact_type": "workflow",
+			"agency_level": 1,
+			"verification_level": 0,
+			"context_strategy": [
+				"academic_papers",
+				"external_tools"
+			],
+			"tool_model_specificity": [
+				"elicit",
+				"notebooklm",
+				"claude"
+			],
+			"risk_governance": false,
+			"domains": [
+				"academic_research",
+				"professional_development"
+			],
+			"summary": "A three-step workflow using Elicit, NotebookLM, and Claude to find, digest, and apply academic research to create detailed action plans.",
+			"evidence": [
+				"a 3-step workflow using Elicit (for research), NotebookLM, and Claude to find and digest academic research",
+				"turning vague advice like 'improve communication' into detailed, research-backed action plans"
+			]
 		},
 		{
 			"id": "2025-01-16",
@@ -196,7 +253,40 @@
 			"month": "2025-02",
 			"title": "😺The new ChatGPT: o3-mini",
 			"source": "https://www.theneurondaily.com/p/the-new-chatgpt-o3-mini",
-			"markdown": "# Prompt Tip of the Day\n\nIf you haven't used [Canvas](https://openai.com/index/introducing-canvas/?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=the-new-chatgpt-o3-mini)' new tools lately, you might want to give it another look—OpenAI just added support for o1 in Canvas as well as the ability to render HTML and React apps directly in chat.\n\nThat means you can now create interactive apps right in ChatGPT (think: quizzes, games, data visualizations) and everything renders directly in the chat window.\n\n**Quick example to try:** Click “Canvas” in the bottom tool bar of your GPT window and ask: *“Create an interactive quiz app with 5 multiple choice questions about \\[your topic\\]. Include a progress tracker and a final score display. Style it using shadcn/ui components with a clean, modern design.”*"
+			"markdown": "# Prompt Tip of the Day\n\nIf you haven't used [Canvas](https://openai.com/index/introducing-canvas/?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=the-new-chatgpt-o3-mini)' new tools lately, you might want to give it another look—OpenAI just added support for o1 in Canvas as well as the ability to render HTML and React apps directly in chat.\n\nThat means you can now create interactive apps right in ChatGPT (think: quizzes, games, data visualizations) and everything renders directly in the chat window.\n\n**Quick example to try:** Click “Canvas” in the bottom tool bar of your GPT window and ask: *“Create an interactive quiz app with 5 multiple choice questions about \\[your topic\\]. Include a progress tracker and a final score display. Style it using shadcn/ui components with a clean, modern design.”*",
+			"problem_tags": [
+				"coding_software",
+				"domain_tool_use",
+				"creative_production"
+			],
+			"technique_tags": [
+				"tool_routing",
+				"prompt_structure"
+			],
+			"artifact_type": "prompt_template",
+			"agency_level": 1,
+			"verification_level": 0,
+			"context_strategy": [
+				"placeholders",
+				"design_constraints"
+			],
+			"tool_model_specificity": [
+				"openai_canvas",
+				"openai_o1",
+				"react",
+				"html",
+				"shadcn_ui"
+			],
+			"risk_governance": false,
+			"domains": [
+				"software_development",
+				"web_development"
+			],
+			"summary": "Leverage OpenAI's Canvas with o1 to build and render interactive HTML and React applications directly in the chat window.",
+			"evidence": [
+				"OpenAI just added support for o1 in Canvas as well as the ability to render HTML and React apps directly in chat.",
+				"Create an interactive quiz app with 5 multiple choice questions about [your topic]. Include a progress tracker and a final score display."
+			]
 		},
 		{
 			"id": "2025-02-04",
@@ -212,7 +302,36 @@
 			"month": "2025-02",
 			"title": "😺Deepfakes just got 10x better",
 			"source": "https://www.theneurondaily.com/p/deepfakes-just-got-10x-better",
-			"markdown": "# Prompt Tip of the Day\n\nRobin Delta just [dropped 7 killer prompts](https://x.com/heyrobinai/status/1886355123544441252?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=deepfakes-just-got-10x-better) for o3-mini + search to master any topic without spending a dime on courses.\n\n**Our favorite?** The “[*Socratic Enlightenment*](https://x.com/heyrobinai/status/1886355020893040839?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=deepfakes-just-got-10x-better)” prompt transforms o3 into your personal Socrates. Instead of just info-dumping, it guides you through deep, probing questions that actually stick in your brain. Super useful for challenging concepts.\n\n**Pro tip:** After (*Bill and Ted voice)* *[So-crates](https://youtu.be/xkfvg1j1yg8?feature=shared&utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=deepfakes-just-got-10x-better)**\\-*GPT guides your learning, run the “[Teach-back Mastery](https://x.com/heyrobinai/status/1886355053235372165?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=deepfakes-just-got-10x-better)” prompt to teach the concept you just learned back to o3. o3 will spot any gaps in your understanding, and help you patch them up. *Party on, dudes!!!*"
+			"markdown": "# Prompt Tip of the Day\n\nRobin Delta just [dropped 7 killer prompts](https://x.com/heyrobinai/status/1886355123544441252?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=deepfakes-just-got-10x-better) for o3-mini + search to master any topic without spending a dime on courses.\n\n**Our favorite?** The “[*Socratic Enlightenment*](https://x.com/heyrobinai/status/1886355020893040839?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=deepfakes-just-got-10x-better)” prompt transforms o3 into your personal Socrates. Instead of just info-dumping, it guides you through deep, probing questions that actually stick in your brain. Super useful for challenging concepts.\n\n**Pro tip:** After (*Bill and Ted voice)* *[So-crates](https://youtu.be/xkfvg1j1yg8?feature=shared&utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=deepfakes-just-got-10x-better)**\\-*GPT guides your learning, run the “[Teach-back Mastery](https://x.com/heyrobinai/status/1886355053235372165?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=deepfakes-just-got-10x-better)” prompt to teach the concept you just learned back to o3. o3 will spot any gaps in your understanding, and help you patch them up. *Party on, dudes!!!*",
+			"problem_tags": [
+				"learning_tutoring",
+				"output_quality"
+			],
+			"technique_tags": [
+				"interaction_loop",
+				"role_prompting"
+			],
+			"artifact_type": "conversation_pattern",
+			"agency_level": 2,
+			"verification_level": 2,
+			"context_strategy": [
+				"interactive_dialogue",
+				"teach_back"
+			],
+			"tool_model_specificity": [
+				"o3_mini",
+				"search"
+			],
+			"risk_governance": false,
+			"domains": [
+				"education",
+				"professional_development"
+			],
+			"summary": "Use a two-step prompting approach with o3-mini, starting with Socratic questioning to learn a topic and following up with a teach-back session where the model identifies gaps in your understanding.",
+			"evidence": [
+				"transforms o3 into your personal Socrates. Instead of just info-dumping, it guides you through deep, probing questions",
+				"run the 'Teach-back Mastery' prompt to teach the concept you just learned back to o3. o3 will spot any gaps in your understanding"
+			]
 		},
 		{
 			"id": "2025-02-07",
@@ -340,7 +459,33 @@
 			"month": "2025-03",
 			"title": "😺Claude 3.7 backlash",
 			"source": "https://www.theneurondaily.com/p/claude-3-7-backlash",
-			"markdown": "# Prompt Tip of the Day\n\nMost people won’t get to use ChatGPT-4.5 for everyday use because its too expensive to run (you either need the $200 a month Pro account, or an API account that'll max out a JP Morgan Sapphire card). That said, you *can* try it out [in the playground here](https://platform.openai.com/playground/chat?preset=7CywXwBqWRC5quhkU9LEFv6A&utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=claude-3-7-backlash)—here’s [the prompt](https://neuron-prompt-library.lovable.app/prompt/e4e29174-ce65-497d-98f4-7818645b816a?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=claude-3-7-backlash)."
+			"markdown": "# Prompt Tip of the Day\n\nMost people won’t get to use ChatGPT-4.5 for everyday use because its too expensive to run (you either need the $200 a month Pro account, or an API account that'll max out a JP Morgan Sapphire card). That said, you *can* try it out [in the playground here](https://platform.openai.com/playground/chat?preset=7CywXwBqWRC5quhkU9LEFv6A&utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=claude-3-7-backlash)—here’s [the prompt](https://neuron-prompt-library.lovable.app/prompt/e4e29174-ce65-497d-98f4-7818645b816a?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=claude-3-7-backlash).",
+			"problem_tags": [
+				"domain_tool_use",
+				"cost_management"
+			],
+			"technique_tags": [
+				"tool_routing"
+			],
+			"artifact_type": "tool_tutorial",
+			"agency_level": 0,
+			"verification_level": 0,
+			"context_strategy": [
+				"playground_preset"
+			],
+			"tool_model_specificity": [
+				"chatgpt_4_5",
+				"openai_playground"
+			],
+			"risk_governance": false,
+			"domains": [
+				"ai_models"
+			],
+			"summary": "Explains how to access and test ChatGPT-4.5 cost-effectively using the OpenAI Playground instead of a premium subscription.",
+			"evidence": [
+				"Most people won’t get to use ChatGPT-4.5 for everyday use because its too expensive to run",
+				"you can try it out in the playground here"
+			]
 		},
 		{
 			"id": "2025-03-05",
@@ -356,7 +501,35 @@
 			"month": "2025-03",
 			"title": "😺Our HONEST take on GPT-4.5",
 			"source": "https://www.theneurondaily.com/p/our-honest-take-on-gpt-4-5",
-			"markdown": "# Prompt Tip of the Day\n\nWant to see what AI model your peers say is best suited for your specific-use case? Try this easy to use [Prompt to Leaderboard tool on LM Arena](https://lmarena.ai/?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=our-honest-take-on-gpt-4-5).\n\n**Here’s how:**\n\n1.  Visit [lmarena.ai](https://lmarena.ai?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=our-honest-take-on-gpt-4-5).\n\n2.  Click on the “**Prompt-to-Leaderboard**” tab at the top navigation menu.\n\n3.  Select the “**P2L Explorer**” sub-tab to view the interactive leaderboard.\n\n4.  Choose a main category of prompt you want to explore from the color wheel.\n\n5.  Take your pick from a series of prompt sub-categories.\n\nFor each sub-category, you’ll see detailed rankings of which AI was voted best for that task, along with example prompts of what was tested to get that result. *Pretty awesome!*"
+			"markdown": "# Prompt Tip of the Day\n\nWant to see what AI model your peers say is best suited for your specific-use case? Try this easy to use [Prompt to Leaderboard tool on LM Arena](https://lmarena.ai/?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=our-honest-take-on-gpt-4-5).\n\n**Here’s how:**\n\n1.  Visit [lmarena.ai](https://lmarena.ai?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=our-honest-take-on-gpt-4-5).\n\n2.  Click on the “**Prompt-to-Leaderboard**” tab at the top navigation menu.\n\n3.  Select the “**P2L Explorer**” sub-tab to view the interactive leaderboard.\n\n4.  Choose a main category of prompt you want to explore from the color wheel.\n\n5.  Take your pick from a series of prompt sub-categories.\n\nFor each sub-category, you’ll see detailed rankings of which AI was voted best for that task, along with example prompts of what was tested to get that result. *Pretty awesome!*",
+			"problem_tags": [
+				"domain_tool_use",
+				"output_quality"
+			],
+			"technique_tags": [
+				"tool_routing",
+				"eval_test_harness"
+			],
+			"artifact_type": "tool_tutorial",
+			"agency_level": 0,
+			"verification_level": 0,
+			"context_strategy": [
+				"leaderboard_lookup",
+				"crowdsourced_benchmarks"
+			],
+			"tool_model_specificity": [
+				"lm_arena"
+			],
+			"risk_governance": false,
+			"domains": [
+				"model_selection",
+				"benchmarking"
+			],
+			"summary": "Use the Prompt-to-Leaderboard tool on LM Arena to identify which AI models perform best for specific categories of prompts based on community votes.",
+			"evidence": [
+				"Want to see what AI model your peers say is best suited for your specific-use case? Try this easy to use Prompt to Leaderboard tool on LM Arena",
+				"For each sub-category, you’ll see detailed rankings of which AI was voted best for that task, along with example prompts of what was tested to get that result."
+			]
 		},
 		{
 			"id": "2025-03-10",
@@ -516,7 +689,42 @@
 			"month": "2025-04",
 			"title": "😺We took an MIT AI course!",
 			"source": "https://www.theneurondaily.com/p/we-took-an-mit-ai-course",
-			"markdown": "# Prompt Tip of the Day\n\n**Here’s a tip on how to** [**prompt Gemini 2.5**](https://www.reddit.com/r/Bard/comments/1jm64d6/tips_for_prompting_gemini_25_pro_personal/?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=we-took-an-mit-ai-course)**:** Gemini interprets everything literally and won't give you more than exactly what you ask for (seriously, it's weirdly lazy).\n\nAdd system instructions like “You are a professional programmer” and lower the temperature setting for better results in AI Studio. Your inputs determine your outputs, so be specific about what you want.\n\nPLUS: One trick to 10x your outputs? Ask Gemini to create a plan before execution, especially for Deep Research tasks, and make it explicitly request any missing context."
+			"markdown": "# Prompt Tip of the Day\n\n**Here’s a tip on how to** [**prompt Gemini 2.5**](https://www.reddit.com/r/Bard/comments/1jm64d6/tips_for_prompting_gemini_25_pro_personal/?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=we-took-an-mit-ai-course)**:** Gemini interprets everything literally and won't give you more than exactly what you ask for (seriously, it's weirdly lazy).\n\nAdd system instructions like “You are a professional programmer” and lower the temperature setting for better results in AI Studio. Your inputs determine your outputs, so be specific about what you want.\n\nPLUS: One trick to 10x your outputs? Ask Gemini to create a plan before execution, especially for Deep Research tasks, and make it explicitly request any missing context.",
+			"problem_tags": [
+				"output_quality",
+				"context_acquisition",
+				"domain_tool_use",
+				"workflow_reliability"
+			],
+			"technique_tags": [
+				"role_prompting",
+				"interaction_loop",
+				"context_engineering"
+			],
+			"artifact_type": "conceptual_advice",
+			"agency_level": 2,
+			"verification_level": 1,
+			"context_strategy": [
+				"system_instructions",
+				"clarifying_questions",
+				"planning_step"
+			],
+			"tool_model_specificity": [
+				"gemini_2_5",
+				"google_ai_studio",
+				"gemini_deep_research"
+			],
+			"risk_governance": false,
+			"domains": [
+				"coding_software",
+				"research"
+			],
+			"summary": "Recommends prompting Gemini 2.5 with system instructions, lower temperature, and a planning step that requests missing context to overcome its literal and lazy nature.",
+			"evidence": [
+				"Gemini interprets everything literally and won't give you more than exactly what you ask for",
+				"Add system instructions like 'You are a professional programmer' and lower the temperature setting",
+				"Ask Gemini to create a plan before execution, especially for Deep Research tasks, and make it explicitly request any missing context."
+			]
 		},
 		{
 			"id": "2025-04-03",
@@ -532,7 +740,41 @@
 			"month": "2025-04",
 			"title": "😺AI expert predictions vs normie feels",
 			"source": "https://www.theneurondaily.com/p/ai-expert-predictions-vs-normie-feels",
-			"markdown": "# Prompt Tip of the Day\n\nIDK about you, but we’re *really* impressed with Claude 3.7 (extended thinking version) and its ability to fact check itself (when asked). Try this prompt:\n\nPlease fact check each fact in the above output against the original sources to confirm they are accurate. Assume there are mistakes, so don't stop until you've checked every fact and found all mistakes.\n\nOnce you prompt it, click the little diagonal arrow next to the thinking dialogue box to expand its thoughts, and you can watch as it meticulously combs through each fact.\n\nIf it misses entire sections (a.k.a the [lost in the middle problem](https://www.theneuron.ai/newsletter/ais-big-recency-bias-problem?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=ai-expert-predictions-vs-normie-feels)), you can ask it to go back and check those sections specifically.\n\nIn our experience, as long as Claude has all of the original context in its context window, it rarely hallucinates. That said, [Vectara’s Hallucination Leaderboard](https://github.com/vectara/hallucination-leaderboard?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=ai-expert-predictions-vs-normie-feels) still tracks Claude’s hallucination rate at 4.5%.\n\nThe lowest hallucinator on the list? Shockingly, [Gemini 2.0-Flash](https://aistudio.google.com/prompts/new_chat?model=gemini-2.0-flash&utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=ai-expert-predictions-vs-normie-feels)."
+			"markdown": "# Prompt Tip of the Day\n\nIDK about you, but we’re *really* impressed with Claude 3.7 (extended thinking version) and its ability to fact check itself (when asked). Try this prompt:\n\nPlease fact check each fact in the above output against the original sources to confirm they are accurate. Assume there are mistakes, so don't stop until you've checked every fact and found all mistakes.\n\nOnce you prompt it, click the little diagonal arrow next to the thinking dialogue box to expand its thoughts, and you can watch as it meticulously combs through each fact.\n\nIf it misses entire sections (a.k.a the [lost in the middle problem](https://www.theneuron.ai/newsletter/ais-big-recency-bias-problem?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=ai-expert-predictions-vs-normie-feels)), you can ask it to go back and check those sections specifically.\n\nIn our experience, as long as Claude has all of the original context in its context window, it rarely hallucinates. That said, [Vectara’s Hallucination Leaderboard](https://github.com/vectara/hallucination-leaderboard?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=ai-expert-predictions-vs-normie-feels) still tracks Claude’s hallucination rate at 4.5%.\n\nThe lowest hallucinator on the list? Shockingly, [Gemini 2.0-Flash](https://aistudio.google.com/prompts/new_chat?model=gemini-2.0-flash&utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=ai-expert-predictions-vs-normie-feels).",
+			"problem_tags": [
+				"bias_truthfulness",
+				"output_quality",
+				"context_acquisition"
+			],
+			"technique_tags": [
+				"interaction_loop",
+				"prompt_wording",
+				"context_engineering"
+			],
+			"artifact_type": "conversation_pattern",
+			"agency_level": 2,
+			"verification_level": 2,
+			"context_strategy": [
+				"original_sources",
+				"prior_output",
+				"context_window"
+			],
+			"tool_model_specificity": [
+				"claude_3_7_sonnet",
+				"claude_extended_thinking",
+				"gemini_2_0_flash"
+			],
+			"risk_governance": false,
+			"domains": [
+				"fact_checking",
+				"research_synthesis"
+			],
+			"summary": "Ask Claude 3.7 with extended thinking to meticulously self-correct and fact-check its previous output against original sources in the context window.",
+			"evidence": [
+				"Please fact check each fact in the above output against the original sources to confirm they are accurate.",
+				"Assume there are mistakes, so don't stop until you've checked every fact and found all mistakes.",
+				"If it misses entire sections... you can ask it to go back and check those sections specifically."
+			]
 		},
 		{
 			"id": "2025-04-06",
@@ -692,7 +934,35 @@
 			"month": "2025-05",
 			"title": "😺 Your eyes = your new dating app password",
 			"source": "https://www.theneurondaily.com/p/your-eyes-your-new-dating-app-password",
-			"markdown": "# Prompt Tip of the Day\n\nWant to turn your AI writing assistant into a ruthless editor that actually *improves* your work? We've discovered a meta-prompt hack that transforms ChatGPT into your personal writing roast master and instant rewrite wizard.\n\nHere's the workflow: First, ask the AI to list the top 5 weaknesses in your draft. Then, have it rewrite the piece addressing every single flaw. It's like having a snarky editor who moonlights as a ghostwriter—minus the coffee breath and passive-aggressive sticky notes.\n\nSo, this prompt is too long to share in the newsletter. You can access the full text of this prompt in our new [Prompt Tips of the Day April Digest](https://www.theneuron.ai/explainer-articles/neuron-prompt-tips-of-the-day-april-25?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=your-eyes-your-new-dating-app-password), where we’ve included every tip from the past month.\n\nOur favorite insight? This approach isn't just about criticism. It's a stealth learning mechanism that helps you understand your writing blind spots. Each roast is a mini-masterclass in improvement.\n\n**Pro tip:** The key is in the prompt. Ask for specific, constructive feedback, not just vague criticism. Think \"surgical strike\" over \"carpet bombing\" when it comes to editing."
+			"markdown": "# Prompt Tip of the Day\n\nWant to turn your AI writing assistant into a ruthless editor that actually *improves* your work? We've discovered a meta-prompt hack that transforms ChatGPT into your personal writing roast master and instant rewrite wizard.\n\nHere's the workflow: First, ask the AI to list the top 5 weaknesses in your draft. Then, have it rewrite the piece addressing every single flaw. It's like having a snarky editor who moonlights as a ghostwriter—minus the coffee breath and passive-aggressive sticky notes.\n\nSo, this prompt is too long to share in the newsletter. You can access the full text of this prompt in our new [Prompt Tips of the Day April Digest](https://www.theneuron.ai/explainer-articles/neuron-prompt-tips-of-the-day-april-25?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=your-eyes-your-new-dating-app-password), where we’ve included every tip from the past month.\n\nOur favorite insight? This approach isn't just about criticism. It's a stealth learning mechanism that helps you understand your writing blind spots. Each roast is a mini-masterclass in improvement.\n\n**Pro tip:** The key is in the prompt. Ask for specific, constructive feedback, not just vague criticism. Think \"surgical strike\" over \"carpet bombing\" when it comes to editing.",
+			"problem_tags": [
+				"output_quality",
+				"learning_tutoring"
+			],
+			"technique_tags": [
+				"interaction_loop",
+				"role_prompting"
+			],
+			"artifact_type": "conversation_pattern",
+			"agency_level": 2,
+			"verification_level": 2,
+			"context_strategy": [
+				"user_draft",
+				"critique_feedback"
+			],
+			"tool_model_specificity": [
+				"chatgpt"
+			],
+			"risk_governance": false,
+			"domains": [
+				"writing",
+				"editing"
+			],
+			"summary": "A two-step editing workflow where you first ask the AI to identify five weaknesses in your draft and then have it rewrite the text to address those specific flaws.",
+			"evidence": [
+				"First, ask the AI to list the top 5 weaknesses in your draft. Then, have it rewrite the piece addressing every single flaw.",
+				"This approach isn't just about criticism. It's a stealth learning mechanism that helps you understand your writing blind spots."
+			]
 		},
 		{
 			"id": "2025-05-02",
@@ -708,7 +978,36 @@
 			"month": "2025-05",
 			"title": "😺 AI for TOTAL Beginners",
 			"source": "https://www.theneurondaily.com/p/ai-for-total-beginners",
-			"markdown": "# Prompt Tip of the Day\n\n**Try this out:** When writing something complicated with AI, ask it: “Would my mom (or dad) understand this?”\n\nWe literally pulled this from our own style guide and now use it as an actual prompt with ChatGPT and Claude. The results are night-and-day clearer.\n\nInstead of asking for a simple explanation, try: “Explain \\[whatever\\] so my mom would understand it.” The AI immediately drops the technical posturing and delivers surprisingly useful explanations.\n\n**Don’t forget:** Get specific about your mom! “*Explain this to my mom who's a gardener but has never used ChatGPT*” works 10x better than generic “explain simply.”\n\n**Copy this prompt:** \n\n“Explain \\[topic\\] using the 'Would my mom understand this?' test. Make it conversational, jargon-free, and include a real-world analogy she'd relate to.”\n\n**Need to catch up on our recent tips?** Check out our [Prompt Tips of the Day](https://www.google.com/url?q=https%3A%2F%2Flink.mail.beehiiv.com%2Fss%2Fc%2Fu001.26HABC69RFxgG0sCL9wUtWmvSN7yjS-CyXSLiVgN-9WWP8Ms4A-W_jpllUWt2gwV-iDnajpSjc8eRnr6KbyjYe8BUDxUpthISuJ62hy2Jtq8qaUyKNvrd7eXZQLogiViPZR1cl3M7dLwBjl5oOtx0tLW7xEw4KofDTa4W0R4j-l9qmPL65BhETgfEfts1rrM6WQ9G8uyvJon2bmsugH6HjvTO1rjiDViD6SXuRoEZqI6xI7fRuGM41xg7IZMJhFELNXEY1Fdl51mQlREt45jP2wEoyA6g7jw-62kR2V12TP8BomLJhK4jvNx7AYqiaP2%2F4g5%2FJ5jC1jL9TpaAJ3hT7i4OHw%2Fh23%2Fh001.oslKoXu5bBiVhy7oGjTIK__1pqALwfv7xXMbtfBBWh8&source=gmail-imap&ust=1746786990000000&usg=AOvVaw3wGVsQGmxIfBa0zJDIYJhO&utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=ai-for-total-beginners) April digest to see them all in one place!"
+			"markdown": "# Prompt Tip of the Day\n\n**Try this out:** When writing something complicated with AI, ask it: “Would my mom (or dad) understand this?”\n\nWe literally pulled this from our own style guide and now use it as an actual prompt with ChatGPT and Claude. The results are night-and-day clearer.\n\nInstead of asking for a simple explanation, try: “Explain \\[whatever\\] so my mom would understand it.” The AI immediately drops the technical posturing and delivers surprisingly useful explanations.\n\n**Don’t forget:** Get specific about your mom! “*Explain this to my mom who's a gardener but has never used ChatGPT*” works 10x better than generic “explain simply.”\n\n**Copy this prompt:** \n\n“Explain \\[topic\\] using the 'Would my mom understand this?' test. Make it conversational, jargon-free, and include a real-world analogy she'd relate to.”\n\n**Need to catch up on our recent tips?** Check out our [Prompt Tips of the Day](https://www.google.com/url?q=https%3A%2F%2Flink.mail.beehiiv.com%2Fss%2Fc%2Fu001.26HABC69RFxgG0sCL9wUtWmvSN7yjS-CyXSLiVgN-9WWP8Ms4A-W_jpllUWt2gwV-iDnajpSjc8eRnr6KbyjYe8BUDxUpthISuJ62hy2Jtq8qaUyKNvrd7eXZQLogiViPZR1cl3M7dLwBjl5oOtx0tLW7xEw4KofDTa4W0R4j-l9qmPL65BhETgfEfts1rrM6WQ9G8uyvJon2bmsugH6HjvTO1rjiDViD6SXuRoEZqI6xI7fRuGM41xg7IZMJhFELNXEY1Fdl51mQlREt45jP2wEoyA6g7jw-62kR2V12TP8BomLJhK4jvNx7AYqiaP2%2F4g5%2FJ5jC1jL9TpaAJ3hT7i4OHw%2Fh23%2Fh001.oslKoXu5bBiVhy7oGjTIK__1pqALwfv7xXMbtfBBWh8&source=gmail-imap&ust=1746786990000000&usg=AOvVaw3wGVsQGmxIfBa0zJDIYJhO&utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=ai-for-total-beginners) April digest to see them all in one place!",
+			"problem_tags": [
+				"output_quality"
+			],
+			"technique_tags": [
+				"prompt_wording",
+				"role_prompting",
+				"context_engineering"
+			],
+			"artifact_type": "prompt_template",
+			"agency_level": 1,
+			"verification_level": 1,
+			"context_strategy": [
+				"target_audience_profile",
+				"analogy_request"
+			],
+			"tool_model_specificity": [
+				"chatgpt",
+				"claude"
+			],
+			"risk_governance": false,
+			"domains": [
+				"writing_communication",
+				"education_explanation"
+			],
+			"summary": "Prompt the AI to explain complex topics using the 'Would my mom understand this?' test, customizing her background to get clear, jargon-free explanations and analogies.",
+			"evidence": [
+				"Explain [topic] using the 'Would my mom understand this?' test. Make it conversational, jargon-free, and include a real-world analogy she'd relate to.",
+				"Explain this to my mom who's a gardener but has never used ChatGPT works 10x better than generic 'explain simply.'"
+			]
 		},
 		{
 			"id": "2025-05-06",
@@ -860,7 +1159,35 @@
 			"month": "2025-06",
 			"title": "😺 Monday, June 2 | PREVIEW",
 			"source": "https://www.theneurondaily.com/p/ai-can-find-exploits-security-researchers-can-t",
-			"markdown": "# Prompt Tip of the Day\n\nWant a prompt straight from a research scientist at DeepMind to help you learn through “Socratic tutoring”? Shared by Dwarkesh Patel (of the [Dwarkesh pod](https://www.youtube.com/c/DwarkeshPatel?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=ai-can-find-exploits-security-researchers-can-t)), [this prompt](https://x.com/dwarkesh_sp/status/1927870657020449089?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=ai-can-find-exploits-security-researchers-can-t) gets your AI to keep *“asking you probing questions which reveal how superficial your understanding is.”*\n\n\"I would benefit most from an explanation style in which you frequently pause to confirm, via asking me test questions, that I've understood your explanations so far. Particularly helpful are test questions related to simple, explicit examples. When you pause and ask me a test question, do not continue the explanation until I have answered the questions to your satisfaction. I.e. do not keep generating the explanation, actually wait for me to respond first. Thanks!\"\n\nJust start a new chat with your favorite AI model, copy and paste this prompt in, then ask it what you want help learning!"
+			"markdown": "# Prompt Tip of the Day\n\nWant a prompt straight from a research scientist at DeepMind to help you learn through “Socratic tutoring”? Shared by Dwarkesh Patel (of the [Dwarkesh pod](https://www.youtube.com/c/DwarkeshPatel?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=ai-can-find-exploits-security-researchers-can-t)), [this prompt](https://x.com/dwarkesh_sp/status/1927870657020449089?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=ai-can-find-exploits-security-researchers-can-t) gets your AI to keep *“asking you probing questions which reveal how superficial your understanding is.”*\n\n\"I would benefit most from an explanation style in which you frequently pause to confirm, via asking me test questions, that I've understood your explanations so far. Particularly helpful are test questions related to simple, explicit examples. When you pause and ask me a test question, do not continue the explanation until I have answered the questions to your satisfaction. I.e. do not keep generating the explanation, actually wait for me to respond first. Thanks!\"\n\nJust start a new chat with your favorite AI model, copy and paste this prompt in, then ask it what you want help learning!",
+			"problem_tags": [
+				"learning_tutoring",
+				"output_quality"
+			],
+			"technique_tags": [
+				"interaction_loop",
+				"role_prompting",
+				"prompt_structure"
+			],
+			"artifact_type": "conversation_pattern",
+			"agency_level": 2,
+			"verification_level": 1,
+			"context_strategy": [
+				"interactive_feedback",
+				"user_responses"
+			],
+			"tool_model_specificity": [],
+			"risk_governance": false,
+			"domains": [
+				"education",
+				"learning"
+			],
+			"summary": "Use a Socratic tutoring prompt to instruct the AI to explain concepts incrementally and pause to test your understanding before continuing.",
+			"evidence": [
+				"gets your AI to keep 'asking you probing questions which reveal how superficial your understanding is.'",
+				"I would benefit most from an explanation style in which you frequently pause to confirm, via asking me test questions, that I've understood your explanations so far.",
+				"When you pause and ask me a test question, do not continue the explanation until I have answered the questions to your satisfaction."
+			]
 		},
 		{
 			"id": "2025-06-03",
@@ -876,7 +1203,33 @@
 			"month": "2025-06",
 			"title": "😺 Build your first AI agent with Microsoft's free 1 hour course",
 			"source": "https://www.theneurondaily.com/p/build-your-first-ai-agent-with-microsoft-s-free-1-hour-course-441dc51a29ee",
-			"markdown": "# Prompt Tip of the Day\n\nSomething we’ve been doing lately when we need to summarize something is asking our AI to summarize “*with 100% fidelity to the original.”* This phrasing helps the AI attempt to maintain the *original meaning* of the text even when condensing it.\n\nWe saw some similar prompt advice [in this thread](https://www.reddit.com/r/ChatGPTPromptGenius/comments/1kwlhx8/this_prompt_that_can_condense_100000_words_with/?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=build-your-first-ai-agent-with-microsoft-s-free-1-hour-course), which has some other good ideas too, such as this section of the prompt:\n\n“You must condense \\[*this document*\\] **without summarizing**, **without deleting key examples, tone, or causal logic**, while maintaining **logical flow** and **emotional resonance**. **Fidelity to meaning and tone always outweighs brevity.***”*\n\nThe rest of the prompt might not be necessary depending on what you need, but try the above part out and see if it improves your summarized / condensed outputs!"
+			"markdown": "# Prompt Tip of the Day\n\nSomething we’ve been doing lately when we need to summarize something is asking our AI to summarize “*with 100% fidelity to the original.”* This phrasing helps the AI attempt to maintain the *original meaning* of the text even when condensing it.\n\nWe saw some similar prompt advice [in this thread](https://www.reddit.com/r/ChatGPTPromptGenius/comments/1kwlhx8/this_prompt_that_can_condense_100000_words_with/?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=build-your-first-ai-agent-with-microsoft-s-free-1-hour-course), which has some other good ideas too, such as this section of the prompt:\n\n“You must condense \\[*this document*\\] **without summarizing**, **without deleting key examples, tone, or causal logic**, while maintaining **logical flow** and **emotional resonance**. **Fidelity to meaning and tone always outweighs brevity.***”*\n\nThe rest of the prompt might not be necessary depending on what you need, but try the above part out and see if it improves your summarized / condensed outputs!",
+			"problem_tags": [
+				"output_quality",
+				"bias_truthfulness"
+			],
+			"technique_tags": [
+				"prompt_wording",
+				"context_engineering"
+			],
+			"artifact_type": "prompt_template",
+			"agency_level": 1,
+			"verification_level": 1,
+			"context_strategy": [
+				"constraints"
+			],
+			"tool_model_specificity": [],
+			"risk_governance": false,
+			"domains": [
+				"summarization",
+				"writing"
+			],
+			"summary": "Recommends using specific phrasing to condense documents while preserving their original meaning, tone, examples, and causal logic.",
+			"evidence": [
+				"asking our AI to summarize “with 100% fidelity to the original.”",
+				"You must condense [this document] without summarizing, without deleting key examples, tone, or causal logic",
+				"Fidelity to meaning and tone always outweighs brevity."
+			]
 		},
 		{
 			"id": "2025-06-05",
@@ -1004,7 +1357,39 @@
 			"month": "2025-07",
 			"title": "😸 Microsoft AI beats doctors 🤖",
 			"source": "https://www.theneurondaily.com/p/microsoft-ai-beats-doctors",
-			"markdown": "# Prompt Tip of the Day\n\nPhil Scmid wrote a [great blog breaking down “context engineering”](https://www.philschmid.de/context-engineering?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=microsoft-ai-beats-doctors) and what it means beyond your typical prompt. **The TL;DR = It's about building systems that give AI all the right information, tools, and format at the right time.**\n\nThink of context as everything your AI sees: instructions, conversation history, retrieved documents, available tools, even output format requirements.\n\n[![](https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,format=auto,onerror=redirect,quality=80/uploads/asset/file/cd0d1850-fd72-4648-9b8e-fea9f65c77eb/Screenshot_2025-06-30_at_7.39.33_PM.png?t=1751338904)](https://www.philschmid.de/context-engineering?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=microsoft-ai-beats-doctors)\n\n[\n\nCredit: Phil Schmid\n\n](https://www.philschmid.de/context-engineering?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=microsoft-ai-beats-doctors)\n\nPhil's example shows the difference between a “cheap demo” agent that only sees a basic request, versus a “magical” agent that has access to your calendar, past emails, contact info, and scheduling tools.\n\nInstead of a robotic “What time works for you?” response, you get: “Tomorrow's packed on my end, back-to-back all day. Thursday AM free if that works? Sent an invite, lmk if it works.”\n\nThe magic isn't in the prompt. It's in the *prep work* that makes the prompt unnecessary.\n\n**Here’s how to put this practice:** Before you prompt “help me schedule a meeting,” first gather your calendar, the other person's availability preferences, and past meeting patterns, then let the AI suggest optimal times. Try using a tool like [n8n](https://n8n.io/?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=microsoft-ai-beats-doctors) or OpenAI’s new [connectors system](https://help.openai.com/en/articles/11487775-connectors-in-chatgpt?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=microsoft-ai-beats-doctors) to pool this data all in one place for your AI to access.\n\n*Want more like this?* [*Check out all of our Prompt Tips of the Day from June here.*](https://www.theneuron.ai/explainer-articles/the-neuron-prompt-tips-of-the-day-june-2025?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=microsoft-ai-beats-doctors) \n\n***P.S:*** *[Completely new to AI? Start here!](https://www.theneuron.ai/newsletter/ai-for-total-beginners?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=microsoft-ai-beats-doctors)*"
+			"markdown": "# Prompt Tip of the Day\n\nPhil Scmid wrote a [great blog breaking down “context engineering”](https://www.philschmid.de/context-engineering?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=microsoft-ai-beats-doctors) and what it means beyond your typical prompt. **The TL;DR = It's about building systems that give AI all the right information, tools, and format at the right time.**\n\nThink of context as everything your AI sees: instructions, conversation history, retrieved documents, available tools, even output format requirements.\n\n[![](https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,format=auto,onerror=redirect,quality=80/uploads/asset/file/cd0d1850-fd72-4648-9b8e-fea9f65c77eb/Screenshot_2025-06-30_at_7.39.33_PM.png?t=1751338904)](https://www.philschmid.de/context-engineering?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=microsoft-ai-beats-doctors)\n\n[\n\nCredit: Phil Schmid\n\n](https://www.philschmid.de/context-engineering?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=microsoft-ai-beats-doctors)\n\nPhil's example shows the difference between a “cheap demo” agent that only sees a basic request, versus a “magical” agent that has access to your calendar, past emails, contact info, and scheduling tools.\n\nInstead of a robotic “What time works for you?” response, you get: “Tomorrow's packed on my end, back-to-back all day. Thursday AM free if that works? Sent an invite, lmk if it works.”\n\nThe magic isn't in the prompt. It's in the *prep work* that makes the prompt unnecessary.\n\n**Here’s how to put this practice:** Before you prompt “help me schedule a meeting,” first gather your calendar, the other person's availability preferences, and past meeting patterns, then let the AI suggest optimal times. Try using a tool like [n8n](https://n8n.io/?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=microsoft-ai-beats-doctors) or OpenAI’s new [connectors system](https://help.openai.com/en/articles/11487775-connectors-in-chatgpt?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=microsoft-ai-beats-doctors) to pool this data all in one place for your AI to access.\n\n*Want more like this?* [*Check out all of our Prompt Tips of the Day from June here.*](https://www.theneuron.ai/explainer-articles/the-neuron-prompt-tips-of-the-day-june-2025?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=microsoft-ai-beats-doctors) \n\n***P.S:*** *[Completely new to AI? Start here!](https://www.theneuron.ai/newsletter/ai-for-total-beginners?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=microsoft-ai-beats-doctors)*",
+			"problem_tags": [
+				"context_acquisition",
+				"workflow_reliability",
+				"domain_tool_use"
+			],
+			"technique_tags": [
+				"context_engineering",
+				"tool_routing"
+			],
+			"artifact_type": "conceptual_advice",
+			"agency_level": 3,
+			"verification_level": 0,
+			"context_strategy": [
+				"calendar_data",
+				"email_history",
+				"user_preferences"
+			],
+			"tool_model_specificity": [
+				"n8n",
+				"openai_connectors"
+			],
+			"risk_governance": false,
+			"domains": [
+				"scheduling",
+				"productivity"
+			],
+			"summary": "Explains context engineering as the practice of integrating background data, tools, and formats to enable highly personalized and effective AI outputs like automated scheduling.",
+			"evidence": [
+				"It's about building systems that give AI all the right information, tools, and format at the right time.",
+				"The magic isn't in the prompt. It's in the prep work that makes the prompt unnecessary.",
+				"Try using a tool like n8n or OpenAI’s new connectors system to pool this data all in one place for your AI to access."
+			]
 		},
 		{
 			"id": "2025-07-03",
@@ -1020,7 +1405,28 @@
 			"month": "2025-07",
 			"title": "😺 The AI invasion of YouTube (and Hollywood) has begun...",
 			"source": "https://www.theneurondaily.com/p/the-ai-invasion-of-youtube-and-hollywood-has-begun",
-			"markdown": "# Prompt Tip of the Day\n\nHere's a micro-adjustment that makes your AI way more responsive: instead of telling your AI what NOT to do, like saying “don't do X”, turn the negative framing (“don’t”) into a positive framing, like: “avoid.”\n\nSo instead of “don't use jargon,” try “avoid jargon.” Instead of “don't be wordy,” say “avoid being wordy” or even better, “be concise.” It's the same instruction, just reframed in a way that the AI’s training responds to better.\n\n**Remember:** It's not about going fully positive. Sometimes you need to give negative instructions. The trick is reframing the instruction into a positive action the Ai can act on. *This is not unlike directing actors… giving the AI a positive verb to “act” on.*\n\n*[Check out all of our Prompt Tips of the Day from June here.](https://www.theneuron.ai/explainer-articles/the-neuron-prompt-tips-of-the-day-june-2025?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=the-ai-invasion-of-youtube-and-hollywood-has-begun)* \n\n***P.S:*** *[Completely new to AI? Start here!](https://www.theneuron.ai/newsletter/ai-for-total-beginners?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=the-ai-invasion-of-youtube-and-hollywood-has-begun)*"
+			"markdown": "# Prompt Tip of the Day\n\nHere's a micro-adjustment that makes your AI way more responsive: instead of telling your AI what NOT to do, like saying “don't do X”, turn the negative framing (“don’t”) into a positive framing, like: “avoid.”\n\nSo instead of “don't use jargon,” try “avoid jargon.” Instead of “don't be wordy,” say “avoid being wordy” or even better, “be concise.” It's the same instruction, just reframed in a way that the AI’s training responds to better.\n\n**Remember:** It's not about going fully positive. Sometimes you need to give negative instructions. The trick is reframing the instruction into a positive action the Ai can act on. *This is not unlike directing actors… giving the AI a positive verb to “act” on.*\n\n*[Check out all of our Prompt Tips of the Day from June here.](https://www.theneuron.ai/explainer-articles/the-neuron-prompt-tips-of-the-day-june-2025?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=the-ai-invasion-of-youtube-and-hollywood-has-begun)* \n\n***P.S:*** *[Completely new to AI? Start here!](https://www.theneuron.ai/newsletter/ai-for-total-beginners?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=the-ai-invasion-of-youtube-and-hollywood-has-begun)*",
+			"problem_tags": [
+				"output_quality"
+			],
+			"technique_tags": [
+				"prompt_wording"
+			],
+			"artifact_type": "conceptual_advice",
+			"agency_level": 0,
+			"verification_level": 1,
+			"context_strategy": [],
+			"tool_model_specificity": [],
+			"risk_governance": false,
+			"domains": [
+				"writing",
+				"general_prompting"
+			],
+			"summary": "Reframe negative instructions by replacing 'don't' with 'avoid' or positive actions to make the AI more responsive.",
+			"evidence": [
+				"instead of telling your AI what NOT to do, like saying “don't do X”, turn the negative framing (“don’t”) into a positive framing, like: “avoid.”",
+				"The trick is reframing the instruction into a positive action the Ai can act on."
+			]
 		},
 		{
 			"id": "2025-07-08",
@@ -1172,7 +1578,39 @@
 			"month": "2025-08",
 			"title": "😺Everyone's an (AI) TV showrunner now...",
 			"source": "https://www.theneurondaily.com/p/everyone-s-an-ai-tv-showrunner-now",
-			"markdown": "# Prompt Tip of the Day\n\nIf you haven’t yet, you need to [watch this one hour deep dive from Anthropic on prompt engineering](https://youtu.be/T9aRN5JkmL8?si=dv_GNPLqnPxbLxb2&utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=everyone-s-an-ai-tv-showrunner-now)—or better yet, go to YouTube, click show transcript, copy said transcript, and paste it into your AI tool (ChatGPT, Claude, Gemini, Grok) and ask it to some variation of the following (might need to tweak this):\n\n“Please distill each and every unique actionable tip, trick, anecdote, piece of advice, or otherwise useful discussion point for prompting from this transcript into a bullet point list. Then, turn all of the advice you found into a prompt template I can use to accomplish any task (structure it so all I have to do is add my specific context, based on the task at hand, in the context window along with this prompt optimizer prompt, so that this prompt will spit out a newly optimized prompt for said task).”\n\nOnce it gives you the prompt, make a new Project in ChatGPT or Claude, save that prompt as the custom instructions / project instructions, and you have a built in prompt optimizer where you can paste in any goal and context and it’ll spit out an optimized prompt.\n\nAfter that, go back and actually watch the video, because there’s some key tips on how YOU (an actual human) need to work with AI that are just top notch.\n\n*[Check out all of our Prompt Tips of the Day from July here.](https://www.theneuron.ai/explainer-articles/the-neurons-ai-research-digest-for-july-2025?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=everyone-s-an-ai-tv-showrunner-now)* \n\n***P.S:*** *[Completely new to AI? Start here!](https://www.theneuron.ai/newsletter/ai-for-total-beginners?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=everyone-s-an-ai-tv-showrunner-now)*"
+			"markdown": "# Prompt Tip of the Day\n\nIf you haven’t yet, you need to [watch this one hour deep dive from Anthropic on prompt engineering](https://youtu.be/T9aRN5JkmL8?si=dv_GNPLqnPxbLxb2&utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=everyone-s-an-ai-tv-showrunner-now)—or better yet, go to YouTube, click show transcript, copy said transcript, and paste it into your AI tool (ChatGPT, Claude, Gemini, Grok) and ask it to some variation of the following (might need to tweak this):\n\n“Please distill each and every unique actionable tip, trick, anecdote, piece of advice, or otherwise useful discussion point for prompting from this transcript into a bullet point list. Then, turn all of the advice you found into a prompt template I can use to accomplish any task (structure it so all I have to do is add my specific context, based on the task at hand, in the context window along with this prompt optimizer prompt, so that this prompt will spit out a newly optimized prompt for said task).”\n\nOnce it gives you the prompt, make a new Project in ChatGPT or Claude, save that prompt as the custom instructions / project instructions, and you have a built in prompt optimizer where you can paste in any goal and context and it’ll spit out an optimized prompt.\n\nAfter that, go back and actually watch the video, because there’s some key tips on how YOU (an actual human) need to work with AI that are just top notch.\n\n*[Check out all of our Prompt Tips of the Day from July here.](https://www.theneuron.ai/explainer-articles/the-neurons-ai-research-digest-for-july-2025?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=everyone-s-an-ai-tv-showrunner-now)* \n\n***P.S:*** *[Completely new to AI? Start here!](https://www.theneuron.ai/newsletter/ai-for-total-beginners?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=everyone-s-an-ai-tv-showrunner-now)*",
+			"problem_tags": [
+				"output_quality",
+				"workflow_reliability"
+			],
+			"technique_tags": [
+				"context_engineering",
+				"memory_knowledge_base",
+				"prompt_structure"
+			],
+			"artifact_type": "workflow",
+			"agency_level": 1,
+			"verification_level": 0,
+			"context_strategy": [
+				"youtube_transcript",
+				"project_instructions"
+			],
+			"tool_model_specificity": [
+				"chatgpt_projects",
+				"claude_projects",
+				"chatgpt",
+				"claude"
+			],
+			"risk_governance": false,
+			"domains": [
+				"prompt_engineering"
+			],
+			"summary": "Extract prompt engineering tips from a YouTube transcript to create a reusable prompt optimizer template, then save it in ChatGPT or Claude Projects.",
+			"evidence": [
+				"copy said transcript, and paste it into your AI tool... and ask it to... distill each and every unique actionable tip",
+				"turn all of the advice you found into a prompt template I can use to accomplish any task",
+				"save that prompt as the custom instructions / project instructions, and you have a built in prompt optimizer"
+			]
 		},
 		{
 			"id": "2025-08-04",
@@ -1188,7 +1626,37 @@
 			"month": "2025-08",
 			"title": "😺 Microsoft says these jobs are toast...",
 			"source": "https://www.theneurondaily.com/p/microsoft-says-these-jobs-are-toast",
-			"markdown": "# Prompt Tip of the Day\n\nIt’s August. School is soon to be back in session. It’s probably got a lot of you students out there [feeling like this](https://www.reddit.com/r/ChatGPT/comments/1mh65pk/frrr/?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=microsoft-says-these-jobs-are-toast):\n\nWell, in honor of BTS (*not the Korean band),* here’s [a prompt](https://www.reddit.com/r/ChatGPT/comments/1k9tl8w/the_prompt_i_use_to_study_with_gpt/?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=microsoft-says-these-jobs-are-toast) for helping you study with ChatGPT:\n\nI'm going to upload a screenshot of a textbook page. Read it to me verbatim and then explain any technical parts in an easy-to-understand way. After that ask me 3 multiple choice questions (one at a time) based on the text. After I've answered the questions ask for the next upload.\n\nAnyone can use this to help them understand any concept they’re trying to learn, btw\n\nOf course, the top comment in response to this was *“excuse me sir, but do you know* [*NotebookLM?*](https://notebooklm.google.com/?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=microsoft-says-these-jobs-are-toast)*”*\n\nNotebookLM can make video overviews now, it can create study maps and mind maps for you, and of course, it can create a custom podcast on any topic that you can interrupt (via “Interactive Mode”) and ask questions to (you can even request the hosts to act “as close to a Harvard professor” as possible). Enjoy!\n\n*[Check out all of our Prompt Tips of the Day from July here.](https://www.theneuron.ai/explainer-articles/the-neuron-prompt-tips-of-the-day--july-2025?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=microsoft-says-these-jobs-are-toast)*"
+			"markdown": "# Prompt Tip of the Day\n\nIt’s August. School is soon to be back in session. It’s probably got a lot of you students out there [feeling like this](https://www.reddit.com/r/ChatGPT/comments/1mh65pk/frrr/?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=microsoft-says-these-jobs-are-toast):\n\nWell, in honor of BTS (*not the Korean band),* here’s [a prompt](https://www.reddit.com/r/ChatGPT/comments/1k9tl8w/the_prompt_i_use_to_study_with_gpt/?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=microsoft-says-these-jobs-are-toast) for helping you study with ChatGPT:\n\nI'm going to upload a screenshot of a textbook page. Read it to me verbatim and then explain any technical parts in an easy-to-understand way. After that ask me 3 multiple choice questions (one at a time) based on the text. After I've answered the questions ask for the next upload.\n\nAnyone can use this to help them understand any concept they’re trying to learn, btw\n\nOf course, the top comment in response to this was *“excuse me sir, but do you know* [*NotebookLM?*](https://notebooklm.google.com/?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=microsoft-says-these-jobs-are-toast)*”*\n\nNotebookLM can make video overviews now, it can create study maps and mind maps for you, and of course, it can create a custom podcast on any topic that you can interrupt (via “Interactive Mode”) and ask questions to (you can even request the hosts to act “as close to a Harvard professor” as possible). Enjoy!\n\n*[Check out all of our Prompt Tips of the Day from July here.](https://www.theneuron.ai/explainer-articles/the-neuron-prompt-tips-of-the-day--july-2025?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=microsoft-says-these-jobs-are-toast)*",
+			"problem_tags": [
+				"learning_tutoring",
+				"output_quality"
+			],
+			"technique_tags": [
+				"interaction_loop",
+				"multimodal_context",
+				"context_engineering"
+			],
+			"artifact_type": "conversation_pattern",
+			"agency_level": 2,
+			"verification_level": 1,
+			"context_strategy": [
+				"screenshot",
+				"textbook_upload"
+			],
+			"tool_model_specificity": [
+				"chatgpt",
+				"notebooklm"
+			],
+			"risk_governance": false,
+			"domains": [
+				"education",
+				"academic_study"
+			],
+			"summary": "Provides a prompt pattern for studying textbook pages by uploading screenshots, receiving simplified explanations, and answering sequential multiple-choice questions.",
+			"evidence": [
+				"I'm going to upload a screenshot of a textbook page. Read it to me verbatim and then explain any technical parts in an easy-to-understand way.",
+				"After that ask me 3 multiple choice questions (one at a time) based on the text. After I've answered the questions ask for the next upload."
+			]
 		},
 		{
 			"id": "2025-08-06",
@@ -1340,7 +1808,37 @@
 			"month": "2025-09",
 			"title": "😺 Are you ready for AI school?",
 			"source": "https://www.theneurondaily.com/p/are-you-ready-for-ai-school",
-			"markdown": "# Prompt Tip of the Day.\n\nTransform ChatGPT-5 into your productivity sidekick with [these nine simple prompts](https://www.tomsguide.com/ai/9-chatgpt-5-prompts-that-will-instantly-boost-your-productivity?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=are-you-ready-for-ai-school) from Amanda Caswell at Tom's Guide.\n\nThe standouts: *“Summarize this for me like I'm on a deadline”* for quick document reviews, *“convert the following notes into a prioritized to-do list”* to organize brain dumps, and *“find the hidden action items in this meeting transcript”* when you spaced out during calls. *Sometimes, simple commands are just better.*\n\n[Check out all of our prompt tips of the day from August here!](https://www.theneuron.ai/explainer-articles/the-neuron-prompt-tips-of-the-day--august-2025?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=are-you-ready-for-ai-school)"
+			"markdown": "# Prompt Tip of the Day.\n\nTransform ChatGPT-5 into your productivity sidekick with [these nine simple prompts](https://www.tomsguide.com/ai/9-chatgpt-5-prompts-that-will-instantly-boost-your-productivity?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=are-you-ready-for-ai-school) from Amanda Caswell at Tom's Guide.\n\nThe standouts: *“Summarize this for me like I'm on a deadline”* for quick document reviews, *“convert the following notes into a prioritized to-do list”* to organize brain dumps, and *“find the hidden action items in this meeting transcript”* when you spaced out during calls. *Sometimes, simple commands are just better.*\n\n[Check out all of our prompt tips of the day from August here!](https://www.theneuron.ai/explainer-articles/the-neuron-prompt-tips-of-the-day--august-2025?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=are-you-ready-for-ai-school)",
+			"problem_tags": [
+				"output_quality",
+				"workflow_reliability"
+			],
+			"technique_tags": [
+				"prompt_wording",
+				"context_engineering"
+			],
+			"artifact_type": "one_shot_prompt",
+			"agency_level": 1,
+			"verification_level": 0,
+			"context_strategy": [
+				"meeting_transcripts",
+				"user_notes"
+			],
+			"tool_model_specificity": [
+				"chatgpt_5"
+			],
+			"risk_governance": false,
+			"domains": [
+				"productivity",
+				"task_management",
+				"meeting_management"
+			],
+			"summary": "Recommends using simple, direct prompts to quickly summarize documents, prioritize notes, and extract action items from meeting transcripts.",
+			"evidence": [
+				"“Summarize this for me like I'm on a deadline”",
+				"“convert the following notes into a prioritized to-do list”",
+				"“find the hidden action items in this meeting transcript”"
+			]
 		},
 		{
 			"id": "2025-09-03",
@@ -1356,7 +1854,36 @@
 			"month": "2025-09",
 			"title": "😺 Is Real-Time AI Video Technology the Future of Video Games?",
 			"source": "https://www.theneurondaily.com/p/is-real-time-ai-video-technology-the-future-of-video-games",
-			"markdown": "# Prompt Tip of the Day.\n\nMost people use AI like it's Google—type a question, cross fingers, hope for magic. But Ruben Dominguez Ibar from The VC Corner says we're doing it all wrong [in his comprehensive prompting guide](https://www.thevccorner.com/p/guide-writing-powerful-ai-prompts?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=is-real-time-ai-video-technology-the-future-of-video-games).\n\nHis game-changer? Think of prompts as code, not questions. The better your input logic, the better your output.\n\nRuben breaks down the “5 Pillars of Perfect Prompts”: Role (who is the AI?), Goal (what do you want?), Context (essential background), Constraints (format/length/tone), and Examples (show what good looks like).\n\n**He also shares two frameworks:** CLEAR (Concise, Logical, Explicit, Adaptive, Reflective) for creative tasks, and RGIO (Role, Goal, Input, Output) for structured requests.\n\nAs Ruben says, bad prompts are expensive: they waste time, money, and sanity through endless retries and vague results. *Check out his guide instead!*\n\n[Check out all of our prompt tips of the day from August here!](https://www.theneuron.ai/explainer-articles/the-neuron-prompt-tips-of-the-day--august-2025?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=is-real-time-ai-video-technology-the-future-of-video-games)"
+			"markdown": "# Prompt Tip of the Day.\n\nMost people use AI like it's Google—type a question, cross fingers, hope for magic. But Ruben Dominguez Ibar from The VC Corner says we're doing it all wrong [in his comprehensive prompting guide](https://www.thevccorner.com/p/guide-writing-powerful-ai-prompts?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=is-real-time-ai-video-technology-the-future-of-video-games).\n\nHis game-changer? Think of prompts as code, not questions. The better your input logic, the better your output.\n\nRuben breaks down the “5 Pillars of Perfect Prompts”: Role (who is the AI?), Goal (what do you want?), Context (essential background), Constraints (format/length/tone), and Examples (show what good looks like).\n\n**He also shares two frameworks:** CLEAR (Concise, Logical, Explicit, Adaptive, Reflective) for creative tasks, and RGIO (Role, Goal, Input, Output) for structured requests.\n\nAs Ruben says, bad prompts are expensive: they waste time, money, and sanity through endless retries and vague results. *Check out his guide instead!*\n\n[Check out all of our prompt tips of the day from August here!](https://www.theneuron.ai/explainer-articles/the-neuron-prompt-tips-of-the-day--august-2025?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=is-real-time-ai-video-technology-the-future-of-video-games)",
+			"problem_tags": [
+				"output_quality",
+				"workflow_reliability"
+			],
+			"technique_tags": [
+				"prompt_structure",
+				"role_prompting",
+				"context_engineering"
+			],
+			"artifact_type": "conceptual_advice",
+			"agency_level": 1,
+			"verification_level": 1,
+			"context_strategy": [
+				"structured_prompting",
+				"few_shot_examples",
+				"constraints"
+			],
+			"tool_model_specificity": [],
+			"risk_governance": false,
+			"domains": [
+				"general_productivity",
+				"creative_writing"
+			],
+			"summary": "Recommends treating prompts like code by using structured frameworks such as the '5 Pillars', CLEAR, or RGIO to improve output quality and avoid wasted retries.",
+			"evidence": [
+				"Think of prompts as code, not questions.",
+				"Ruben breaks down the “5 Pillars of Perfect Prompts”: Role (who is the AI?), Goal (what do you want?), Context (essential background), Constraints (format/length/tone), and Examples (show what good looks like).",
+				"He also shares two frameworks: CLEAR (Concise, Logical, Explicit, Adaptive, Reflective) for creative tasks, and RGIO (Role, Goal, Input, Output) for structured requests."
+			]
 		},
 		{
 			"id": "2025-09-05",
@@ -1524,7 +2051,40 @@
 			"month": "2025-10",
 			"title": "😸 Meet Sora 2: OpenAI's new \"multi-player meme creation machine\"",
 			"source": "https://www.theneurondaily.com/p/meet-sora-2-openai-s-new-multi-player-meme-creation-machine",
-			"markdown": "# Prompt Tip of the Day\n\nAnthropic just [dropped a guide on “effective context engineering,”](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=meet-sora-2-openai-s-new-multi-player-meme-creation-machine) and the headline point is this: “Stop cramming everything into your AI prompts.” This is a great blog if you want to build your own agents!\n\n**The big idea:** Context (what you share with the AI) is like your AI's working memory, and it has an attention budget. Stuff too much information in there, and it loses focus *(just like us during 3pm meetings @\\_\\_@ ).*\n\nHere's what actually matters when building AI workflows:\n\n-   **Write prompts at the “right altitude.”** Not too rigid (“if user says X, do Y”), not too vague (“be helpful”). Find the Goldilocks zone that gives clear guidance without micromanaging.\n\n-   **Keep your toolset minimal.** If you can't tell which tool an AI should use in a situation, neither can it. *Clarity beats coverage.*\n\n-   **Use diverse examples, not exhaustive lists.** Show the AI 3-5 great examples of what you want instead of listing every possible edge case.\n\nInterestingly, Anthropic's Claude Code doesn't pre-load entire codebases into context. Instead, it uses tools to pull files “just in time”, like how you don't memorize your entire filing cabinet, you just remember where things are.\n\n**TL;DR?** Treat context like a precious resource. Less is often more. We [tried to break down all this advice on the website](https://www.theneuron.ai/explainer-articles/anthropic-just-changed-the-rules-for-working-with-ai-and-prompting-isnt-the-main-game-anymore?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=meet-sora-2-openai-s-new-multi-player-meme-creation-machine) here. Check it out!"
+			"markdown": "# Prompt Tip of the Day\n\nAnthropic just [dropped a guide on “effective context engineering,”](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=meet-sora-2-openai-s-new-multi-player-meme-creation-machine) and the headline point is this: “Stop cramming everything into your AI prompts.” This is a great blog if you want to build your own agents!\n\n**The big idea:** Context (what you share with the AI) is like your AI's working memory, and it has an attention budget. Stuff too much information in there, and it loses focus *(just like us during 3pm meetings @\\_\\_@ ).*\n\nHere's what actually matters when building AI workflows:\n\n-   **Write prompts at the “right altitude.”** Not too rigid (“if user says X, do Y”), not too vague (“be helpful”). Find the Goldilocks zone that gives clear guidance without micromanaging.\n\n-   **Keep your toolset minimal.** If you can't tell which tool an AI should use in a situation, neither can it. *Clarity beats coverage.*\n\n-   **Use diverse examples, not exhaustive lists.** Show the AI 3-5 great examples of what you want instead of listing every possible edge case.\n\nInterestingly, Anthropic's Claude Code doesn't pre-load entire codebases into context. Instead, it uses tools to pull files “just in time”, like how you don't memorize your entire filing cabinet, you just remember where things are.\n\n**TL;DR?** Treat context like a precious resource. Less is often more. We [tried to break down all this advice on the website](https://www.theneuron.ai/explainer-articles/anthropic-just-changed-the-rules-for-working-with-ai-and-prompting-isnt-the-main-game-anymore?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=meet-sora-2-openai-s-new-multi-player-meme-creation-machine) here. Check it out!",
+			"problem_tags": [
+				"context_acquisition",
+				"workflow_reliability",
+				"agent_delegation"
+			],
+			"technique_tags": [
+				"context_engineering",
+				"tool_routing",
+				"prompt_structure"
+			],
+			"artifact_type": "conceptual_advice",
+			"agency_level": 3,
+			"verification_level": 0,
+			"context_strategy": [
+				"just_in_time_retrieval",
+				"few_shot_examples",
+				"context_budgeting"
+			],
+			"tool_model_specificity": [
+				"claude_code",
+				"anthropic_claude"
+			],
+			"risk_governance": false,
+			"domains": [
+				"software_engineering",
+				"agent_design"
+			],
+			"summary": "Advises treating context as a precious resource by keeping toolsets minimal, writing prompts at a balanced altitude, and using a few diverse examples instead of exhaustive lists.",
+			"evidence": [
+				"Stop cramming everything into your AI prompts.",
+				"Treat context like a precious resource. Less is often more.",
+				"Use diverse examples, not exhaustive lists."
+			]
 		},
 		{
 			"id": "2025-10-02",
@@ -1540,7 +2100,42 @@
 			"month": "2025-10",
 			"title": "😺 IBM just beat models 12x its size",
 			"source": "https://www.theneurondaily.com/p/ibm-just-beat-models-12x-its-size",
-			"markdown": "# Prompt Tip of the Day\n\nDwarkesh Patel gave a [great talk on the future of AI at HubSpot INBOUND](https://youtu.be/VwLE2KqX9xU?si=TqBBHQDGSiSGMOXc&utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=ibm-just-beat-models-12x-its-size), some of which might be familiar to us Neuron readers, and some that’s new (*like his current timeline* *[for a continually learning AGI](https://youtu.be/VwLE2KqX9xU?si=ZT5XrQIskL-kitnE&t=956&utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=ibm-just-beat-models-12x-its-size)* 👀*)* but most importantly, he had this advice to share on what he uses AI for:\n\n1.  **Build a master doc with everything**: Dwarkesh keeps one 20K-word Google Doc with all his work context—problem logs, meeting notes, email templates, common prompts. He pastes it at the start of relevant AI sessions. LLMs can instantly digest hundreds of pages of your company knowledge before answering. Humans can't do that.\n\n2.  **Use AI as a Socratic tutor, not a lecturer**: Instead of “explain X,” try: *“Act as a Socratic tutor. Ask me questions that help me understand this concept. Don't move on until I've proven I get it.”* Research by Benjamin Bloom found that one-on-one tutoring beats classroom learning by [two standard deviations](https://en.wikipedia.org/wiki/Bloom%27s_2_sigma_problem?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=ibm-just-beat-models-12x-its-size). We can finally access expert tutors across every field at a moment's notice—but only if we prompt them right (*or use the “**[study and learn](https://chatgpt.com/?hints=study&utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=ibm-just-beat-models-12x-its-size)**” mode)*.\n\n3.  **Don't wait for your org's AI tools**: They're slow and often outdated. Instead, experiment yourself. Most AI tools are free or $20/month (though the best tiers cost ~$200, and the level of quality you get is often much higher, and if you use the API, you can pay per use via a tool [like OpenRouter](https://openrouter.ai/?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=ibm-just-beat-models-12x-its-size); [here’s how](https://www.youtube.com/watch?v=XK8Kp4Tkb88&utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=ibm-just-beat-models-12x-its-size)).\n\n**Our favorite insight:** LLMs can't learn on the job over months like humans, but they *can* instantly absorb your entire institutional knowledge before every single response… *a superpower even humans don't have.*"
+			"markdown": "# Prompt Tip of the Day\n\nDwarkesh Patel gave a [great talk on the future of AI at HubSpot INBOUND](https://youtu.be/VwLE2KqX9xU?si=TqBBHQDGSiSGMOXc&utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=ibm-just-beat-models-12x-its-size), some of which might be familiar to us Neuron readers, and some that’s new (*like his current timeline* *[for a continually learning AGI](https://youtu.be/VwLE2KqX9xU?si=ZT5XrQIskL-kitnE&t=956&utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=ibm-just-beat-models-12x-its-size)* 👀*)* but most importantly, he had this advice to share on what he uses AI for:\n\n1.  **Build a master doc with everything**: Dwarkesh keeps one 20K-word Google Doc with all his work context—problem logs, meeting notes, email templates, common prompts. He pastes it at the start of relevant AI sessions. LLMs can instantly digest hundreds of pages of your company knowledge before answering. Humans can't do that.\n\n2.  **Use AI as a Socratic tutor, not a lecturer**: Instead of “explain X,” try: *“Act as a Socratic tutor. Ask me questions that help me understand this concept. Don't move on until I've proven I get it.”* Research by Benjamin Bloom found that one-on-one tutoring beats classroom learning by [two standard deviations](https://en.wikipedia.org/wiki/Bloom%27s_2_sigma_problem?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=ibm-just-beat-models-12x-its-size). We can finally access expert tutors across every field at a moment's notice—but only if we prompt them right (*or use the “**[study and learn](https://chatgpt.com/?hints=study&utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=ibm-just-beat-models-12x-its-size)**” mode)*.\n\n3.  **Don't wait for your org's AI tools**: They're slow and often outdated. Instead, experiment yourself. Most AI tools are free or $20/month (though the best tiers cost ~$200, and the level of quality you get is often much higher, and if you use the API, you can pay per use via a tool [like OpenRouter](https://openrouter.ai/?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=ibm-just-beat-models-12x-its-size); [here’s how](https://www.youtube.com/watch?v=XK8Kp4Tkb88&utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=ibm-just-beat-models-12x-its-size)).\n\n**Our favorite insight:** LLMs can't learn on the job over months like humans, but they *can* instantly absorb your entire institutional knowledge before every single response… *a superpower even humans don't have.*",
+			"problem_tags": [
+				"context_acquisition",
+				"learning_tutoring",
+				"domain_tool_use"
+			],
+			"technique_tags": [
+				"context_engineering",
+				"role_prompting",
+				"interaction_loop"
+			],
+			"artifact_type": "conceptual_advice",
+			"agency_level": 2,
+			"verification_level": 0,
+			"context_strategy": [
+				"master_document",
+				"institutional_knowledge",
+				"work_context"
+			],
+			"tool_model_specificity": [
+				"google_docs",
+				"openrouter",
+				"chatgpt"
+			],
+			"risk_governance": false,
+			"domains": [
+				"productivity",
+				"education",
+				"knowledge_management"
+			],
+			"summary": "Maintain a comprehensive master document of work context to feed into AI sessions, and prompt the AI as a Socratic tutor to improve learning.",
+			"evidence": [
+				"Build a master doc with everything: Dwarkesh keeps one 20K-word Google Doc with all his work context",
+				"Use AI as a Socratic tutor, not a lecturer",
+				"LLMs can't learn on the job over months like humans, but they can instantly absorb your entire institutional knowledge before every single response"
+			]
 		},
 		{
 			"id": "2025-10-06",
@@ -1716,7 +2311,32 @@
 			"month": "2025-11",
 			"title": "😸 That $20K robot? It's just a guy with a VR headset",
 			"source": "https://www.theneurondaily.com/p/that-20k-robot-it-s-a-guy-with-a-vr-headset",
-			"markdown": "# Prompt Tip of the Day\n\nHarvard Professor and author Arthur Brooks went on CNBC last week to promote his current book, the “Happiness Files”, when [the topic of AI and its impact on happiness came up](https://youtu.be/dsBSRTXDlaU?si=LqRshU8Q9OBWn_wO&t=520&utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=that-20k-robot-it-s-just-a-guy-with-a-vr-headset), and what he said *REALLY* made sense to us.\n\nSee, Brooks just wrote a book about Happiness, and according to his research, the happiest people focus on **four things** that AI fundamentally can't replace: **faith**, **family**, **friends**, and **work** **that feels like a calling**.\n\nHowever, he has ANOTHER new book coming out next March about how we've fundamentally changed our brains with technology. The issue = because we’re always using tech, we're overusing our left brain hemisphere (things and tasks) while neglecting our right hemisphere (mystery and meaning).\n\nHow does AI fit into this mix? Here’s what Arthur says\n\n**The AI Happiness Framework:**\n\n-   ✅ **DO use AI for:** Automating left brain “tasks” to free up time for right brain meaning, i.e your kids, spouse, and real world relationships.\n\n-   ❌ **DON'T use AI as:** Your therapist, friend, or confidant. Brooks warns: *“Your brain knows it's being used incorrectly, and you'll get sad, anxious, and lonely.”*\n\n**To us, this means you should think of AI as your left-brain assistant**: great for drafting emails and content, generating code snippets you’d otherwise be scouring Stack Overflow for, analyzing data for trends, or organizing and summarizing large chunks of information (don’t forget to add *“with 100% fidelity to the original”* 😉).\n\nBut the moment you finish those tasks? Close the laptop. Use that reclaimed time for what ACTUALLY makes us humans happy: messy, meaningful, face-to-face connection.\n\n**Now, if you do use AI for emotional support, try this prompt approach:** Instead of asking AI to “help me feel better about X” or “give me advice on my relationship / this situation,” think about what all you need to do today that’s stressing you out, make a list of tasks AI can assist you with instead, then have it knock out those lesser stressors so you can chat with your actual friends / family on those more important “meaning” issues.\n\nUsing AI to buy back time for the stuff that matters. *That’s the REAL productivity hack.*"
+			"markdown": "# Prompt Tip of the Day\n\nHarvard Professor and author Arthur Brooks went on CNBC last week to promote his current book, the “Happiness Files”, when [the topic of AI and its impact on happiness came up](https://youtu.be/dsBSRTXDlaU?si=LqRshU8Q9OBWn_wO&t=520&utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=that-20k-robot-it-s-just-a-guy-with-a-vr-headset), and what he said *REALLY* made sense to us.\n\nSee, Brooks just wrote a book about Happiness, and according to his research, the happiest people focus on **four things** that AI fundamentally can't replace: **faith**, **family**, **friends**, and **work** **that feels like a calling**.\n\nHowever, he has ANOTHER new book coming out next March about how we've fundamentally changed our brains with technology. The issue = because we’re always using tech, we're overusing our left brain hemisphere (things and tasks) while neglecting our right hemisphere (mystery and meaning).\n\nHow does AI fit into this mix? Here’s what Arthur says\n\n**The AI Happiness Framework:**\n\n-   ✅ **DO use AI for:** Automating left brain “tasks” to free up time for right brain meaning, i.e your kids, spouse, and real world relationships.\n\n-   ❌ **DON'T use AI as:** Your therapist, friend, or confidant. Brooks warns: *“Your brain knows it's being used incorrectly, and you'll get sad, anxious, and lonely.”*\n\n**To us, this means you should think of AI as your left-brain assistant**: great for drafting emails and content, generating code snippets you’d otherwise be scouring Stack Overflow for, analyzing data for trends, or organizing and summarizing large chunks of information (don’t forget to add *“with 100% fidelity to the original”* 😉).\n\nBut the moment you finish those tasks? Close the laptop. Use that reclaimed time for what ACTUALLY makes us humans happy: messy, meaningful, face-to-face connection.\n\n**Now, if you do use AI for emotional support, try this prompt approach:** Instead of asking AI to “help me feel better about X” or “give me advice on my relationship / this situation,” think about what all you need to do today that’s stressing you out, make a list of tasks AI can assist you with instead, then have it knock out those lesser stressors so you can chat with your actual friends / family on those more important “meaning” issues.\n\nUsing AI to buy back time for the stuff that matters. *That’s the REAL productivity hack.*",
+			"problem_tags": [
+				"agent_delegation",
+				"risk_governance"
+			],
+			"technique_tags": [
+				"context_engineering"
+			],
+			"artifact_type": "conceptual_advice",
+			"agency_level": 1,
+			"verification_level": 0,
+			"context_strategy": [
+				"task_list"
+			],
+			"tool_model_specificity": [],
+			"risk_governance": true,
+			"domains": [
+				"productivity",
+				"mental_health"
+			],
+			"summary": "Delegate structured, left-brain tasks to AI to buy back time for real-world relationships, rather than using the model as an emotional confidant or therapist.",
+			"evidence": [
+				"DO use AI for: Automating left brain 'tasks' to free up time for right brain meaning",
+				"DON'T use AI as: Your therapist, friend, or confidant.",
+				"Instead of asking AI to 'help me feel better about X' ... make a list of tasks AI can assist you with instead"
+			]
 		},
 		{
 			"id": "2025-11-03",
@@ -1732,7 +2352,41 @@
 			"month": "2025-11",
 			"title": "😸 OpenAI's $38B AWS shocker + the real AI bottleneck",
 			"source": "https://www.theneurondaily.com/p/openai-s-38b-aws-shocker-the-real-ai-bottleneck",
-			"markdown": "# Prompt Tip of the Day: How We’re Using AI atm…\n\n*Prioritizing this section today; keep scrolling for main news of the day below!*\n\nHot take: You need to stop trying to make one AI do everything. We've been “simple maxxing” (*our own term)* across multiple AI tools lately, and it's waaay more effective than forcing “the best model”, be it GPT-5 or Claude or whoever else to handle tasks they're not great at.\n\n**Here's our current workflow:**\n\n-   **[Claude](https://claude.ai/?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=openai-s-38b-aws-shocker-the-real-ai-bottleneck)****:** Our central command center (yours might be GPT-5 or Copilot instead). Here’s where we save all our go-to prompts as [project instructions](https://www.anthropic.com/news/projects?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=openai-s-38b-aws-shocker-the-real-ai-bottleneck) we tab between and fire them off as needed (*usually as 5x open browser windows we tab between depending on what task we need to do next)*.\n\n-   **[Gemini](https://gemini.google.com/?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=openai-s-38b-aws-shocker-the-real-ai-bottleneck)****:** Long document analysis. We have custom [Gems](https://gemini.google/overview/gems/?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=openai-s-38b-aws-shocker-the-real-ai-bottleneck) for extracting insights from Youtube vids, plus a 26K-word system prompt saved in [AI Studio](https://aistudio.google.com/?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=openai-s-38b-aws-shocker-the-real-ai-bottleneck) for writing marathon articles (overkill for most tasks, but possible via Gemini).\n\n-   **[Gemini Nano Banana](https://aistudio.google.com/prompts/new_chat?model=gemini-2.5-flash-image&utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=openai-s-38b-aws-shocker-the-real-ai-bottleneck)****:** Quick image edits when we need them.\n\n-   **[ChatGPT:](https://chatgpt.com/?hints=search&utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=openai-s-38b-aws-shocker-the-real-ai-bottleneck)** Ironically the best Google searcher. Superior web fetch capabilities and link-grabbing compared to the others (*and doesn’t add weird google.com? params to everything)*.\n\n-   **[Google AI Studio Build tab](https://aistudio.google.com/apps?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=openai-s-38b-aws-shocker-the-real-ai-bottleneck)****:** Still unmatched for simple app prototypes (“vibe coding”) You can connect your app to GitHub, connect your GitHub to Cloudflare Pages, and deploy edits instantly.\n\n    -   *If you want more vibe-coding options, check out* *[this video from Greg Isenberg](https://youtu.be/ud0bv2J3xWY?si=vUGYGbloqkwSsw7d&utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=openai-s-38b-aws-shocker-the-real-ai-bottleneck)* *of the startup ideas podcast that debates and ranks them all.*\n\n-   **[Grok](https://grok.com/?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=openai-s-38b-aws-shocker-the-real-ai-bottleneck)****:** Great for trending news on [X.com](https://X.com?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=openai-s-38b-aws-shocker-the-real-ai-bottleneck) questions—use it with something like [this workflow](https://www.reddit.com/r/n8n/comments/1oncgwf/3m_views_in_3_months_all_from_this_automation/?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=openai-s-38b-aws-shocker-the-real-ai-bottleneck) ([code](https://github.com/sirlifehacker/social-story-scraper?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=openai-s-38b-aws-shocker-the-real-ai-bottleneck), [video](https://www.youtube.com/watch?v=HidLFnkrAj4&utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=openai-s-38b-aws-shocker-the-real-ai-bottleneck)). Nobody beats it for real-time social media context. Also, [*Grok Code Fast 1*](https://openrouter.ai/x-ai/grok-code-fast-1?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=openai-s-38b-aws-shocker-the-real-ai-bottleneck) is v popular on OpenRouter.\n\n**And that’s basically it.** We’ll do one-off tool tests and agentic experiments here or there, and Corey in particular will [deploy GPT Agent](https://chatgpt.com/?hints=agent&utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=openai-s-38b-aws-shocker-the-real-ai-bottleneck) for many recurring web-based tasks, but the above stack is pretty much all we need to accomplish our daily work.\n\nIt’s easy to get lost in all the new model drops and debates about which AI is the best. It’s equally easy to get stuck in one tool and never branch out. In reality, each AI “product” (*because as Caspar reminded us, when you interact with ChatGPT or Claude on the web, you’re interacting with a PRODUCT, not a model)* has at least one superpower.\n\nIf you’re stuck trying to get this or that use-case to work, instead of re-prompting one tool over and over, try switching tools until you find the one that works.\n\nIf none do, try to break your task out into simpler steps and test each of those out separately across the task. Once you get to the point where you know the right tool and prompt combination to complete the full task end to end, then it’s time to [turn that process into an agentic workflow](https://youtu.be/582qcppA7dk?si=5sC1l6lrgwXWMCfL&t=2519&utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=openai-s-38b-aws-shocker-the-real-ai-bottleneck).\n\n**FROM OUR PARTNERS**"
+			"markdown": "# Prompt Tip of the Day: How We’re Using AI atm…\n\n*Prioritizing this section today; keep scrolling for main news of the day below!*\n\nHot take: You need to stop trying to make one AI do everything. We've been “simple maxxing” (*our own term)* across multiple AI tools lately, and it's waaay more effective than forcing “the best model”, be it GPT-5 or Claude or whoever else to handle tasks they're not great at.\n\n**Here's our current workflow:**\n\n-   **[Claude](https://claude.ai/?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=openai-s-38b-aws-shocker-the-real-ai-bottleneck)****:** Our central command center (yours might be GPT-5 or Copilot instead). Here’s where we save all our go-to prompts as [project instructions](https://www.anthropic.com/news/projects?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=openai-s-38b-aws-shocker-the-real-ai-bottleneck) we tab between and fire them off as needed (*usually as 5x open browser windows we tab between depending on what task we need to do next)*.\n\n-   **[Gemini](https://gemini.google.com/?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=openai-s-38b-aws-shocker-the-real-ai-bottleneck)****:** Long document analysis. We have custom [Gems](https://gemini.google/overview/gems/?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=openai-s-38b-aws-shocker-the-real-ai-bottleneck) for extracting insights from Youtube vids, plus a 26K-word system prompt saved in [AI Studio](https://aistudio.google.com/?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=openai-s-38b-aws-shocker-the-real-ai-bottleneck) for writing marathon articles (overkill for most tasks, but possible via Gemini).\n\n-   **[Gemini Nano Banana](https://aistudio.google.com/prompts/new_chat?model=gemini-2.5-flash-image&utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=openai-s-38b-aws-shocker-the-real-ai-bottleneck)****:** Quick image edits when we need them.\n\n-   **[ChatGPT:](https://chatgpt.com/?hints=search&utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=openai-s-38b-aws-shocker-the-real-ai-bottleneck)** Ironically the best Google searcher. Superior web fetch capabilities and link-grabbing compared to the others (*and doesn’t add weird google.com? params to everything)*.\n\n-   **[Google AI Studio Build tab](https://aistudio.google.com/apps?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=openai-s-38b-aws-shocker-the-real-ai-bottleneck)****:** Still unmatched for simple app prototypes (“vibe coding”) You can connect your app to GitHub, connect your GitHub to Cloudflare Pages, and deploy edits instantly.\n\n    -   *If you want more vibe-coding options, check out* *[this video from Greg Isenberg](https://youtu.be/ud0bv2J3xWY?si=vUGYGbloqkwSsw7d&utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=openai-s-38b-aws-shocker-the-real-ai-bottleneck)* *of the startup ideas podcast that debates and ranks them all.*\n\n-   **[Grok](https://grok.com/?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=openai-s-38b-aws-shocker-the-real-ai-bottleneck)****:** Great for trending news on [X.com](https://X.com?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=openai-s-38b-aws-shocker-the-real-ai-bottleneck) questions—use it with something like [this workflow](https://www.reddit.com/r/n8n/comments/1oncgwf/3m_views_in_3_months_all_from_this_automation/?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=openai-s-38b-aws-shocker-the-real-ai-bottleneck) ([code](https://github.com/sirlifehacker/social-story-scraper?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=openai-s-38b-aws-shocker-the-real-ai-bottleneck), [video](https://www.youtube.com/watch?v=HidLFnkrAj4&utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=openai-s-38b-aws-shocker-the-real-ai-bottleneck)). Nobody beats it for real-time social media context. Also, [*Grok Code Fast 1*](https://openrouter.ai/x-ai/grok-code-fast-1?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=openai-s-38b-aws-shocker-the-real-ai-bottleneck) is v popular on OpenRouter.\n\n**And that’s basically it.** We’ll do one-off tool tests and agentic experiments here or there, and Corey in particular will [deploy GPT Agent](https://chatgpt.com/?hints=agent&utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=openai-s-38b-aws-shocker-the-real-ai-bottleneck) for many recurring web-based tasks, but the above stack is pretty much all we need to accomplish our daily work.\n\nIt’s easy to get lost in all the new model drops and debates about which AI is the best. It’s equally easy to get stuck in one tool and never branch out. In reality, each AI “product” (*because as Caspar reminded us, when you interact with ChatGPT or Claude on the web, you’re interacting with a PRODUCT, not a model)* has at least one superpower.\n\nIf you’re stuck trying to get this or that use-case to work, instead of re-prompting one tool over and over, try switching tools until you find the one that works.\n\nIf none do, try to break your task out into simpler steps and test each of those out separately across the task. Once you get to the point where you know the right tool and prompt combination to complete the full task end to end, then it’s time to [turn that process into an agentic workflow](https://youtu.be/582qcppA7dk?si=5sC1l6lrgwXWMCfL&t=2519&utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=openai-s-38b-aws-shocker-the-real-ai-bottleneck).\n\n**FROM OUR PARTNERS**",
+			"problem_tags": [
+				"domain_tool_use",
+				"workflow_reliability"
+			],
+			"technique_tags": [
+				"model_routing",
+				"tool_routing"
+			],
+			"artifact_type": "workflow",
+			"agency_level": 1,
+			"verification_level": 0,
+			"context_strategy": [
+				"multi_model_routing",
+				"tool_specialization"
+			],
+			"tool_model_specificity": [
+				"claude",
+				"gemini",
+				"chatgpt",
+				"grok",
+				"google_ai_studio"
+			],
+			"risk_governance": false,
+			"domains": [
+				"productivity",
+				"content_creation",
+				"software_development"
+			],
+			"summary": "Instead of forcing a single AI model to handle every task, distribute your work across specialized AI products based on their unique strengths.",
+			"evidence": [
+				"You need to stop trying to make one AI do everything.",
+				"We've been “simple maxxing”... across multiple AI tools lately, and it's waaay more effective than forcing “the best model”",
+				"instead of re-prompting one tool over and over, try switching tools until you find the one that works."
+			]
 		},
 		{
 			"id": "2025-11-05",
@@ -1900,7 +2554,41 @@
 			"month": "2025-12",
 			"title": "😸 AI music is getting out of control atm",
 			"source": "https://www.theneurondaily.com/p/ai-music-is-getting-out-of-control-atm",
-			"markdown": "# Prompt Tip of the Day\n\nHumanLayer just wrote a [handy guide to writing a good CLAUDE.md](https://www.humanlayer.dev/blog/writing-a-good-claude-md?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=ai-music-is-getting-out-of-control-atm) file, and argues that Claude Code treats this file as a stateless onboarding doc, so teams should keep it under ~300 lines, focus on the project’s WHY/WHAT/HOW, and use progressive disclosure instead of cramming in hundreds of brittle, low-signal instructions.\n\n**Quick context:** [CLAUDE.md](https://CLAUDE.md?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=ai-music-is-getting-out-of-control-atm) is a config file for Claude Code (Anthropic's coding agent). Every session, Claude reads this file to understand your codebase. Similar to Cursor's .cursorrules or ChatGPT's Custom Instructions.\n\n**The issue:** Research shows LLMs max out around 150-200 instructions before they start ignoring ALL of them uniformly. Claude Code already burns ~50 instructions in its system prompt. Most CLAUDE.md files waste the rest on code style guides and command lists that Claude will ignore anyway.\n\n**HumanLayer's fix:** Keep it under 300 lines. Focus on WHY (project purpose), WHAT (tech stack), and HOW (key commands). And use progressive disclosure: create separate markdown files for detailed info and tell Claude where to find them. Let the AI decide what's relevant per task.\n\n**Does this work for ChatGPT?** Absolutely. The same “less is more” principle applies to ChatGPT's Custom Instructions and Custom GPTs:\n\n-   Most people stuff Custom Instructions with their life story and every preference imaginable, but you're likely hitting diminishing returns.\n\n-   Keep Custom Instructions focused on universal preferences (tone, expertise level, format) and skip project-specific details that only matter sometimes.\n\n-   For Custom GPTs, avoid dumping 20 files into the knowledge base with 500 lines of instructions—instead, add 3-5 essential docs and let the AI decide what's relevant per task.\n\n-   And just like with Claude Code, don't waste instruction budget on things ChatGPT naturally does anyway (grammar checks, formatting lists).\n\n-   Save those instructions for genuinely custom behavior that makes your AI assistant uniquely useful to you."
+			"markdown": "# Prompt Tip of the Day\n\nHumanLayer just wrote a [handy guide to writing a good CLAUDE.md](https://www.humanlayer.dev/blog/writing-a-good-claude-md?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=ai-music-is-getting-out-of-control-atm) file, and argues that Claude Code treats this file as a stateless onboarding doc, so teams should keep it under ~300 lines, focus on the project’s WHY/WHAT/HOW, and use progressive disclosure instead of cramming in hundreds of brittle, low-signal instructions.\n\n**Quick context:** [CLAUDE.md](https://CLAUDE.md?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=ai-music-is-getting-out-of-control-atm) is a config file for Claude Code (Anthropic's coding agent). Every session, Claude reads this file to understand your codebase. Similar to Cursor's .cursorrules or ChatGPT's Custom Instructions.\n\n**The issue:** Research shows LLMs max out around 150-200 instructions before they start ignoring ALL of them uniformly. Claude Code already burns ~50 instructions in its system prompt. Most CLAUDE.md files waste the rest on code style guides and command lists that Claude will ignore anyway.\n\n**HumanLayer's fix:** Keep it under 300 lines. Focus on WHY (project purpose), WHAT (tech stack), and HOW (key commands). And use progressive disclosure: create separate markdown files for detailed info and tell Claude where to find them. Let the AI decide what's relevant per task.\n\n**Does this work for ChatGPT?** Absolutely. The same “less is more” principle applies to ChatGPT's Custom Instructions and Custom GPTs:\n\n-   Most people stuff Custom Instructions with their life story and every preference imaginable, but you're likely hitting diminishing returns.\n\n-   Keep Custom Instructions focused on universal preferences (tone, expertise level, format) and skip project-specific details that only matter sometimes.\n\n-   For Custom GPTs, avoid dumping 20 files into the knowledge base with 500 lines of instructions—instead, add 3-5 essential docs and let the AI decide what's relevant per task.\n\n-   And just like with Claude Code, don't waste instruction budget on things ChatGPT naturally does anyway (grammar checks, formatting lists).\n\n-   Save those instructions for genuinely custom behavior that makes your AI assistant uniquely useful to you.",
+			"problem_tags": [
+				"context_acquisition",
+				"coding_software",
+				"workflow_reliability"
+			],
+			"technique_tags": [
+				"context_engineering",
+				"memory_knowledge_base"
+			],
+			"artifact_type": "conceptual_advice",
+			"agency_level": 1,
+			"verification_level": 0,
+			"context_strategy": [
+				"progressive_disclosure",
+				"configuration_files",
+				"custom_instructions"
+			],
+			"tool_model_specificity": [
+				"claude_code",
+				"claude",
+				"chatgpt",
+				"custom_gpts"
+			],
+			"risk_governance": false,
+			"domains": [
+				"software_development",
+				"prompt_engineering"
+			],
+			"summary": "Keep configuration files like CLAUDE.md or Custom Instructions concise and use progressive disclosure to prevent the model from ignoring instructions due to overload.",
+			"evidence": [
+				"keep it under ~300 lines, focus on the project’s WHY/WHAT/HOW, and use progressive disclosure",
+				"LLMs max out around 150-200 instructions before they start ignoring ALL of them uniformly",
+				"create separate markdown files for detailed info and tell Claude where to find them"
+			]
 		},
 		{
 			"id": "2025-12-02",
@@ -1916,7 +2604,38 @@
 			"month": "2025-12",
 			"title": "😸 Everything Amazon launched at re:Invent 2025",
 			"source": "https://www.theneurondaily.com/p/everything-amazon-launched-at-re-invent-2025",
-			"markdown": "# Prompt Tip of the Day\n\nAnthropic released a [new 7 min explainer](https://youtu.be/GJ5jTgcbRHA?si=7JGNQ1sbhhnYV39e&utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=everything-amazon-launched-at-re-invent-2025) on how to get started with **Projects**, and it’s useful if you use projects in ChatGPT, too.\n\n**Here's how it works:** \n\n-   Projects let you create custom Claude environments with their own knowledge bases and instructions.\n\n-   Upload your brand guidelines, company docs, or research papers once, and Claude automatically references them in every conversation within that project.\n\n-   The real power move though? Project *instructions*. You tell Claude exactly how to respond—whether that's “write like our marketing team“ or “analyze data like a CFO.“\n\n-   These instructions then apply to every chat in the project, so you never have to repeat yourself.\n\n**And get this:** projects on Team plans can be shared with your entire organization. That means one person can set up the perfect environment (with all the right context and instructions), and everyone else can use it. No more *“can you send me that prompt you used?”* Nah dawg, here’s the *whole project.*\n\nBtw, [ChatGPT recently launched group chats](https://chatgpt.com/features/group-chats/?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=everything-amazon-launched-at-re-invent-2025), but they work a bit differently: up to 20 people can collaborate with ChatGPT in real-time conversations for planning trips, brainstorming, or team projects. But unlike Projects, your personal ChatGPT memory stays private and isn't shared with the group."
+			"markdown": "# Prompt Tip of the Day\n\nAnthropic released a [new 7 min explainer](https://youtu.be/GJ5jTgcbRHA?si=7JGNQ1sbhhnYV39e&utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=everything-amazon-launched-at-re-invent-2025) on how to get started with **Projects**, and it’s useful if you use projects in ChatGPT, too.\n\n**Here's how it works:** \n\n-   Projects let you create custom Claude environments with their own knowledge bases and instructions.\n\n-   Upload your brand guidelines, company docs, or research papers once, and Claude automatically references them in every conversation within that project.\n\n-   The real power move though? Project *instructions*. You tell Claude exactly how to respond—whether that's “write like our marketing team“ or “analyze data like a CFO.“\n\n-   These instructions then apply to every chat in the project, so you never have to repeat yourself.\n\n**And get this:** projects on Team plans can be shared with your entire organization. That means one person can set up the perfect environment (with all the right context and instructions), and everyone else can use it. No more *“can you send me that prompt you used?”* Nah dawg, here’s the *whole project.*\n\nBtw, [ChatGPT recently launched group chats](https://chatgpt.com/features/group-chats/?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=everything-amazon-launched-at-re-invent-2025), but they work a bit differently: up to 20 people can collaborate with ChatGPT in real-time conversations for planning trips, brainstorming, or team projects. But unlike Projects, your personal ChatGPT memory stays private and isn't shared with the group.",
+			"problem_tags": [
+				"context_acquisition",
+				"domain_tool_use",
+				"workflow_reliability"
+			],
+			"technique_tags": [
+				"memory_knowledge_base",
+				"context_engineering"
+			],
+			"artifact_type": "tool_tutorial",
+			"agency_level": 1,
+			"verification_level": 0,
+			"context_strategy": [
+				"uploaded_documents",
+				"project_instructions"
+			],
+			"tool_model_specificity": [
+				"claude_projects",
+				"chatgpt"
+			],
+			"risk_governance": false,
+			"domains": [
+				"team_collaboration",
+				"knowledge_management"
+			],
+			"summary": "Use Claude Projects to create shared environments with persistent custom instructions and uploaded knowledge bases to streamline team workflows.",
+			"evidence": [
+				"Projects let you create custom Claude environments with their own knowledge bases and instructions.",
+				"These instructions then apply to every chat in the project, so you never have to repeat yourself.",
+				"projects on Team plans can be shared with your entire organization."
+			]
 		},
 		{
 			"id": "2025-12-04",
@@ -2116,7 +2835,33 @@
 			"month": "2026-01",
 			"title": "😸 FAANG engineer: \"The party is over\"",
 			"source": "https://www.theneurondaily.com/p/faang-engineer-the-party-is-over",
-			"markdown": "# Prompt Tip of the Day\n\nMake resolutions you can actually *test* (and quit guilt-free).\n\nMost New Year’s goals are giant lifestyle overhauls… which is why they die around mid-January. This prompt flips it: you’re running **12 tiny experiments**—low-cost, low-time, high-curiosity. If one flops, you learned something. If one clicks, you’ve got a new habit without forcing it.\n\n```\nThe “12 tiny experiments” Prompt\n\nPropose 12 small experiments I can try this year (one per month) focused on fun, learning, creativity, or relationships.\nEach experiment must cost under $50 and take under 2 hours to start.\nInclude a clear starting step and what success looks like.\nThen ask me which to keep, tweak or drop before we finalize the list.\n```"
+			"markdown": "# Prompt Tip of the Day\n\nMake resolutions you can actually *test* (and quit guilt-free).\n\nMost New Year’s goals are giant lifestyle overhauls… which is why they die around mid-January. This prompt flips it: you’re running **12 tiny experiments**—low-cost, low-time, high-curiosity. If one flops, you learned something. If one clicks, you’ve got a new habit without forcing it.\n\n```\nThe “12 tiny experiments” Prompt\n\nPropose 12 small experiments I can try this year (one per month) focused on fun, learning, creativity, or relationships.\nEach experiment must cost under $50 and take under 2 hours to start.\nInclude a clear starting step and what success looks like.\nThen ask me which to keep, tweak or drop before we finalize the list.\n```",
+			"problem_tags": [
+				"output_quality",
+				"workflow_reliability"
+			],
+			"technique_tags": [
+				"prompt_structure",
+				"interaction_loop"
+			],
+			"artifact_type": "one_shot_prompt",
+			"agency_level": 2,
+			"verification_level": 1,
+			"context_strategy": [
+				"user_constraints"
+			],
+			"tool_model_specificity": [],
+			"risk_governance": false,
+			"domains": [
+				"personal_development",
+				"productivity"
+			],
+			"summary": "A prompt that generates 12 low-cost, low-time personal experiments for the year and initiates an interactive review loop to refine them.",
+			"evidence": [
+				"Propose 12 small experiments I can try this year (one per month) focused on fun, learning, creativity, or relationships.",
+				"Each experiment must cost under $50 and take under 2 hours to start.",
+				"Then ask me which to keep, tweak or drop before we finalize the list."
+			]
 		},
 		{
 			"id": "2026-01-02",
@@ -2132,7 +2877,38 @@
 			"month": "2026-01",
 			"title": "😸 DeepSeek Just Fixed What Breaks $100M AI Training Runs",
 			"source": "https://www.theneurondaily.com/p/deepseek-just-fixed-what-breaks-100m-ai-training-runs",
-			"markdown": "# Prompt Tip of the Day\n\nThis [“Grumpy Senior Dev” hack](https://www.reddit.com/r/ClaudeAI/comments/1ptcbm3/code_quality_of_claude_a_sad_realization/?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=deepseek-just-fixed-what-breaks-100m-ai-training-runs) forces Claude to roast its own code, finding critical bugs you definitely missed (good for vibe-coders and legit engineers):\n\n\"You wrote the code that currently is in git changes. Do a git diff and now pretend you're a senior dev doing a code review and you HATE this implementation. What would you criticize? What are the edge cases I'm not seeing?\"\n\n**How to use it:**\n\n-   **Context matters:** Ensure the AI sees the `git diff` (or paste the before/after code) so it sees the exact changes.\n\n-   **Filter the noise:** The AI will *always* find something to complain about. Your job is to distinguish between “critical flaws” (fix these) and “over-engineering” (ignore these). *A good rule of thumb from Reddit is run it at least twice* 😉 \n\n**TL;DR:** Don't merge the first draft. Make the AI hate it first."
+			"markdown": "# Prompt Tip of the Day\n\nThis [“Grumpy Senior Dev” hack](https://www.reddit.com/r/ClaudeAI/comments/1ptcbm3/code_quality_of_claude_a_sad_realization/?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=deepseek-just-fixed-what-breaks-100m-ai-training-runs) forces Claude to roast its own code, finding critical bugs you definitely missed (good for vibe-coders and legit engineers):\n\n\"You wrote the code that currently is in git changes. Do a git diff and now pretend you're a senior dev doing a code review and you HATE this implementation. What would you criticize? What are the edge cases I'm not seeing?\"\n\n**How to use it:**\n\n-   **Context matters:** Ensure the AI sees the `git diff` (or paste the before/after code) so it sees the exact changes.\n\n-   **Filter the noise:** The AI will *always* find something to complain about. Your job is to distinguish between “critical flaws” (fix these) and “over-engineering” (ignore these). *A good rule of thumb from Reddit is run it at least twice* 😉 \n\n**TL;DR:** Don't merge the first draft. Make the AI hate it first.",
+			"problem_tags": [
+				"coding_software",
+				"output_quality"
+			],
+			"technique_tags": [
+				"role_prompting",
+				"context_engineering",
+				"interaction_loop"
+			],
+			"artifact_type": "one_shot_prompt",
+			"agency_level": 1,
+			"verification_level": 2,
+			"context_strategy": [
+				"git_diff",
+				"before_after_code"
+			],
+			"tool_model_specificity": [
+				"claude",
+				"git"
+			],
+			"risk_governance": false,
+			"domains": [
+				"software_development",
+				"code_review"
+			],
+			"summary": "Use a 'Grumpy Senior Dev' persona to force the AI to critically review its own code changes via a git diff and identify hidden edge cases or bugs.",
+			"evidence": [
+				"pretend you're a senior dev doing a code review and you HATE this implementation",
+				"Ensure the AI sees the git diff (or paste the before/after code)",
+				"Don't merge the first draft. Make the AI hate it first."
+			]
 		},
 		{
 			"id": "2026-01-05",
@@ -2308,7 +3084,32 @@
 			"month": "2026-02",
 			"title": "😺 Google cracked the code for 400+ languages",
 			"source": "https://www.theneurondaily.com/p/google-cracked-the-code-for-400-languages",
-			"markdown": "# Prompt Tip of the Day\n\nAli Ibrahim shared [Anthropic’s advice for agentic prompting](https://techwithibrahim.medium.com/the-art-of-agent-prompting-lessons-from-anthropics-ai-team-e8c9ac4db3f3?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=google-cracked-the-code-for-400-languages) in a neatly organized and digestible blog that you all should definitely check out. *That’s all I got for you this weekend. I’m tired.*\n\nWant more tips like this? Check out our [Prompt Tip of the Day Digest](http://www.theneuron.ai/explainer-articles/the-neurons-prompt-tip-of-the-day-digest-january-2026?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=google-cracked-the-code-for-400-languages) for January."
+			"markdown": "# Prompt Tip of the Day\n\nAli Ibrahim shared [Anthropic’s advice for agentic prompting](https://techwithibrahim.medium.com/the-art-of-agent-prompting-lessons-from-anthropics-ai-team-e8c9ac4db3f3?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=google-cracked-the-code-for-400-languages) in a neatly organized and digestible blog that you all should definitely check out. *That’s all I got for you this weekend. I’m tired.*\n\nWant more tips like this? Check out our [Prompt Tip of the Day Digest](http://www.theneuron.ai/explainer-articles/the-neurons-prompt-tip-of-the-day-digest-january-2026?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=google-cracked-the-code-for-400-languages) for January.",
+			"problem_tags": [
+				"agent_delegation",
+				"workflow_reliability"
+			],
+			"technique_tags": [
+				"interaction_loop",
+				"prompt_structure"
+			],
+			"artifact_type": "conceptual_advice",
+			"agency_level": 3,
+			"verification_level": 0,
+			"context_strategy": [
+				"agentic_workflows"
+			],
+			"tool_model_specificity": [
+				"anthropic"
+			],
+			"risk_governance": false,
+			"domains": [
+				"agentic_design"
+			],
+			"summary": "Recommends Anthropic's official advice and best practices for agentic prompting.",
+			"evidence": [
+				"Anthropic’s advice for agentic prompting"
+			]
 		},
 		{
 			"id": "2026-02-02",
@@ -2324,7 +3125,39 @@
 			"month": "2026-02",
 			"title": "😺 SpaceX bought xAI to build data centers in space",
 			"source": "https://www.theneurondaily.com/p/openai-nvidia-100b-deal-drama",
-			"markdown": "# Prompt Tip of the Day\n\nBoris Cherny (creator of Claude Code) just [dropped a thread](https://x.com/bcherny/status/2017742741636321619?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=codex-app-openai-s-answer-to-claude-code) revealing how the rest of the Claude Code team actually uses their own product.\n\n**The top insights**:\n\n1.  Run 3-5 parallel git worktrees with separate Claude sessions (*sound familiar?)*.\n\n2.  Always start complex tasks in plan mode.\n\n3.  Build a CLAUDE.md file that Claude updates after every mistake.\n\nThe takeaway = the Claude Code team uses their tool like five developers working in parallel. *This is what we’re saying, y’all. Multi. Agent. Swarms.*\n\nWe put together a quick “*too long, didn’t scroll”* for the thread [here](https://www.theneuron.ai/explainer-articles/the-claude-code-team-just-shared-how-they-actually-use-claude-code-and-its-wild/?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=codex-app-openai-s-answer-to-claude-code) if you’re interested."
+			"markdown": "# Prompt Tip of the Day\n\nBoris Cherny (creator of Claude Code) just [dropped a thread](https://x.com/bcherny/status/2017742741636321619?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=codex-app-openai-s-answer-to-claude-code) revealing how the rest of the Claude Code team actually uses their own product.\n\n**The top insights**:\n\n1.  Run 3-5 parallel git worktrees with separate Claude sessions (*sound familiar?)*.\n\n2.  Always start complex tasks in plan mode.\n\n3.  Build a CLAUDE.md file that Claude updates after every mistake.\n\nThe takeaway = the Claude Code team uses their tool like five developers working in parallel. *This is what we’re saying, y’all. Multi. Agent. Swarms.*\n\nWe put together a quick “*too long, didn’t scroll”* for the thread [here](https://www.theneuron.ai/explainer-articles/the-claude-code-team-just-shared-how-they-actually-use-claude-code-and-its-wild/?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=codex-app-openai-s-answer-to-claude-code) if you’re interested.",
+			"problem_tags": [
+				"coding_software",
+				"workflow_reliability",
+				"agent_delegation"
+			],
+			"technique_tags": [
+				"memory_knowledge_base",
+				"context_engineering",
+				"interaction_loop"
+			],
+			"artifact_type": "workflow",
+			"agency_level": 3,
+			"verification_level": 2,
+			"context_strategy": [
+				"git_worktrees",
+				"project_rules_file",
+				"plan_mode"
+			],
+			"tool_model_specificity": [
+				"claude_code",
+				"git"
+			],
+			"risk_governance": false,
+			"domains": [
+				"software_development"
+			],
+			"summary": "The Claude Code team optimizes their development workflow by running multiple parallel git worktrees, starting complex tasks in plan mode, and maintaining a CLAUDE.md file that the AI updates with lessons learned from mistakes.",
+			"evidence": [
+				"Run 3-5 parallel git worktrees with separate Claude sessions",
+				"Always start complex tasks in plan mode.",
+				"Build a CLAUDE.md file that Claude updates after every mistake."
+			]
 		},
 		{
 			"id": "2026-02-04",
@@ -2500,7 +3333,38 @@
 			"month": "2026-03",
 			"title": "😸 President Trump vs Anthropic vs OpenAI",
 			"source": "https://www.theneurondaily.com/p/president-trump-vs-anthropic-vs-openai",
-			"markdown": "# Prompt Tip of the Day\n\nRecently, somebody asked why we’re so focused on Anthropic/Claude in the Prompt Tip of the Day lately. It’s a good question!\n\n**Frankly, it's because no one else is innovating as much as Anthropic for** **general AI use-cases right now****, and you’re probably behind if you're not learning how to use Anthropic’s tools** (*maybe Perplexity Cloud changes that; still TBD).*\n\nI know that sounds dramatic, but neither Google or OpenAI are making as easy to use, practically useful, *truly* agentic tools for normies (*like us)*. *Where is OpenAI’s* [answer to Cowork, their supposed Google Workspace competitor](https://www.theinformation.com/articles/openai-quietly-designed-rival-google-workspace-microsoft-office?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=president-trump-vs-anthropic-vs-openai)*? We heard a rumor it could be coming in the next few weeks… but they’re sleeping on it.*\n\nIt feels increasingly like the trick to working with AI is **reducing the total number of prompts you need to make in the first place**, through *actual* automation.\n\nThings like plugins, and skills, and now scheduled automations build those automations into the system for you. *Worry less about prompting, and more about building systems.*\n\nSo yeah, today’s prompt tip is this: time to learn how to effectively use skills!\n\nTwo resources will help you do this:\n\n1.  Anthropic’s newly released Skills explainer video (see below).\n\n2.  This [32 page guide](https://resources.anthropic.com/hubfs/The-Complete-Guide-to-Building-Skill-for-Claude.pdf?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=president-trump-vs-anthropic-vs-openai), which we [wrote a TL;DR on here](https://www.theneuron.ai/explainer-articles/anthropic-just-dropped-a-32-page-playbook-for-teaching-claude-to-work-like-a-real-team-member/?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=president-trump-vs-anthropic-vs-openai) (*we recommend all of the above!)*\n\n**[Want more like this? Check out all of February’s Prompt Tips of the Day here.](https://www.theneuron.ai/ai-news-digests/the-neurons-prompt-tip-of-the-day-digest---february-2026/?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=president-trump-vs-anthropic-vs-openai)**\n\n**P.S:** *in that same spirit, should we retire the “Prompt Tip of the Day” branding and rebrand this section something like “AI Skill of the Day” so it’s more broadly applicable to what you ACTUALLY need to learn in 2026? Let us know!*"
+			"markdown": "# Prompt Tip of the Day\n\nRecently, somebody asked why we’re so focused on Anthropic/Claude in the Prompt Tip of the Day lately. It’s a good question!\n\n**Frankly, it's because no one else is innovating as much as Anthropic for** **general AI use-cases right now****, and you’re probably behind if you're not learning how to use Anthropic’s tools** (*maybe Perplexity Cloud changes that; still TBD).*\n\nI know that sounds dramatic, but neither Google or OpenAI are making as easy to use, practically useful, *truly* agentic tools for normies (*like us)*. *Where is OpenAI’s* [answer to Cowork, their supposed Google Workspace competitor](https://www.theinformation.com/articles/openai-quietly-designed-rival-google-workspace-microsoft-office?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=president-trump-vs-anthropic-vs-openai)*? We heard a rumor it could be coming in the next few weeks… but they’re sleeping on it.*\n\nIt feels increasingly like the trick to working with AI is **reducing the total number of prompts you need to make in the first place**, through *actual* automation.\n\nThings like plugins, and skills, and now scheduled automations build those automations into the system for you. *Worry less about prompting, and more about building systems.*\n\nSo yeah, today’s prompt tip is this: time to learn how to effectively use skills!\n\nTwo resources will help you do this:\n\n1.  Anthropic’s newly released Skills explainer video (see below).\n\n2.  This [32 page guide](https://resources.anthropic.com/hubfs/The-Complete-Guide-to-Building-Skill-for-Claude.pdf?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=president-trump-vs-anthropic-vs-openai), which we [wrote a TL;DR on here](https://www.theneuron.ai/explainer-articles/anthropic-just-dropped-a-32-page-playbook-for-teaching-claude-to-work-like-a-real-team-member/?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=president-trump-vs-anthropic-vs-openai) (*we recommend all of the above!)*\n\n**[Want more like this? Check out all of February’s Prompt Tips of the Day here.](https://www.theneuron.ai/ai-news-digests/the-neurons-prompt-tip-of-the-day-digest---february-2026/?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=president-trump-vs-anthropic-vs-openai)**\n\n**P.S:** *in that same spirit, should we retire the “Prompt Tip of the Day” branding and rebrand this section something like “AI Skill of the Day” so it’s more broadly applicable to what you ACTUALLY need to learn in 2026? Let us know!*",
+			"problem_tags": [
+				"workflow_reliability",
+				"domain_tool_use",
+				"agent_delegation"
+			],
+			"technique_tags": [
+				"tool_routing",
+				"context_engineering"
+			],
+			"artifact_type": "conceptual_advice",
+			"agency_level": 3,
+			"verification_level": 0,
+			"context_strategy": [
+				"external_tools",
+				"api_integrations"
+			],
+			"tool_model_specificity": [
+				"anthropic_claude",
+				"claude_skills"
+			],
+			"risk_governance": false,
+			"domains": [
+				"automation",
+				"productivity"
+			],
+			"summary": "Recommends shifting focus from manual prompting to building automated systems using Anthropic's 'skills' feature.",
+			"evidence": [
+				"reducing the total number of prompts you need to make in the first place, through actual automation.",
+				"Worry less about prompting, and more about building systems.",
+				"today’s prompt tip is this: time to learn how to effectively use skills!"
+			]
 		},
 		{
 			"id": "2026-03-02",
@@ -2516,7 +3380,41 @@
 			"month": "2026-03",
 			"title": "😸 OpenAI, Gemini, Qwen new models",
 			"source": "https://www.theneurondaily.com/p/openai-gemini-qwen-new-models",
-			"markdown": "# AI Skill of the Day\n\nThe team at Every [just published the best beginner's guide to OpenClaw](https://every.to/guides/claw-school?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=openai-gemini-qwen-new-models), the open-source AI assistant that blew up in January (100K+ GitHub stars in a week). Unlike ChatGPT or Claude, your \"Claw\" lives in WhatsApp or Telegram, runs 24/7, and can *change itself* by writing code when it needs new abilities.\n\nThe guide walks you through three levels:\n\n-   **Beginner:** Set up a to-do list and daily check-ins.\n\n-   **Intermediate:** Connect email and calendar, get one morning briefing with everything you need.\n\n-   **Advanced:** Give it ongoing projects, let it make phone calls, build compound workflows.\n\n**Here’s a quick overview of what you’ll learn:**\n\nThe three ways to get started…\n\n-   **Laptop install:** One terminal command (`curl -fsSL https://docs.openclaw.ai/install.sh | bash`) where it walks you through connecting to your messaging app. Takes ~10 minutes.\n\n-   **Server deploy:** Want to run it 24/7? Deploy on Fly.io, Hetzner, or Google Cloud so it works even when your laptop's closed.\n\n-   **Hosted version:** Every is building a one-click hosted option for their subscribers ([request early access here](https://docs.google.com/forms/d/e/1FAIpQLScLuimgO1v40pIP6tOjnU_BNrYR7_Yi41vbeT2hcUu0iYDtTQ/viewform?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=openai-gemini-qwen-new-models)).\n\nThen it walks you through the rest of the setup:\n\n-   **First task:** Text your Claw: *\"Manage my to-do list. Every morning, send me my to-dos for the day.\"*\n\n-   **Connect tools:** Text: *\"I want you to read my email. What do I need to do?\"* It handles the setup itself. Same for calendar, Notion, etc.\n\n-   **Morning briefing:** Text: *\"Every day at 8 a.m., check my email, calendar, and weather, then send me one message with everything I need.\"*\n\n-   **Go proactive:** Text: *\"When I get a meeting invite, check for conflicts and tell me.\"* It scans every 30 minutes and only pings you when something needs attention.\n\nThe guide is long, but something Every does that WE LOVE = if you want the shortcut, Every built a one-click “Read with Claude” and “Read with ChatGPT” button right at the top of the article, so you can chat with the whole thing and ask your own questions.\n\n[Read the full guide here.](https://every.to/guides/claw-school?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=openai-gemini-qwen-new-models) And if you want to get inspired by what you can do with this once it’s set up, [watch this.](https://youtu.be/96Vl8s3EQhk?si=qodlECNRnnQGliB0&utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=openai-gemini-qwen-new-models) \n\n*Want more tips like this? Check out our* *[AI Skill of the Day Digest](https://www.theneuron.ai/ai-news-digests/the-neurons-prompt-tip-of-the-day-digest---february-2026/?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=openai-gemini-qwen-new-models)* *for this month.*\n\n*Have a specific skill you want to learn?* *[Request it here.](https://forms.gle/b8H4ec45KREFU6eJ9?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=openai-gemini-qwen-new-models)*"
+			"markdown": "# AI Skill of the Day\n\nThe team at Every [just published the best beginner's guide to OpenClaw](https://every.to/guides/claw-school?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=openai-gemini-qwen-new-models), the open-source AI assistant that blew up in January (100K+ GitHub stars in a week). Unlike ChatGPT or Claude, your \"Claw\" lives in WhatsApp or Telegram, runs 24/7, and can *change itself* by writing code when it needs new abilities.\n\nThe guide walks you through three levels:\n\n-   **Beginner:** Set up a to-do list and daily check-ins.\n\n-   **Intermediate:** Connect email and calendar, get one morning briefing with everything you need.\n\n-   **Advanced:** Give it ongoing projects, let it make phone calls, build compound workflows.\n\n**Here’s a quick overview of what you’ll learn:**\n\nThe three ways to get started…\n\n-   **Laptop install:** One terminal command (`curl -fsSL https://docs.openclaw.ai/install.sh | bash`) where it walks you through connecting to your messaging app. Takes ~10 minutes.\n\n-   **Server deploy:** Want to run it 24/7? Deploy on Fly.io, Hetzner, or Google Cloud so it works even when your laptop's closed.\n\n-   **Hosted version:** Every is building a one-click hosted option for their subscribers ([request early access here](https://docs.google.com/forms/d/e/1FAIpQLScLuimgO1v40pIP6tOjnU_BNrYR7_Yi41vbeT2hcUu0iYDtTQ/viewform?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=openai-gemini-qwen-new-models)).\n\nThen it walks you through the rest of the setup:\n\n-   **First task:** Text your Claw: *\"Manage my to-do list. Every morning, send me my to-dos for the day.\"*\n\n-   **Connect tools:** Text: *\"I want you to read my email. What do I need to do?\"* It handles the setup itself. Same for calendar, Notion, etc.\n\n-   **Morning briefing:** Text: *\"Every day at 8 a.m., check my email, calendar, and weather, then send me one message with everything I need.\"*\n\n-   **Go proactive:** Text: *\"When I get a meeting invite, check for conflicts and tell me.\"* It scans every 30 minutes and only pings you when something needs attention.\n\nThe guide is long, but something Every does that WE LOVE = if you want the shortcut, Every built a one-click “Read with Claude” and “Read with ChatGPT” button right at the top of the article, so you can chat with the whole thing and ask your own questions.\n\n[Read the full guide here.](https://every.to/guides/claw-school?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=openai-gemini-qwen-new-models) And if you want to get inspired by what you can do with this once it’s set up, [watch this.](https://youtu.be/96Vl8s3EQhk?si=qodlECNRnnQGliB0&utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=openai-gemini-qwen-new-models) \n\n*Want more tips like this? Check out our* *[AI Skill of the Day Digest](https://www.theneuron.ai/ai-news-digests/the-neurons-prompt-tip-of-the-day-digest---february-2026/?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=openai-gemini-qwen-new-models)* *for this month.*\n\n*Have a specific skill you want to learn?* *[Request it here.](https://forms.gle/b8H4ec45KREFU6eJ9?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=openai-gemini-qwen-new-models)*",
+			"problem_tags": [
+				"agent_delegation",
+				"domain_tool_use",
+				"workflow_reliability"
+			],
+			"technique_tags": [
+				"tool_routing",
+				"interaction_loop",
+				"context_engineering"
+			],
+			"artifact_type": "tool_tutorial",
+			"agency_level": 4,
+			"verification_level": 0,
+			"context_strategy": [
+				"external_apis",
+				"messaging_history",
+				"personal_databases"
+			],
+			"tool_model_specificity": [
+				"openclaw",
+				"whatsapp",
+				"telegram"
+			],
+			"risk_governance": false,
+			"domains": [
+				"personal_productivity",
+				"workflow_automation"
+			],
+			"summary": "This tip introduces OpenClaw, an open-source, self-coding AI assistant that runs on messaging apps, and outlines how to set it up for automated tasks like daily briefings and calendar conflict checks.",
+			"evidence": [
+				"OpenClaw, the open-source AI assistant that blew up in January (100K+ GitHub stars in a week). Unlike ChatGPT or Claude, your 'Claw' lives in WhatsApp or Telegram, runs 24/7, and can change itself by writing code when it needs new abilities.",
+				"Every day at 8 a.m., check my email, calendar, and weather, then send me one message with everything I need.",
+				"When I get a meeting invite, check for conflicts and tell me. It scans every 30 minutes and only pings you when something needs attention."
+			]
 		},
 		{
 			"id": "2026-03-05",
@@ -2708,7 +3606,41 @@
 			"month": "2026-04",
 			"title": "🙀 Anthropic accidentally leaked Claude Code's entire source code",
 			"source": "https://www.theneurondaily.com/p/anthropic-accidentally-leaked-claude-code-s-entire-source-code",
-			"markdown": "# 🎓 AI Skill of the Day: Design Your Agent's Memory Like Claude Code Does\n\nThe Claude Code leak revealed something most developers get wrong about AI agent memory: more isn't better. Claude Code's memory system uses a three-layer architecture that any developer can adopt.\n\n**The pattern:** \n\n1.  L**ayer 1** is an always-loaded index (short pointers, ~150 chars each, pointing to topics).\n\n2.  **Layer 2** is on-demand topic files fetched only when relevant.\n\n3.  **Layer 3** is raw transcripts accessed only via search, never loaded wholesale. The index stays tiny. The details stay on disk.\n\n**The key insight:** if a fact is derivable from the codebase (like debug logs, PR history, or file structure), don't store it at all. Stale memory is worse than no memory.\n\nTry this with your own agent setup:\n\n```\nYou are a coding assistant with memory discipline. Follow these rules:\n1. Your memory index is a bullet list of topic pointers (max 150 chars each)\n2. Before storing a fact, ask: \"Can I re-derive this from the codebase?\" If yes, don't store it\n3. When retrieving memory, treat it as a hint to verify, not a source of truth\n4. After each session, consolidate: merge duplicates, prune contradictions, convert vague notes to absolute references\n5. Never let your memory file exceed 50 lines. If it does, compress ruthlessly.\n```\n\n**Our favorite part:** Claude Code runs a background \"autoDream\" process that consolidates memory in a forked sub-agent. Your agent's memory should clean itself up while it sleeps, just like yours does.\n\nWant more tips like this? Check out our [AI Skill of the Day Digest for March](https://www.theneuron.ai/ai-news-digests/ai-skill-of-the-day-digest-march-2026-part-3-17-reader-requested-skills-/?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=anthropic-accidentally-leaked-claude-code-s-entire-source-code).\n\n*Have a specific skill you want to learn?* *[Request it here.](https://docs.google.com/forms/d/e/1FAIpQLSd_-hSXtB9ytR1HQrU85IJnJw233bNKptiGB5BZh9maPse1Eg/viewform?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=anthropic-accidentally-leaked-claude-code-s-entire-source-code)*"
+			"markdown": "# 🎓 AI Skill of the Day: Design Your Agent's Memory Like Claude Code Does\n\nThe Claude Code leak revealed something most developers get wrong about AI agent memory: more isn't better. Claude Code's memory system uses a three-layer architecture that any developer can adopt.\n\n**The pattern:** \n\n1.  L**ayer 1** is an always-loaded index (short pointers, ~150 chars each, pointing to topics).\n\n2.  **Layer 2** is on-demand topic files fetched only when relevant.\n\n3.  **Layer 3** is raw transcripts accessed only via search, never loaded wholesale. The index stays tiny. The details stay on disk.\n\n**The key insight:** if a fact is derivable from the codebase (like debug logs, PR history, or file structure), don't store it at all. Stale memory is worse than no memory.\n\nTry this with your own agent setup:\n\n```\nYou are a coding assistant with memory discipline. Follow these rules:\n1. Your memory index is a bullet list of topic pointers (max 150 chars each)\n2. Before storing a fact, ask: \"Can I re-derive this from the codebase?\" If yes, don't store it\n3. When retrieving memory, treat it as a hint to verify, not a source of truth\n4. After each session, consolidate: merge duplicates, prune contradictions, convert vague notes to absolute references\n5. Never let your memory file exceed 50 lines. If it does, compress ruthlessly.\n```\n\n**Our favorite part:** Claude Code runs a background \"autoDream\" process that consolidates memory in a forked sub-agent. Your agent's memory should clean itself up while it sleeps, just like yours does.\n\nWant more tips like this? Check out our [AI Skill of the Day Digest for March](https://www.theneuron.ai/ai-news-digests/ai-skill-of-the-day-digest-march-2026-part-3-17-reader-requested-skills-/?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=anthropic-accidentally-leaked-claude-code-s-entire-source-code).\n\n*Have a specific skill you want to learn?* *[Request it here.](https://docs.google.com/forms/d/e/1FAIpQLSd_-hSXtB9ytR1HQrU85IJnJw233bNKptiGB5BZh9maPse1Eg/viewform?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=anthropic-accidentally-leaked-claude-code-s-entire-source-code)*",
+			"problem_tags": [
+				"context_acquisition",
+				"coding_software",
+				"workflow_reliability",
+				"cost_management"
+			],
+			"technique_tags": [
+				"memory_knowledge_base",
+				"prompt_structure",
+				"role_prompting"
+			],
+			"artifact_type": "prompt_template",
+			"agency_level": 2,
+			"verification_level": 2,
+			"context_strategy": [
+				"agent_memory",
+				"hierarchical_memory",
+				"codebase_context"
+			],
+			"tool_model_specificity": [
+				"claude_code",
+				"anthropic"
+			],
+			"risk_governance": false,
+			"domains": [
+				"software_development",
+				"agent_architecture"
+			],
+			"summary": "Design a disciplined, three-layer memory architecture for AI coding agents that limits memory index size, avoids storing easily derivable facts, and consolidates notes to prevent context bloat.",
+			"evidence": [
+				"Claude Code's memory system uses a three-layer architecture that any developer can adopt.",
+				"if a fact is derivable from the codebase (like debug logs, PR history, or file structure), don't store it at all.",
+				"Never let your memory file exceed 50 lines. If it does, compress ruthlessly."
+			]
 		},
 		{
 			"id": "2026-04-02",
@@ -2724,7 +3656,37 @@
 			"month": "2026-04",
 			"title": "😺 Google just gave away its best AI",
 			"source": "https://www.theneurondaily.com/p/google-just-gave-away-its-best-ai",
-			"markdown": "# 🎓 AI Skill of the Day: Run Gemma 4 Locally in One Command\n\nGoogle's Gemma 4 is one of the most capable AI models you can use for free. You don't need to be a developer to try it. Here are three ways, from easiest to most powerful:\n\n**On your Android phone:** Install the [Google AI Edge Gallery](https://play.google.com/store/apps/details?id=com.google.ai.edge.gallery&utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=google-just-gave-away-its-best-ai) from the Play Store. Download the Gemma 4 E2B model. You now have an AI assistant that works offline, processes images, understands voice, and speaks 140+ languages, all running on your phone with no subscription.\n\n**P.S:** *We published a slightly more technical version of this skill on the our* [*April Skill of the Day Digest here*](https://theneuron.ai/explainer-articles/the-neurons-ai-skill-of-the-day-digest-april-2026-week-1/?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=google-just-gave-away-its-best-ai)*.*\n\n*Have a specific skill you want to learn?* *[Request it here.](https://docs.google.com/forms/d/e/1FAIpQLSd_-hSXtB9ytR1HQrU85IJnJw233bNKptiGB5BZh9maPse1Eg/viewform?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=google-just-gave-away-its-best-ai)*"
+			"markdown": "# 🎓 AI Skill of the Day: Run Gemma 4 Locally in One Command\n\nGoogle's Gemma 4 is one of the most capable AI models you can use for free. You don't need to be a developer to try it. Here are three ways, from easiest to most powerful:\n\n**On your Android phone:** Install the [Google AI Edge Gallery](https://play.google.com/store/apps/details?id=com.google.ai.edge.gallery&utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=google-just-gave-away-its-best-ai) from the Play Store. Download the Gemma 4 E2B model. You now have an AI assistant that works offline, processes images, understands voice, and speaks 140+ languages, all running on your phone with no subscription.\n\n**P.S:** *We published a slightly more technical version of this skill on the our* [*April Skill of the Day Digest here*](https://theneuron.ai/explainer-articles/the-neurons-ai-skill-of-the-day-digest-april-2026-week-1/?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=google-just-gave-away-its-best-ai)*.*\n\n*Have a specific skill you want to learn?* *[Request it here.](https://docs.google.com/forms/d/e/1FAIpQLSd_-hSXtB9ytR1HQrU85IJnJw233bNKptiGB5BZh9maPse1Eg/viewform?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=google-just-gave-away-its-best-ai)*",
+			"problem_tags": [
+				"domain_tool_use",
+				"cost_management"
+			],
+			"technique_tags": [
+				"tool_routing"
+			],
+			"artifact_type": "tool_tutorial",
+			"agency_level": 0,
+			"verification_level": 0,
+			"context_strategy": [
+				"local_execution",
+				"offline_model"
+			],
+			"tool_model_specificity": [
+				"gemma_4",
+				"google_ai_edge_gallery",
+				"android"
+			],
+			"risk_governance": false,
+			"domains": [
+				"local_ai",
+				"mobile_ai"
+			],
+			"summary": "Explains how to run Google's Gemma 4 model locally on an Android device using the Google AI Edge Gallery app for offline, subscription-free use.",
+			"evidence": [
+				"Install the Google AI Edge Gallery from the Play Store.",
+				"Download the Gemma 4 E2B model.",
+				"You now have an AI assistant that works offline, processes images, understands voice, and speaks 140+ languages"
+			]
 		},
 		{
 			"id": "2026-04-05",
@@ -2908,7 +3870,41 @@
 			"month": "2026-05",
 			"title": "🙀 The 4-tool agent quietly powering OpenClaw",
 			"source": "https://www.theneurondaily.com/p/the-4-tool-agent-quietly-powering-openclaw",
-			"markdown": "# 🎓 AI Skill of the Day: **Two New Prompting Guides Dropped. They Punish the Same Habit.**\n\nQuick gut-check: still prompting the way you did six months ago? Anthropic and OpenAI both quietly published new prompting guides this month ([Claude](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=the-4-tool-agent-quietly-powering-openclaw), [GPT-5.5 guidance](https://developers.openai.com/api/docs/guides/prompt-guidance?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=the-4-tool-agent-quietly-powering-openclaw), [GPT-5.5 migration](https://developers.openai.com/api/docs/guides/latest-model?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=the-4-tool-agent-quietly-powering-openclaw)), and [Alex Prompter caught the awkward part](https://x.com/alex_prompter/status/2049596193282375831?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=the-4-tool-agent-quietly-powering-openclaw): the same vague-prompting habit now gets penalized by both, from opposite directions.\n\n**Claude 4.7 went literal.** It does exactly what you type and no longer compensates for fuzzy intent, so vague instructions that worked on 4.6 now produce narrow, literal, sometimes worse output. The model didn't regress; the prompts did.\n\n**GPT-5.5 went autonomous.** OpenAI's guide tells you to drop the step-by-step process scripts older models needed; on 5.5 that detail now creates noise and produces mechanical answers. Describe the outcome; let the model pick the path.\n\n**Shared lesson:** spend two minutes writing down what success looks like before you open the chat. For GPT-5.5, OpenAI literally hands you the structure to pin to your most-used assistant. Try this:\n\n```\nRole: [what the model is and the job to be done]\n\n# Goal\n[user-visible outcome]\n\n# Success criteria\n[what must be true before the final answer]\n\n# Constraints\n[policy, safety, business, and evidence limits]\n\n# Output\n[length, sections, tone]\n\n# Stop rules\n[when to retry, fall back, abstain, ask, or stop]\n```\n\nFor Claude 4.7, same thinking, opposite implementation: be surgically specific about every variable in your task. The model won't infer for you anymore.\n\n**Total AI beginner?** [Start here](https://www.theneuron.ai/explainer-articles/everything-we-covered-in-our-ai-for-total-beginners-livestream-full-guide-with-timestamps/?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=the-4-tool-agent-quietly-powering-openclaw) ([goes with this video](https://www.youtube.com/live/QbFU0UNMVaU?si=skJsgUIDjKjAx3DU&utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=the-4-tool-agent-quietly-powering-openclaw)).\n\n**Have a specific skill you want to learn?** [Request it here.](https://docs.google.com/forms/d/e/1FAIpQLSd_-hSXtB9ytR1HQrU85IJnJw233bNKptiGB5BZh9maPse1Eg/viewform?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=the-4-tool-agent-quietly-powering-openclaw)"
+			"markdown": "# 🎓 AI Skill of the Day: **Two New Prompting Guides Dropped. They Punish the Same Habit.**\n\nQuick gut-check: still prompting the way you did six months ago? Anthropic and OpenAI both quietly published new prompting guides this month ([Claude](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=the-4-tool-agent-quietly-powering-openclaw), [GPT-5.5 guidance](https://developers.openai.com/api/docs/guides/prompt-guidance?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=the-4-tool-agent-quietly-powering-openclaw), [GPT-5.5 migration](https://developers.openai.com/api/docs/guides/latest-model?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=the-4-tool-agent-quietly-powering-openclaw)), and [Alex Prompter caught the awkward part](https://x.com/alex_prompter/status/2049596193282375831?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=the-4-tool-agent-quietly-powering-openclaw): the same vague-prompting habit now gets penalized by both, from opposite directions.\n\n**Claude 4.7 went literal.** It does exactly what you type and no longer compensates for fuzzy intent, so vague instructions that worked on 4.6 now produce narrow, literal, sometimes worse output. The model didn't regress; the prompts did.\n\n**GPT-5.5 went autonomous.** OpenAI's guide tells you to drop the step-by-step process scripts older models needed; on 5.5 that detail now creates noise and produces mechanical answers. Describe the outcome; let the model pick the path.\n\n**Shared lesson:** spend two minutes writing down what success looks like before you open the chat. For GPT-5.5, OpenAI literally hands you the structure to pin to your most-used assistant. Try this:\n\n```\nRole: [what the model is and the job to be done]\n\n# Goal\n[user-visible outcome]\n\n# Success criteria\n[what must be true before the final answer]\n\n# Constraints\n[policy, safety, business, and evidence limits]\n\n# Output\n[length, sections, tone]\n\n# Stop rules\n[when to retry, fall back, abstain, ask, or stop]\n```\n\nFor Claude 4.7, same thinking, opposite implementation: be surgically specific about every variable in your task. The model won't infer for you anymore.\n\n**Total AI beginner?** [Start here](https://www.theneuron.ai/explainer-articles/everything-we-covered-in-our-ai-for-total-beginners-livestream-full-guide-with-timestamps/?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=the-4-tool-agent-quietly-powering-openclaw) ([goes with this video](https://www.youtube.com/live/QbFU0UNMVaU?si=skJsgUIDjKjAx3DU&utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=the-4-tool-agent-quietly-powering-openclaw)).\n\n**Have a specific skill you want to learn?** [Request it here.](https://docs.google.com/forms/d/e/1FAIpQLSd_-hSXtB9ytR1HQrU85IJnJw233bNKptiGB5BZh9maPse1Eg/viewform?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=the-4-tool-agent-quietly-powering-openclaw)",
+			"problem_tags": [
+				"output_quality",
+				"domain_tool_use",
+				"workflow_reliability"
+			],
+			"technique_tags": [
+				"prompt_structure",
+				"role_prompting",
+				"context_engineering"
+			],
+			"artifact_type": "prompt_template",
+			"agency_level": 2,
+			"verification_level": 2,
+			"context_strategy": [
+				"success_criteria",
+				"constraints",
+				"stop_rules"
+			],
+			"tool_model_specificity": [
+				"gpt_5_5",
+				"claude_4_7",
+				"openai",
+				"anthropic"
+			],
+			"risk_governance": false,
+			"domains": [
+				"general_prompting"
+			],
+			"summary": "Newer models like Claude 4.7 and GPT-5.5 penalize vague prompting and step-by-step scripts, requiring users to instead define clear outcomes, success criteria, and constraints using a structured template.",
+			"evidence": [
+				"Claude 4.7 went literal. It does exactly what you type and no longer compensates for fuzzy intent",
+				"GPT-5.5 went autonomous. OpenAI's guide tells you to drop the step-by-step process scripts",
+				"Describe the outcome; let the model pick the path."
+			]
 		},
 		{
 			"id": "2026-05-03",
@@ -2924,7 +3920,43 @@
 			"month": "2026-05",
 			"title": "😸 A patch wave is coming for your software",
 			"source": "https://www.theneurondaily.com/p/a-patch-wave-is-coming-for-your-software",
-			"markdown": "# 🎓 AI Skill of the Day: Gemini can now build your Google Docs, Sheets, and PDFs for you\n\n[YouTuber Paul J. Lipsky](https://www.youtube.com/watch?v=AtTLckneAQU&utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=a-patch-wave-is-coming-for-your-software) just walked through something worth knowing: Gemini can now generate full files — Google Docs, Sheets, Slides, Excel, CSV, PDF, even Markdown directly from a prompt, no copy-pasting required.\n\nA few things you can do right now:\n\n-   **Research + doc in one shot.** Ask Gemini to look something up and create a Google Doc with its findings. It does both in one go.\n\n-   **Turn receipts into a spreadsheet.** Upload a bunch of photos or files, ask Gemini to organize them into an Excel or Sheets file with whatever columns you need.\n\n-   **Pull from your Drive.** Ask Gemini to find an existing file in your Drive and build something new from it like a PDF summary with graphs.\n\n-   **Create multiple files at once.** You can ask for the same content in several formats simultaneously.\n\nOne caveat Lipsky flagged: when you ask Gemini to edit an existing Drive file, it duplicates it instead of editing in place. Not ideal, but workable.\n\n***Our favorite use case:*** *feed it a folder of receipts, get a clean expense report ready for export. Saves an embarrassing amount of time.*\n\n**Total AI beginner?** [Start here](https://www.theneuron.ai/explainer-articles/everything-we-covered-in-our-ai-for-total-beginners-livestream-full-guide-with-timestamps/?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=a-patch-wave-is-coming-for-your-software) ([goes with this video](https://www.youtube.com/live/QbFU0UNMVaU?si=skJsgUIDjKjAx3DU&utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=a-patch-wave-is-coming-for-your-software)).\n\n**Have a specific skill you want to learn?** [Request it here.](https://docs.google.com/forms/d/e/1FAIpQLSd_-hSXtB9ytR1HQrU85IJnJw233bNKptiGB5BZh9maPse1Eg/viewform?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=a-patch-wave-is-coming-for-your-software)"
+			"markdown": "# 🎓 AI Skill of the Day: Gemini can now build your Google Docs, Sheets, and PDFs for you\n\n[YouTuber Paul J. Lipsky](https://www.youtube.com/watch?v=AtTLckneAQU&utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=a-patch-wave-is-coming-for-your-software) just walked through something worth knowing: Gemini can now generate full files — Google Docs, Sheets, Slides, Excel, CSV, PDF, even Markdown directly from a prompt, no copy-pasting required.\n\nA few things you can do right now:\n\n-   **Research + doc in one shot.** Ask Gemini to look something up and create a Google Doc with its findings. It does both in one go.\n\n-   **Turn receipts into a spreadsheet.** Upload a bunch of photos or files, ask Gemini to organize them into an Excel or Sheets file with whatever columns you need.\n\n-   **Pull from your Drive.** Ask Gemini to find an existing file in your Drive and build something new from it like a PDF summary with graphs.\n\n-   **Create multiple files at once.** You can ask for the same content in several formats simultaneously.\n\nOne caveat Lipsky flagged: when you ask Gemini to edit an existing Drive file, it duplicates it instead of editing in place. Not ideal, but workable.\n\n***Our favorite use case:*** *feed it a folder of receipts, get a clean expense report ready for export. Saves an embarrassing amount of time.*\n\n**Total AI beginner?** [Start here](https://www.theneuron.ai/explainer-articles/everything-we-covered-in-our-ai-for-total-beginners-livestream-full-guide-with-timestamps/?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=a-patch-wave-is-coming-for-your-software) ([goes with this video](https://www.youtube.com/live/QbFU0UNMVaU?si=skJsgUIDjKjAx3DU&utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=a-patch-wave-is-coming-for-your-software)).\n\n**Have a specific skill you want to learn?** [Request it here.](https://docs.google.com/forms/d/e/1FAIpQLSd_-hSXtB9ytR1HQrU85IJnJw233bNKptiGB5BZh9maPse1Eg/viewform?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=a-patch-wave-is-coming-for-your-software)",
+			"problem_tags": [
+				"domain_tool_use",
+				"workflow_reliability",
+				"context_acquisition"
+			],
+			"technique_tags": [
+				"tool_routing",
+				"multimodal_context",
+				"context_engineering"
+			],
+			"artifact_type": "conceptual_advice",
+			"agency_level": 3,
+			"verification_level": 0,
+			"context_strategy": [
+				"google_drive",
+				"file_upload",
+				"multimodal_input"
+			],
+			"tool_model_specificity": [
+				"gemini",
+				"google_docs",
+				"google_sheets",
+				"google_drive"
+			],
+			"risk_governance": false,
+			"domains": [
+				"productivity",
+				"finance_accounting",
+				"document_generation"
+			],
+			"summary": "Gemini can directly generate, read, and format Google Docs, Sheets, PDFs, and other files from prompts and uploaded assets like receipts.",
+			"evidence": [
+				"Gemini can now generate full files — Google Docs, Sheets, Slides, Excel, CSV, PDF, even Markdown directly from a prompt, no copy-pasting required.",
+				"feed it a folder of receipts, get a clean expense report ready for export.",
+				"when you ask Gemini to edit an existing Drive file, it duplicates it instead of editing in place."
+			]
 		},
 		{
 			"id": "2026-05-05",
@@ -3116,7 +4148,39 @@
 			"month": "2026-06",
 			"title": "😹 DuckDuckGo installs up 30% after Google's AI overhaul",
 			"source": "https://www.theneurondaily.com/p/duckduckgo-installs-up-30-after-google-s-ai-overhaul",
-			"markdown": "# 🎓 AI Skill of the Day: Your Free AI Marketing Team (No Hiring Required)\n\nIf you run a small business or do marketing work, Google just handed you a full branding toolkit and most people have no idea it exists.\n\n[Paul J. Lipsky's walkthrough](https://www.youtube.com/watch?v=DvsKFckdfE0&utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=duckduckgo-installs-up-30-after-google-s-ai-overhaul) covers Pomelli, a completely free Google tool that takes your product photos and spits out a brand kit, product shoot images, a full website, and social media campaigns, all from a few clicks. No agency. No budget. No Canva subscription.\n\nHere's the basic workflow:\n\n1.  Go to [labs.google.com/pomelli](https://labs.google.com/pomelli?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=duckduckgo-installs-up-30-after-google-s-ai-overhaul) and click \"Let's get started\"\n\n2.  Drop in your website URL or upload 2-3 product photos to generate your Business DNA (fonts, colors, brand voice, tagline)\n\n3.  Add your product to the Catalog, then hit \"Create photo shoot\" to generate more product images with AI\n\n4.  Click \"Websites\" to auto-generate a full site based on your brand kit\n\n5.  Go to \"Campaigns,\" select your product and aspect ratio, describe your promo (e.g. \"4th of July, 20% off\"), and Pomelli builds you 5 ready-to-post ad images — which you can also animate into videos\n\nThe whole thing takes about 15 minutes start to finish.\n\n```\nExample campaign prompt inside Pomelli:\n\"I'm running a [holiday] special. [X]% off. Create a campaign targeting [your audience].\"\n```\n\n**Total AI beginner?** [Start here](https://www.theneuron.ai/explainer-articles/everything-we-covered-in-our-ai-for-total-beginners-livestream-full-guide-with-timestamps/?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=duckduckgo-installs-up-30-after-google-s-ai-overhaul) ([goes with this video](https://www.youtube.com/live/QbFU0UNMVaU?si=skJsgUIDjKjAx3DU&utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=duckduckgo-installs-up-30-after-google-s-ai-overhaul)).\n\n**Have a specific skill you want to learn?** [Request it here.](https://docs.google.com/forms/d/e/1FAIpQLSd_-hSXtB9ytR1HQrU85IJnJw233bNKptiGB5BZh9maPse1Eg/viewform?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=duckduckgo-installs-up-30-after-google-s-ai-overhaul)"
+			"markdown": "# 🎓 AI Skill of the Day: Your Free AI Marketing Team (No Hiring Required)\n\nIf you run a small business or do marketing work, Google just handed you a full branding toolkit and most people have no idea it exists.\n\n[Paul J. Lipsky's walkthrough](https://www.youtube.com/watch?v=DvsKFckdfE0&utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=duckduckgo-installs-up-30-after-google-s-ai-overhaul) covers Pomelli, a completely free Google tool that takes your product photos and spits out a brand kit, product shoot images, a full website, and social media campaigns, all from a few clicks. No agency. No budget. No Canva subscription.\n\nHere's the basic workflow:\n\n1.  Go to [labs.google.com/pomelli](https://labs.google.com/pomelli?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=duckduckgo-installs-up-30-after-google-s-ai-overhaul) and click \"Let's get started\"\n\n2.  Drop in your website URL or upload 2-3 product photos to generate your Business DNA (fonts, colors, brand voice, tagline)\n\n3.  Add your product to the Catalog, then hit \"Create photo shoot\" to generate more product images with AI\n\n4.  Click \"Websites\" to auto-generate a full site based on your brand kit\n\n5.  Go to \"Campaigns,\" select your product and aspect ratio, describe your promo (e.g. \"4th of July, 20% off\"), and Pomelli builds you 5 ready-to-post ad images — which you can also animate into videos\n\nThe whole thing takes about 15 minutes start to finish.\n\n```\nExample campaign prompt inside Pomelli:\n\"I'm running a [holiday] special. [X]% off. Create a campaign targeting [your audience].\"\n```\n\n**Total AI beginner?** [Start here](https://www.theneuron.ai/explainer-articles/everything-we-covered-in-our-ai-for-total-beginners-livestream-full-guide-with-timestamps/?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=duckduckgo-installs-up-30-after-google-s-ai-overhaul) ([goes with this video](https://www.youtube.com/live/QbFU0UNMVaU?si=skJsgUIDjKjAx3DU&utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=duckduckgo-installs-up-30-after-google-s-ai-overhaul)).\n\n**Have a specific skill you want to learn?** [Request it here.](https://docs.google.com/forms/d/e/1FAIpQLSd_-hSXtB9ytR1HQrU85IJnJw233bNKptiGB5BZh9maPse1Eg/viewform?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=duckduckgo-installs-up-30-after-google-s-ai-overhaul)",
+			"problem_tags": [
+				"creative_production",
+				"domain_tool_use",
+				"cost_management"
+			],
+			"technique_tags": [
+				"tool_routing",
+				"prompt_structure"
+			],
+			"artifact_type": "workflow",
+			"agency_level": 3,
+			"verification_level": 0,
+			"context_strategy": [
+				"product_photos",
+				"website_url"
+			],
+			"tool_model_specificity": [
+				"google_pomelli",
+				"google_labs"
+			],
+			"risk_governance": false,
+			"domains": [
+				"marketing",
+				"e_commerce",
+				"branding",
+				"small_business"
+			],
+			"summary": "Explains how to use Google's free Pomelli tool to generate a complete brand kit, product photos, website, and social media campaigns from a URL or product photos.",
+			"evidence": [
+				"Pomelli, a completely free Google tool that takes your product photos and spits out a brand kit, product shoot images, a full website, and social media campaigns",
+				"Drop in your website URL or upload 2-3 product photos to generate your Business DNA"
+			]
 		},
 		{
 			"id": "2026-06-02",
@@ -3132,7 +4196,38 @@
 			"month": "2026-06",
 			"title": "😺 New Codex, Copilot, Hermes, and Microsoft Build 2026 AI updates",
 			"source": "https://www.theneurondaily.com/p/new-codex-copilot-hermes-and-microst-build-2026-ai-updates",
-			"markdown": "# 🎓 AI Skill of the Day: Debug your prompt before you rewrite it\n\nMost “bad prompts” are really untested systems. Anthropic’s [Prompting Playbook](https://youtu.be/G2B0YWuJUgI?si=m9sRP6ROGXzGjRZz&utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=new-codex-copilot-hermes-and-microsoft-build-2026-ai-updates) advice is simple: before you rewrite everything, build a tiny eval suite (a set of test cases that tells you whether the prompt improved).\n\nStart with three test types: one control case the model should always pass, edge cases where it failed before, and capability-boundary cases where it should hand off to a human or refuse. Then fix one failure mode at a time.\n\nThe best insight: instructions do not add capability. Telling a model “do the math correctly” does not make it good at math. Give it a calculator tool. And for agentic workflows, split big prompts into a generate → evaluate → repair loop instead of asking one prompt to do everything.\n\n```\nAct as a prompt debugger. Help me improve this prompt without rewriting blindly.\n\nPrompt:\n\n[paste prompt]\n\nTask:\n\n[describe what the AI should do]\n\nBuild a tiny eval suite with:\n\n1. One control case that should always pass\n\n2. Three edge cases where the prompt could fail\n\n3. One capability-boundary case where the AI should escalate, ask for help, or refuse\n\nThen diagnose each failure as:\n\n- Prompt issue\n\n- Missing tool or capability\n\n- Harness / workflow issue\n\nFinally, suggest the smallest change to test next.\n```\n\n**Have a specific skill you want to learn?** [Request it here.](https://docs.google.com/forms/d/e/1FAIpQLSd_-hSXtB9ytR1HQrU85IJnJw233bNKptiGB5BZh9maPse1Eg/viewform?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=new-codex-copilot-hermes-and-microsoft-build-2026-ai-updates)"
+			"markdown": "# 🎓 AI Skill of the Day: Debug your prompt before you rewrite it\n\nMost “bad prompts” are really untested systems. Anthropic’s [Prompting Playbook](https://youtu.be/G2B0YWuJUgI?si=m9sRP6ROGXzGjRZz&utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=new-codex-copilot-hermes-and-microsoft-build-2026-ai-updates) advice is simple: before you rewrite everything, build a tiny eval suite (a set of test cases that tells you whether the prompt improved).\n\nStart with three test types: one control case the model should always pass, edge cases where it failed before, and capability-boundary cases where it should hand off to a human or refuse. Then fix one failure mode at a time.\n\nThe best insight: instructions do not add capability. Telling a model “do the math correctly” does not make it good at math. Give it a calculator tool. And for agentic workflows, split big prompts into a generate → evaluate → repair loop instead of asking one prompt to do everything.\n\n```\nAct as a prompt debugger. Help me improve this prompt without rewriting blindly.\n\nPrompt:\n\n[paste prompt]\n\nTask:\n\n[describe what the AI should do]\n\nBuild a tiny eval suite with:\n\n1. One control case that should always pass\n\n2. Three edge cases where the prompt could fail\n\n3. One capability-boundary case where the AI should escalate, ask for help, or refuse\n\nThen diagnose each failure as:\n\n- Prompt issue\n\n- Missing tool or capability\n\n- Harness / workflow issue\n\nFinally, suggest the smallest change to test next.\n```\n\n**Have a specific skill you want to learn?** [Request it here.](https://docs.google.com/forms/d/e/1FAIpQLSd_-hSXtB9ytR1HQrU85IJnJw233bNKptiGB5BZh9maPse1Eg/viewform?utm_source=www.theneurondaily.com&utm_medium=referral&utm_campaign=new-codex-copilot-hermes-and-microsoft-build-2026-ai-updates)",
+			"problem_tags": [
+				"workflow_reliability",
+				"output_quality"
+			],
+			"technique_tags": [
+				"eval_test_harness",
+				"prompt_structure",
+				"interaction_loop"
+			],
+			"artifact_type": "prompt_template",
+			"agency_level": 2,
+			"verification_level": 3,
+			"context_strategy": [
+				"eval_suite",
+				"test_cases",
+				"failure_diagnosis"
+			],
+			"tool_model_specificity": [
+				"anthropic"
+			],
+			"risk_governance": false,
+			"domains": [
+				"prompt_engineering",
+				"software_development"
+			],
+			"summary": "The tip recommends debugging prompts systematically by building a small evaluation suite with control, edge, and boundary cases rather than blindly rewriting them.",
+			"evidence": [
+				"before you rewrite everything, build a tiny eval suite (a set of test cases that tells you whether the prompt improved).",
+				"Start with three test types: one control case the model should always pass, edge cases where it failed before, and capability-boundary cases...",
+				"Act as a prompt debugger. Help me improve this prompt without rewriting blindly."
+			]
 		},
 		{
 			"id": "2026-06-04",

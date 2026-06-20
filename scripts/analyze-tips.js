@@ -241,8 +241,11 @@ const ANALYSIS_KEYS = new Set([
 ]);
 
 const isAnalysisKey = (line) => {
-	const keyMatch = line.match(/^([a-z_]+):/);
-	return keyMatch ? ANALYSIS_KEYS.has(keyMatch[1]) : false;
+	const keyMatch = line.match(/^(analysis_)?([a-z_]+):/);
+	if (!keyMatch) {
+		return false;
+	}
+	return ANALYSIS_KEYS.has(keyMatch[2]);
 };
 
 const hasAnalysisFrontmatter = (content) => splitFrontmatter(content).frontmatter

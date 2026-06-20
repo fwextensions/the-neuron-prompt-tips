@@ -57,7 +57,68 @@ const stripFrontmatter = (markdown) => {
 		: normalized.slice(endIndex + 5).replace(/^\n+/, "");
 };
 
+const parseFrontmatter = (markdown) => {
+	const normalized = markdown.replace(/\r\n/g, "\n");
+
+	if (!normalized.startsWith("---\n")) {
+		return {};
+	}
+
+	const endIndex = normalized.indexOf("\n---\n", 4);
+
+	if (endIndex === -1) {
+		return {};
+	}
+
+	const raw = normalized.slice(4, endIndex);
+	const result = {};
+	let currentKey = null;
+
+	for (const line of raw.split("\n")) {
+		const arrayItemMatch = line.match(/^\s+-\s+"?([^"]*)"?\s*$/);
+		if (arrayItemMatch && currentKey) {
+			if (!Array.isArray(result[currentKey])) {
+				result[currentKey] = [];
+			}
+			result[currentKey].push(arrayItemMatch[1]);
+			continue;
+		}
+
+		const keyMatch = line.match(/^([a-z_]+):\s*(.*)$/);
+		if (keyMatch) {
+			const [, key, value] = keyMatch;
+			currentKey = key;
+			if (value === "" || value === "[]") {
+				result[key] = value === "[]" ? [] : "";
+			} else if (value === "true" || value === "false") {
+				result[key] = value === "true";
+			} else if (/^-?\d+$/.test(value)) {
+				result[key] = Number(value);
+			} else {
+				result[key] = value.replace(/^"|"$/g, "");
+			}
+		}
+	}
+
+	return result;
+};
+
+const ANALYSIS_KEYS = [
+	"problem_tags",
+	"technique_tags",
+	"artifact_type",
+	"agency_level",
+	"verification_level",
+	"context_strategy",
+	"tool_model_specificity",
+	"risk_governance",
+	"domains",
+	"summary",
+	"evidence",
+];
+
 const parseTipFile = (fileName, markdown) => {
+	const frontmatter = parseFrontmatter(markdown);
 	const cleanMarkdown = stripFrontmatter(markdown);
 	const lines = cleanMarkdown.replace(/\r\n/g, "\n").split("\n");
 	const heading = lines.find((line) => line.startsWith("# ")) ?? "";
@@ -70,7 +131,7 @@ const parseTipFile = (fileName, markdown) => {
 		? cleanMarkdown.trim()
 		: lines.slice(bodyStartIndex).join("\n").trim();
 
-	return {
+	const tip = {
 		id: fileName.replace(/\.md$/i, ""),
 		date,
 		month: date.slice(0, 7),
@@ -78,6 +139,14 @@ const parseTipFile = (fileName, markdown) => {
 		source,
 		markdown: body,
 	};
+
+	for (const key of ANALYSIS_KEYS) {
+		if (key in frontmatter) {
+			tip[key] = frontmatter[key];
+		}
+	}
+
+	return tip;
 };
 
 const getMonthLabel = (month) => {

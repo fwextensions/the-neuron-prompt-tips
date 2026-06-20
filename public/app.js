@@ -1,3 +1,5 @@
+import "./charts.js";
+
 const state = {
 	data: undefined,
 	selectedMonth: undefined,
@@ -204,6 +206,7 @@ const renderTips = () => {
 				</div>
 				<a class="source-link" href="${escapeHtml(tip.source)}" target="_blank" rel="noreferrer">Source</a>
 			</div>
+			${window.__charts.renderTipTags(tip)}
 			<div class="tip-content">${renderMarkdown(tip.markdown)}</div>
 		</article>
 	`).join("");
@@ -226,7 +229,7 @@ const init = async () => {
 	state.selectedMonth = state.data.months.some((month) => month.month === hashMonth)
 		? hashMonth
 		: state.data.months[0]?.month;
-	elements.stats.textContent = `${state.data.totalTips} tips across ${state.data.months.length} months`;
+	window.__charts.renderOverview(state.data);
 	render();
 };
 

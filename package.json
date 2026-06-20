@@ -4,7 +4,9 @@
 	"private": true,
 	"type": "module",
 	"scripts": {
-		"scrape": "node scripts/scrape-tips.js"
+		"scrape": "node scripts/scrape-tips.js",
+		"build:data": "node scripts/build-spa-data.js",
+		"serve": "node --watch-path=public scripts/serve-public.js"
 	},
 	"dependencies": {
 		"cheerio": "^1.0.0",

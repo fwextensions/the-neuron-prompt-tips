@@ -16,6 +16,22 @@ npm run scrape
 
 By default, this scans archive pages from page 1 until it reaches issues older than 18 months and writes Markdown files to `tips/` named `YYYY-MM-DD.md`.
 
+## View the SPA
+
+Build the browser data from the scraped Markdown files:
+
+```bash
+npm run build:data
+```
+
+Serve the static app:
+
+```bash
+npm run serve
+```
+
+Open `http://localhost:4173`. The app lists months and shows all tips for the selected month, with search within that month.
+
 ## Useful options
 
 ```bash

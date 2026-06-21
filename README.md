@@ -18,19 +18,41 @@ By default, this scans archive pages from page 1 until it reaches issues older t
 
 ## View the SPA
 
+The frontend is built with React, Vite, and Tailwind CSS. It builds to a fully static site suitable for GitHub Pages.
+
+### Develop
+
+```bash
+npm run dev
+```
+
+Open `http://localhost:5173`.
+
+### Build the data
+
 Build the browser data from the scraped Markdown files:
 
 ```bash
 npm run build:data
 ```
 
-Serve the static app:
+This writes `public/data/tips.json`.
+
+### Build for production
 
 ```bash
-npm run serve
+npm run build
 ```
 
-Open `http://localhost:4173`. The app lists months and shows all tips for the selected month, with search within that month.
+Output goes to `dist/`. Preview it locally:
+
+```bash
+npm run preview
+```
+
+### Deploy to GitHub Pages
+
+After `npm run build`, push the contents of `dist/` to your `gh-pages` branch or use the GitHub Pages deploy action. The app uses relative paths (`base: "./"`) so it works under any subpath.
 
 ## Useful options
 

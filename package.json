@@ -7,11 +7,26 @@
 		"scrape": "node scripts/scrape-tips.js",
 		"build:data": "node scripts/build-spa-data.js",
 		"analyze:tips": "node scripts/analyze-tips.js",
-		"serve": "node --watch-path=public scripts/serve-public.js"
+		"dev": "vite",
+		"build": "tsc -b && vite build",
+		"preview": "vite preview"
 	},
 	"dependencies": {
 		"cheerio": "^1.0.0",
+		"react": "^19.0.0",
+		"react-dom": "^19.0.0",
+		"react-markdown": "^9.0.1",
+		"remark-gfm": "^4.0.0",
 		"turndown": "^7.2.0"
+	},
+	"devDependencies": {
+		"@tailwindcss/vite": "^4.0.0",
+		"@types/react": "^19.0.0",
+		"@types/react-dom": "^19.0.0",
+		"@vitejs/plugin-react": "^4.3.4",
+		"tailwindcss": "^4.0.0",
+		"typescript": "^5.7.2",
+		"vite": "^6.0.0"
 	},
 	"engines": {
 		"node": ">=18"

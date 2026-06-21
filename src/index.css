@@ -87,3 +87,31 @@ body {
 	white-space: inherit;
 	font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
 }
+
+/* Observable Plot chart styling */
+.plot-chart svg {
+	max-width: 100%;
+	height: auto;
+	font-family: var(--font-sans);
+}
+
+.plot-chart text {
+	fill: #766d60;
+}
+
+.plot-chart .axis text {
+	font-size: 11px;
+}
+
+.plot-chart .axis-label {
+	font-size: 12px;
+	font-weight: 600;
+}
+
+.plot-chart .legend text {
+	font-size: 11px;
+}
+
+.plot-chart rect {
+	shape-rendering: crispEdges;
+}

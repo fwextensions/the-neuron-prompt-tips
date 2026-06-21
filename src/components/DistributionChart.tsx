@@ -1,62 +1,90 @@
 import { useMemo } from "react";
+import * as Plot from "@observablehq/plot";
+import type { PlotOptions } from "@observablehq/plot";
 import type { Tip } from "../types";
 import { getTagColor, formatTagLabel } from "../lib/tagColors";
+import { PlotFigure } from "./PlotFigure";
 
 interface Props {
 	tips: Tip[];
 }
 
 export function DistributionChart({ tips }: Props) {
-	const { problemCounts, techniqueCounts } = useMemo(() => {
+	const { problemData, techniqueData, problemOptions, techniqueOptions } = useMemo(() => {
 		const countTags = (tagField: "problem_tags" | "technique_tags") => {
 			const counts = new Map<string, number>();
 			for (const tag of tips.flatMap((t) => t[tagField] ?? [])) {
 				counts.set(tag, (counts.get(tag) ?? 0) + 1);
 			}
-			return counts;
+			return [...counts.entries()].sort((a, b) => b[1] - a[1]);
 		};
+
+		const toData = (entries: [string, number][]) =>
+			entries.map(([tag, count]) => ({ tag, label: formatTagLabel(tag), count }));
+
+		const problemData = toData(countTags("problem_tags"));
+		const techniqueData = toData(countTags("technique_tags"));
+
+		const makeOptions = (data: { tag: string; label: string; count: number }[]): PlotOptions => ({
+			width: 680,
+			height: Math.max(120, data.length * 26 + 30),
+			marginLeft: 130,
+			marginBottom: 30,
+			x: {
+				label: "Count",
+				tickSize: 0,
+			},
+			y: {
+				label: null,
+				tickSize: 0,
+				tickFormat: () => "",
+			},
+			color: {
+				domain: data.map((d) => d.tag),
+				range: data.map((d) => getTagColor(d.tag)),
+			},
+			marks: [
+				Plot.barX(data, {
+					x: "count",
+					y: "label",
+					fill: "tag",
+					sort: { y: "data", reverse: true },
+					title: (d) => `${d.label}: ${d.count}`,
+				}),
+				Plot.text(data, {
+					x: "count",
+					y: "label",
+					text: "count",
+					dx: 8,
+					textAnchor: "start",
+					fill: "#766d60",
+					fontSize: 11,
+				}),
+			],
+		});
+
 		return {
-			problemCounts: countTags("problem_tags"),
-			techniqueCounts: countTags("technique_tags"),
+			problemData,
+			techniqueData,
+			problemOptions: makeOptions(problemData),
+			techniqueOptions: makeOptions(techniqueData),
 		};
 	}, [tips]);
 
-	const renderBarList = (counts: Map<string, number>, label: string) => {
-		const sorted = [...counts.entries()].sort((a, b) => b[1] - a[1]);
-		const max = Math.max(...sorted.map(([, c]) => c), 1);
-
-		return (
-			<div className="mb-4">
-				<p className="m-0 mb-2 text-[0.82rem] font-extrabold text-muted uppercase tracking-wider">
-					{label}
-				</p>
-				{sorted.map(([tag, count]) => (
-					<div key={tag} className="flex items-center gap-2 mb-1">
-						<span
-							className="shrink-0 w-[110px] text-xs text-muted text-right overflow-hidden text-ellipsis whitespace-nowrap"
-						>
-							{formatTagLabel(tag)}
-						</span>
-						<div className="flex-1 h-3.5 bg-[#f0ebe2] rounded-lg overflow-hidden">
-							<div
-								className="h-full rounded-lg"
-								style={{
-									width: `${(count / max) * 100}%`,
-									background: getTagColor(tag),
-								}}
-							/>
-						</div>
-						<span className="shrink-0 w-6 text-xs font-bold text-muted">{count}</span>
-					</div>
-				))}
-			</div>
-		);
-	};
+	if (problemData.length === 0 && techniqueData.length === 0) {
+		return <p className="py-13 text-center text-muted border border-dashed border-line rounded-[22px]">No data yet.</p>;
+	}
 
 	return (
-		<div>
-			{renderBarList(problemCounts, "Problems")}
-			{renderBarList(techniqueCounts, "Techniques")}
+		<div className="plot-chart space-y-4">
+			<div>
+				<p className="m-0 mb-1 text-[0.82rem] font-extrabold text-muted uppercase tracking-wider">Problems</p>
+				<PlotFigure options={problemOptions} />
+			</div>
+			<div>
+				<p className="m-0 mb-1 text-[0.82rem] font-extrabold text-muted uppercase tracking-wider">Techniques</p>
+				<PlotFigure options={techniqueOptions} />
+			</div>
 		</div>
 	);
 }

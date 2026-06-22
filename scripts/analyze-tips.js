@@ -509,11 +509,20 @@ const normalizeAnalysis = (rawAnalysis, schema) => {
 
 const main = async () => {
 	const options = parseArgs(process.argv.slice(2));
-	const fileNames = (await fs.readdir(options.tipsDir))
+	const allFileNames = (await fs.readdir(options.tipsDir))
 		.filter((fileName) => /^\d{4}-\d{2}-\d{2}.*\.md$/i.test(fileName))
 		.filter((fileName) => !options.months || options.months.has(getTipMonth(fileName)))
 		.sort();
-	const selectedFileNames = selectMonthlySamples(fileNames, options.samplePerMonth)
+
+	const unanalyzedFileNames = [];
+	for (const fileName of allFileNames) {
+		const content = await fs.readFile(path.join(options.tipsDir, fileName), "utf8");
+		if (options.force || !hasAnalysisFrontmatter(content)) {
+			unanalyzedFileNames.push(fileName);
+		}
+	}
+
+	const selectedFileNames = selectMonthlySamples(unanalyzedFileNames, options.samplePerMonth)
 		.slice(0, options.limit ?? undefined);
 
 	const provider = detectProvider(options.model, options.provider);
@@ -538,12 +547,6 @@ const main = async () => {
 
 		try {
 			const content = await fs.readFile(filePath, "utf8");
-
-			if (!options.force && hasAnalysisFrontmatter(content)) {
-				console.log(`skip analyzed: ${filePath}`);
-				continue;
-			}
-
 			const { markdown } = splitFrontmatter(content);
 			const rawAnalysis = await analyzeTip({
 				provider,

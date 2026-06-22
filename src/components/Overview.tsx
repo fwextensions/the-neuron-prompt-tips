@@ -23,10 +23,20 @@ export function Overview({ tips }: Props) {
 						<TagChart tips={tips} tagField="technique_tags" />
 					</div>
 				</div>
-				<div className="p-[18px] border border-line rounded-[20px] bg-panel-strong">
-					<h3 className="m-0 mb-3.5 text-base font-bold tracking-tight">Dimension trends</h3>
-					<div className="w-full overflow-x-auto">
-						<ScoreTrendChart tips={tips} />
+				<div className="flex flex-col gap-5">
+					<div className="p-[18px] border border-line rounded-[20px] bg-panel-strong">
+						<h3 className="m-0 mb-3.5 text-base font-bold tracking-tight">Artifact
+							types over time</h3>
+						<div className="w-full overflow-x-auto">
+							<TagChart tips={tips} tagField="artifact_type" />
+						</div>
+					</div>
+					<div className="p-[18px] border border-line rounded-[20px] bg-panel-strong">
+						<h3 className="m-0 mb-3.5 text-base font-bold tracking-tight">Dimension
+							trends</h3>
+						<div className="w-full overflow-x-auto">
+							<ScoreTrendChart tips={tips} />
+						</div>
 					</div>
 				</div>
 				<div className="p-[18px] border border-line rounded-[20px] bg-panel-strong">

@@ -6,10 +6,18 @@ import { getTagColor, formatTagLabel } from "../lib/tagColors";
 import { getTagDescription, loadAnalysisSchema, type AnalysisSchema } from "../lib/analysisSchema";
 import { PlotFigure } from "./PlotFigure";
 
+type TagField = "problem_tags" | "technique_tags" | "artifact_type";
+
 interface Props {
 	tips: Tip[];
-	tagField: "problem_tags" | "technique_tags";
+	tagField: TagField;
 }
+
+const getTags = (t: Tip, field: TagField): string[] => {
+	const value = t[field];
+	if (Array.isArray(value)) return value;
+	return value ? [value] : [];
+};
 
 export function TagChart({ tips, tagField }: Props) {
 	const [schema, setSchema] = useState<AnalysisSchema | null>(null);
@@ -20,7 +28,7 @@ export function TagChart({ tips, tagField }: Props) {
 
 	const { data, allTags, colorDomain, colorRange, tagDescMap } = useMemo(() => {
 		const months = [...new Set(tips.map((t) => t.month))].sort();
-		const allTags = [...new Set(tips.flatMap((t) => t[tagField] ?? []))].sort();
+		const allTags = [...new Set(tips.flatMap((t) => getTags(t, tagField)))].sort();
 
 		const monthTotals = new Map<string, number>();
 		for (const month of months) {
@@ -32,7 +40,7 @@ export function TagChart({ tips, tagField }: Props) {
 			const tipsInMonth = tips.filter((t) => t.month === month);
 			const total = monthTotals.get(month) ?? 1;
 			for (const tag of allTags) {
-				const count = tipsInMonth.filter((t) => (t[tagField] ?? []).includes(tag)).length;
+				const count = tipsInMonth.filter((t) => getTags(t, tagField).includes(tag)).length;
 				if (count > 0) {
 					data.push({ month, tag, count, proportion: count / total });
 				}

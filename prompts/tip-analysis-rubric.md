@@ -20,7 +20,7 @@ Tag the tip so we can compare how prompting advice changes over time. Focus on w
 
 ## Scores
 
-Use integers from 1 to 5 for each dimension below. Level 3 is always a deliberate "bridge" or midpoint state.
+Use integers from 1 to 5 for each dimension below.
 
 {{scales:agency_level}}
 

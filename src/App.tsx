@@ -11,6 +11,7 @@ export default function App() {
 
 	const [selectedMonth, setSelectedMonth] = useState<string>("");
 	const [query, setQuery] = useState("");
+	const [tab, setTab] = useState<"tips" | "trends">("tips");
 
 	useEffect(() => {
 		fetch("./data/tips.json")
@@ -98,20 +99,46 @@ export default function App() {
 				monthCount={data.months.length}
 				analyzedCount={analyzedTips.length}
 			/>
-			{analyzedTips.length > 0 && <Overview tips={analyzedTips} />}
-			<main className="grid grid-cols-1 lg:grid-cols-[320px_minmax(0,1fr)] gap-6 mt-6">
-				<MonthPanel
-					months={data.months}
-					selectedMonth={selectedMonth}
-					onSelect={handleSelectMonth}
-				/>
-				<TipsPanel
-					month={selectedMonthData}
-					tips={visibleTips}
-					query={query}
-					onQueryChange={setQuery}
-				/>
-			</main>
+			<div className="flex gap-2 mt-6 mb-2">
+				<button
+					type="button"
+					onClick={() => setTab("tips")}
+					className={`px-5 py-2 rounded-full text-sm font-bold border border-line shadow-lg transition-colors ${
+						tab === "tips"
+							? "bg-accent text-white"
+							: "bg-panel/85 backdrop-blur-xl text-muted hover:text-ink"
+					}`}
+				>
+					Tips
+				</button>
+				<button
+					type="button"
+					onClick={() => setTab("trends")}
+					className={`px-5 py-2 rounded-full text-sm font-bold border border-line shadow-lg transition-colors ${
+						tab === "trends"
+							? "bg-accent text-white"
+							: "bg-panel/85 backdrop-blur-xl text-muted hover:text-ink"
+					}`}
+				>
+					Trends
+				</button>
+			</div>
+			{tab === "trends" && analyzedTips.length > 0 && <Overview tips={analyzedTips} />}
+			{tab === "tips" && (
+				<main className="grid grid-cols-1 lg:grid-cols-[320px_minmax(0,1fr)] gap-6 mt-6">
+					<MonthPanel
+						months={data.months}
+						selectedMonth={selectedMonth}
+						onSelect={handleSelectMonth}
+					/>
+					<TipsPanel
+						month={selectedMonthData}
+						tips={visibleTips}
+						query={query}
+						onQueryChange={setQuery}
+					/>
+				</main>
+			)}
 		</div>
 	);
 }

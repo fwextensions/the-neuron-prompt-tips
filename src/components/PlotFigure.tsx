@@ -4,9 +4,10 @@ import type { PlotOptions } from "@observablehq/plot";
 
 interface Props {
 	options: PlotOptions;
+	onRender?: (plot: HTMLElement | SVGElement) => void;
 }
 
-export function PlotFigure({ options }: Props) {
+export function PlotFigure({ options, onRender }: Props) {
 	const containerRef = useRef<HTMLDivElement>(null);
 
 	useEffect(() => {
@@ -17,11 +18,12 @@ export function PlotFigure({ options }: Props) {
 
 		const plot = Plot.plot(options);
 		container.append(plot);
+		onRender?.(plot);
 
 		return () => {
 			plot.remove();
 		};
-	}, [options]);
+	}, [options, onRender]);
 
 	return <div ref={containerRef} />;
 }

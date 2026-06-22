@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useCallback, useMemo } from "react";
 import * as Plot from "@observablehq/plot";
 import type { PlotOptions } from "@observablehq/plot";
 import type { Tip } from "../types";
@@ -26,6 +26,46 @@ export function ScoreTrendChart({ tips }: Props) {
 
 		return { data, hasData: data.length > 0 };
 	}, [tips]);
+
+	const handleRender = useCallback((plot: HTMLElement | SVGElement) => {
+		const figure = plot as HTMLElement;
+		const svgs = figure.querySelectorAll("svg");
+		const svg = [...svgs].find((s) => s.getAttribute("width") === "680");
+		if (!svg) return;
+
+		const swatches = figure.querySelectorAll<HTMLElement>('[class*="swatch"]:not([class*="swatches"])');
+		const lines = svg.querySelectorAll<SVGPathElement>('g[aria-label="line"] path');
+		const dots = svg.querySelectorAll<SVGCircleElement>('g[aria-label="dot"] circle');
+
+		const colorToSwatch = new Map<string, HTMLElement>();
+		for (const swatch of swatches) {
+			const color = swatch.querySelector("svg")?.getAttribute("fill");
+			if (color) {
+				colorToSwatch.set(color, swatch);
+				swatch.style.cursor = "pointer";
+
+				swatch.addEventListener("mouseenter", () => {
+					for (const line of lines) {
+						const stroke = line.getAttribute("stroke");
+						line.style.opacity = stroke === color ? "1" : "0.12";
+					}
+					for (const dot of dots) {
+						const fill = dot.getAttribute("fill");
+						dot.style.opacity = fill === color ? "1" : "0.12";
+					}
+				});
+
+				swatch.addEventListener("mouseleave", () => {
+					for (const line of lines) {
+						line.style.opacity = "";
+					}
+					for (const dot of dots) {
+						dot.style.opacity = "";
+					}
+				});
+			}
+		}
+	}, []);
 
 	if (!hasData) {
 		return <p className="py-13 text-center text-muted border border-dashed border-line rounded-[22px]">No data yet.</p>;
@@ -74,7 +114,7 @@ export function ScoreTrendChart({ tips }: Props) {
 
 	return (
 		<div className="plot-chart">
-			<PlotFigure options={options} />
+			<PlotFigure options={options} onRender={handleRender} />
 		</div>
 	);
 }

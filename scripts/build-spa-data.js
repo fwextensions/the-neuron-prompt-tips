@@ -3,11 +3,15 @@ import path from "node:path";
 
 const DEFAULT_TIPS_DIR = "tips";
 const DEFAULT_OUTPUT_FILE = "public/data/tips.json";
+const DEFAULT_SCHEMA_FILE = "prompts/tip-analysis-schema.json";
+const DEFAULT_SCHEMA_OUTPUT_FILE = "public/data/analysis-schema.json";
 
 const parseArgs = (argv) => {
 	const options = {
 		tipsDir: DEFAULT_TIPS_DIR,
 		outputFile: DEFAULT_OUTPUT_FILE,
+		schemaFile: DEFAULT_SCHEMA_FILE,
+		schemaOutputFile: DEFAULT_SCHEMA_OUTPUT_FILE,
 	};
 
 	for (let index = 0; index < argv.length; index += 1) {
@@ -19,6 +23,12 @@ const parseArgs = (argv) => {
 			index += 1;
 		} else if (arg === "--out") {
 			options.outputFile = requireValue(arg, next);
+			index += 1;
+		} else if (arg === "--schema") {
+			options.schemaFile = requireValue(arg, next);
+			index += 1;
+		} else if (arg === "--schema-out") {
+			options.schemaOutputFile = requireValue(arg, next);
 			index += 1;
 		} else if (arg === "--help" || arg === "-h") {
 			printHelp();
@@ -200,15 +210,21 @@ const main = async () => {
 	await fs.mkdir(path.dirname(options.outputFile), { recursive: true });
 	await fs.writeFile(options.outputFile, `${JSON.stringify(data, null, "\t")}\n`, "utf8");
 	console.log(`wrote ${options.outputFile} with ${tips.length} tips across ${months.length} months`);
+
+	const schemaContent = await fs.readFile(options.schemaFile, "utf8");
+	await fs.writeFile(options.schemaOutputFile, schemaContent, "utf8");
+	console.log(`copied ${options.schemaFile} to ${options.schemaOutputFile}`);
 };
 
 const printHelp = () => {
 	console.log(`Usage: npm run build:data -- [options]
 
 Options:
-  --tips <dir>   Tips Markdown directory. Default: tips
-  --out <file>   Output JSON file. Default: public/data/tips.json
-  --help         Show this help
+  --tips <dir>          Tips Markdown directory. Default: tips
+  --out <file>          Output JSON file. Default: public/data/tips.json
+  --schema <file>       Analysis schema JSON to copy. Default: prompts/tip-analysis-schema.json
+  --schema-out <file>   Output path for schema copy. Default: public/data/analysis-schema.json
+  --help                Show this help
 `);
 };
 

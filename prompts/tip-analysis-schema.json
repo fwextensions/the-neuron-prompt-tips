@@ -1,0 +1,138 @@
+{
+	"tags": [
+		{
+			"name": "problem_tags",
+			"title": "Problem tags",
+			"instruction": "Use one or more of these exact values:",
+			"items": [
+				{ "id": "output_quality", "description": "improves writing, usefulness, accuracy, specificity, creativity, or response quality." },
+				{ "id": "bias_truthfulness", "description": "reduces sycophancy, confirmation bias, framing bias, hallucination, or unsupported confidence." },
+				{ "id": "context_acquisition", "description": "helps the model gather, receive, preserve, or use better context." },
+				{ "id": "workflow_reliability", "description": "makes repeated work more reliable through process, loops, checks, or handoffs." },
+				{ "id": "agent_delegation", "description": "turns AI into a delegated worker, autonomous agent, subagent, or long-running assistant." },
+				{ "id": "cost_management", "description": "reduces model spend, token use, API cost, time cost, or wasted premium capacity." },
+				{ "id": "risk_governance", "description": "manages safety, privacy, security, human review, release risk, or trust boundaries." },
+				{ "id": "domain_tool_use", "description": "teaches use of a specific model, product, tool, modality, plugin, API, or platform." },
+				{ "id": "learning_tutoring", "description": "helps users learn, study, practice, or receive tutoring." },
+				{ "id": "research_synthesis", "description": "helps gather sources, compare evidence, synthesize research, or cite claims." },
+				{ "id": "creative_production", "description": "helps produce images, video, audio, design, fiction, campaigns, or other creative assets." },
+				{ "id": "coding_software", "description": "helps build, test, review, debug, or operate software." }
+			]
+		},
+		{
+			"name": "technique_tags",
+			"title": "Technique tags",
+			"instruction": "Use one or more of these exact values:",
+			"items": [
+				{ "id": "prompt_wording", "description": "depends mainly on a phrase, wording tweak, prohibited phrase, or short instruction." },
+				{ "id": "prompt_structure", "description": "defines sections, ordered fields, formats, examples, constraints, or templates." },
+				{ "id": "role_prompting", "description": "assigns a persona, role, expert stance, critic, tutor, or perspective." },
+				{ "id": "interaction_loop", "description": "creates a back-and-forth process, retry loop, question loop, critique loop, or repair loop." },
+				{ "id": "eval_test_harness", "description": "uses test cases, evals, benchmarks, control cases, edge cases, or pass/fail checks." },
+				{ "id": "tool_routing", "description": "chooses or combines tools, integrations, plugins, browsers, calculators, files, apps, or APIs." },
+				{ "id": "model_routing", "description": "routes work across models or assigns planning, execution, review, or verification to different models." },
+				{ "id": "governance_layer", "description": "adds review, risk classification, receipts, auditability, sandboxing, flags, or human approval." },
+				{ "id": "context_engineering", "description": "improves context through documents, examples, constraints, background, memory, or clarifying questions." },
+				{ "id": "multimodal_context", "description": "uses screenshots, images, audio, video, camera, screen share, sketches, or visual references." },
+				{ "id": "knowledge_base", "description": "uses persistent memory, project knowledge, reusable rules, docs, or skills." },
+				{ "id": "human_review", "description": "specifies what a person should inspect, approve, compare, rewrite, or decide." }
+			]
+		},
+		{
+			"name": "artifact_type",
+			"title": "Artifact types",
+			"instruction": "Choose exactly one:",
+			"items": [
+				{ "id": "one_shot_prompt", "description": "a single prompt or phrase to paste." },
+				{ "id": "prompt_template", "description": "a reusable prompt with placeholders or sections." },
+				{ "id": "conversation_pattern", "description": "a way to conduct an interaction over turns." },
+				{ "id": "workflow", "description": "a multi-step process using prompts, tools, or people." },
+				{ "id": "agent_goal", "description": "a goal/spec for an agent that includes success criteria, boundaries, iteration, or stopping rules." },
+				{ "id": "eval_harness", "description": "an evaluation method, test suite, benchmark, or prompt-debugging harness." },
+				{ "id": "governance_process", "description": "a review, risk, audit, approval, receipt, or release process." },
+				{ "id": "tool_tutorial", "description": "instructions primarily about using a particular AI tool or feature." },
+				{ "id": "conceptual_advice", "description": "general mental model without a concrete prompt, process, or tool procedure." }
+			]
+		}
+	],
+	"scales": [
+		{
+			"key": "agency_level",
+			"title": "Agency Level",
+			"subtitle": "Autonomy Scale",
+			"description": "how much independent decision-making power the AI is given",
+			"levels": [
+				{ "name": "Vending Machine", "description": "Passive generation. Single-turn prompt in, answer out." },
+				{ "name": "Collaborator", "description": "Interactive assistance. AI asks clarifying questions or suggests options, but human drives." },
+				{ "name": "Delegated Planner", "description": "Plan-and-pause. AI breaks a goal into steps, stops, and waits for human approval before executing." },
+				{ "name": "Task Agent", "description": "Boundaried autonomy. AI loops, thinks, and executes multiple steps with tools until a definition-of-done is met." },
+				{ "name": "Autonomous System", "description": "Unsupervised operation. AI responds to scheduled triggers or system events without human initiation." }
+			]
+		},
+		{
+			"key": "verification_level",
+			"title": "Verification Level",
+			"subtitle": "Trust Scale",
+			"description": "how heavily the AI's output is scrutinized before acceptance",
+			"levels": [
+				{ "name": "Blind Trust", "description": "Zero verification. Output accepted at face value." },
+				{ "name": "Vibe Check", "description": "Subjective self-critique. \"Are you sure?\" or asking the model to find its own loopholes." },
+				{ "name": "Structured Evidence", "description": "The receipt stage. Citations, AI work receipts, strict rubrics, or explicit unknown-flagging." },
+				{ "name": "Empirical / Cross-Validation", "description": "External testing. Independent judge model, compiler/linter checks, or eval suite." },
+				{ "name": "Production Governance", "description": "Infrastructure-level verification. Shadow mode, permission maps, or isolated VMs." }
+			]
+		},
+		{
+			"key": "user_technical_proficiency",
+			"title": "User Technical Proficiency",
+			"subtitle": "Friction Scale",
+			"description": "how much technical setup the tip expects from the user",
+			"levels": [
+				{ "name": "Casual", "description": "Plain text chatting. No special formatting." },
+				{ "name": "Novice", "description": "Prompt structuring with markdown, XML tags, or formatting rules." },
+				{ "name": "Power User", "description": "Native UI features for persistence — Custom GPTs, Claude Projects, NotebookLM. No code, but platform fluency required." },
+				{ "name": "Vibe Coder", "description": "Visual automation or AI coding tools — n8n/Zapier, Cursor, or running terminal commands someone else wrote." },
+				{ "name": "Developer", "description": "Custom eval suites, .md/.json manifest files, DSPy, or hosting local models via CLI." }
+			]
+		},
+		{
+			"key": "execution_temporality",
+			"title": "Execution Temporality",
+			"subtitle": "Time Scale",
+			"description": "how long the AI works and how it paces itself",
+			"levels": [
+				{ "name": "Instant", "description": "Single-turn. Answer in seconds." },
+				{ "name": "Iterative", "description": "Multi-turn chat refinement in one sitting." },
+				{ "name": "Checkpointing", "description": "Plan-and-pause loop. AI does work, builds a blueprint, stops for approval, then executes." },
+				{ "name": "Asynchronous", "description": "Background tasks. AI spends 10–30 minutes on deep research, code tests, or data processing." },
+				{ "name": "Continuous", "description": "Scheduled or 24/7 execution. Cron jobs, Slack monitoring, or self-improvement overnight." }
+			]
+		},
+		{
+			"key": "data_permeability",
+			"title": "Data Permeability",
+			"subtitle": "Access Scale",
+			"description": "how deeply the AI is embedded into the user's digital life",
+			"levels": [
+				{ "name": "Zero Context", "description": "Blank slate. AI relies entirely on pre-trained weights." },
+				{ "name": "Manual Injection", "description": "User copy/pastes documents, transcripts, or emails into the chat." },
+				{ "name": "Read-Only Integration", "description": "AI has active retrieval — web search, connected Google Drive, or codebase file fetching." },
+				{ "name": "Sandboxed Write Access", "description": "AI takes actions in safe environments — drafting emails without sending, code to staging branches." },
+				{ "name": "Production Write Access", "description": "Full agency — pushing code, sending emails, purchasing, or running live terminal commands." }
+			]
+		},
+		{
+			"key": "infrastructure_durability",
+			"title": "Infrastructure Durability",
+			"subtitle": "Lifespan Scale",
+			"description": "how long the prompt/system is intended to survive",
+			"levels": [
+				{ "name": "Disposable", "description": "Burner chat. Answer received, thread abandoned." },
+				{ "name": "Reusable Asset", "description": "Saved prompt template, text-expander snippet, or copy-paste formula kept in notes." },
+				{ "name": "Stateful Workspace", "description": "Living container — Claude Project or Gemini Notebook that accretes context over months." },
+				{ "name": "Governing Protocol", "description": "Formalized rule document — CLAUDE.md, AGENTS.md, or strict system prompt governing a project." },
+				{ "name": "Self-Optimizing System", "description": "Automated evaluation pipelines like DSPy that rewrite and optimize their own prompts." }
+			]
+		}
+	]
+}

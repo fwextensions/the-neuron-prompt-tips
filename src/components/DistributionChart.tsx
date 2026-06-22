@@ -1,8 +1,9 @@
-import { useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import * as Plot from "@observablehq/plot";
 import type { PlotOptions } from "@observablehq/plot";
 import type { Tip } from "../types";
 import { getTagColor, formatTagLabel } from "../lib/tagColors";
+import { getTagDescription, loadAnalysisSchema, type AnalysisSchema } from "../lib/analysisSchema";
 import { PlotFigure } from "./PlotFigure";
 
 interface Props {
@@ -10,6 +11,12 @@ interface Props {
 }
 
 export function DistributionChart({ tips }: Props) {
+	const [schema, setSchema] = useState<AnalysisSchema | null>(null);
+
+	useEffect(() => {
+		loadAnalysisSchema().then(setSchema).catch(() => {});
+	}, []);
+
 	const { problemData, techniqueData, problemOptions, techniqueOptions } = useMemo(() => {
 		const countTags = (tagField: "problem_tags" | "technique_tags") => {
 			const counts = new Map<string, number>();
@@ -25,7 +32,18 @@ export function DistributionChart({ tips }: Props) {
 		const problemData = toData(countTags("problem_tags"));
 		const techniqueData = toData(countTags("technique_tags"));
 
-		const makeOptions = (data: { tag: string; label: string; count: number }[]): PlotOptions => ({
+		const makeOptions = (data: { tag: string; label: string; count: number }[], tagField: "problem_tags" | "technique_tags"): PlotOptions => {
+			const tagDescMap = new Map<string, string>();
+			if (schema) {
+				for (const d of data) {
+					const desc = getTagDescription(schema, tagField, d.tag);
+					if (desc) {
+						tagDescMap.set(d.label, desc);
+					}
+				}
+			}
+
+			return {
 			width: 680,
 			height: Math.max(120, data.length * 26 + 30),
 			marginLeft: 130,
@@ -38,12 +56,21 @@ export function DistributionChart({ tips }: Props) {
 				label: null,
 				tickSize: 0,
 				domain: data.map((d) => d.label),
+				axis: null,
 			},
 			color: {
 				domain: data.map((d) => d.tag),
 				range: data.map((d) => getTagColor(d.tag)),
 			},
 			marks: [
+				Plot.text(data, {
+					y: "label",
+					text: "label",
+					frameAnchor: "left",
+					textAnchor: "end",
+					dx: -6,
+					title: (d) => tagDescMap.get(d.label) ?? d.label,
+				}),
 				Plot.barX(data, {
 					x: "count",
 					y: "label",
@@ -60,15 +87,16 @@ export function DistributionChart({ tips }: Props) {
 					fontSize: 11,
 				}),
 			],
-		});
+		};
+		};
 
 		return {
 			problemData,
 			techniqueData,
-			problemOptions: makeOptions(problemData),
-			techniqueOptions: makeOptions(techniqueData),
+			problemOptions: makeOptions(problemData, "problem_tags"),
+			techniqueOptions: makeOptions(techniqueData, "technique_tags"),
 		};
-	}, [tips]);
+	}, [tips, schema]);
 
 	if (problemData.length === 0 && techniqueData.length === 0) {
 		return <p className="py-13 text-center text-muted border border-dashed border-line rounded-[22px]">No data yet.</p>;

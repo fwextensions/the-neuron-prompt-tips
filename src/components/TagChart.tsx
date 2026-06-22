@@ -1,8 +1,9 @@
-import { useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import * as Plot from "@observablehq/plot";
 import type { PlotOptions } from "@observablehq/plot";
 import type { Tip } from "../types";
 import { getTagColor, formatTagLabel } from "../lib/tagColors";
+import { getTagDescription, loadAnalysisSchema, type AnalysisSchema } from "../lib/analysisSchema";
 import { PlotFigure } from "./PlotFigure";
 
 interface Props {
@@ -11,7 +12,13 @@ interface Props {
 }
 
 export function TagChart({ tips, tagField }: Props) {
-	const { data, allTags, colorDomain, colorRange } = useMemo(() => {
+	const [schema, setSchema] = useState<AnalysisSchema | null>(null);
+
+	useEffect(() => {
+		loadAnalysisSchema().then(setSchema).catch(() => {});
+	}, []);
+
+	const { data, allTags, colorDomain, colorRange, tagDescMap } = useMemo(() => {
 		const months = [...new Set(tips.map((t) => t.month))].sort();
 		const allTags = [...new Set(tips.flatMap((t) => t[tagField] ?? []))].sort();
 
@@ -32,13 +39,24 @@ export function TagChart({ tips, tagField }: Props) {
 			}
 		}
 
+		const tagDescMap = new Map<string, string>();
+		if (schema) {
+			for (const tag of allTags) {
+				const desc = getTagDescription(schema, tagField, tag);
+				if (desc) {
+					tagDescMap.set(tag, desc);
+				}
+			}
+		}
+
 		return {
 			data,
 			allTags,
 			colorDomain: allTags,
 			colorRange: allTags.map(getTagColor),
+			tagDescMap,
 		};
-	}, [tips, tagField]);
+	}, [tips, tagField, schema]);
 
 	if (data.length === 0 || allTags.length === 0) {
 		return <p className="py-13 text-center text-muted border border-dashed border-line rounded-[22px]">No data yet.</p>;
@@ -64,6 +82,7 @@ export function TagChart({ tips, tagField }: Props) {
 			label: null,
 			tickSize: 0,
 			grid: false,
+			axis: null,
 		},
 		color: {
 			domain: colorDomain,
@@ -75,6 +94,14 @@ export function TagChart({ tips, tagField }: Props) {
 			range: [0.08, 1],
 		},
 		marks: [
+			Plot.text(allTags, {
+				y: (d) => d,
+				text: (d) => formatTagLabel(d),
+				frameAnchor: "left",
+				textAnchor: "end",
+				dx: -6,
+				title: (d) => tagDescMap.get(d) ?? d,
+			}),
 			Plot.cell(data, {
 				x: "month",
 				y: "tag",

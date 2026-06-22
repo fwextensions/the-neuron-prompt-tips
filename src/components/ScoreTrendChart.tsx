@@ -1,8 +1,9 @@
-import { useCallback, useMemo } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import * as Plot from "@observablehq/plot";
 import type { PlotOptions } from "@observablehq/plot";
 import type { Tip } from "../types";
 import { SCORE_DIMENSIONS } from "../lib/tagColors";
+import { getScale, loadAnalysisSchema, type AnalysisSchema } from "../lib/analysisSchema";
 import { PlotFigure } from "./PlotFigure";
 
 interface Props {
@@ -10,6 +11,27 @@ interface Props {
 }
 
 export function ScoreTrendChart({ tips }: Props) {
+	const [schema, setSchema] = useState<AnalysisSchema | null>(null);
+
+	useEffect(() => {
+		loadAnalysisSchema().then(setSchema).catch(() => {});
+	}, []);
+
+	const colorToDesc = useMemo(() => {
+		const map = new Map<string, string>();
+		if (!schema) return map;
+		for (const dim of SCORE_DIMENSIONS) {
+			const scale = getScale(schema, dim.key);
+			if (scale) {
+				const levels = scale.levels
+					.map((level, index) => `${index + 1}. ${level.name}: ${level.description}`)
+					.join("\n");
+				map.set(dim.color, `${scale.title} — ${scale.description}\n\n${levels}`);
+			}
+		}
+		return map;
+	}, [schema]);
+
 	const { data, hasData } = useMemo(() => {
 		const months = [...new Set(tips.map((t) => t.month))].sort();
 
@@ -43,6 +65,10 @@ export function ScoreTrendChart({ tips }: Props) {
 			if (color) {
 				colorToSwatch.set(color, swatch);
 				swatch.style.cursor = "pointer";
+				const desc = colorToDesc.get(color);
+				if (desc) {
+					swatch.title = desc;
+				}
 
 				swatch.addEventListener("mouseenter", () => {
 					for (const line of lines) {
@@ -65,7 +91,7 @@ export function ScoreTrendChart({ tips }: Props) {
 				});
 			}
 		}
-	}, []);
+	}, [colorToDesc]);
 
 	if (!hasData) {
 		return <p className="py-13 text-center text-muted border border-dashed border-line rounded-[22px]">No data yet.</p>;

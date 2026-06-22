@@ -28,6 +28,7 @@ await loadEnvFile(path.join(process.cwd(), ".env"));
 
 const DEFAULT_TIPS_DIR = "tips";
 const DEFAULT_RUBRIC_FILE = "prompts/tip-analysis-rubric.md";
+const DEFAULT_SCHEMA_FILE = "prompts/tip-analysis-schema.json";
 const DEFAULT_SAMPLE_PER_MONTH = 4;
 const DEFAULT_OPENAI_API_URL = process.env.OPENAI_API_URL
 	?? (process.env.OPENAI_BASE_URL ? `${process.env.OPENAI_BASE_URL.replace(/\/$/, "")}/chat/completions` : "https://api.openai.com/v1/chat/completions");
@@ -54,50 +55,48 @@ const resolveApiKeyEnv = (provider) => {
 	return "OPENAI_API_KEY";
 };
 
-const PROBLEM_TAGS = new Set([
-	"output_quality",
-	"bias_truthfulness",
-	"context_acquisition",
-	"workflow_reliability",
-	"agent_delegation",
-	"cost_management",
-	"risk_governance",
-	"domain_tool_use",
-	"learning_tutoring",
-	"research_synthesis",
-	"creative_production",
-	"coding_software",
-]);
-const TECHNIQUE_TAGS = new Set([
-	"prompt_wording",
-	"prompt_structure",
-	"role_prompting",
-	"interaction_loop",
-	"eval_test_harness",
-	"tool_routing",
-	"model_routing",
-	"governance_layer",
-	"context_engineering",
-	"multimodal_context",
-	"knowledge_base",
-	"human_review",
-]);
-const ARTIFACT_TYPES = new Set([
-	"one_shot_prompt",
-	"prompt_template",
-	"conversation_pattern",
-	"workflow",
-	"agent_goal",
-	"eval_harness",
-	"governance_process",
-	"tool_tutorial",
-	"conceptual_advice",
-]);
+const loadSchema = async (filePath) => {
+	const content = await fs.readFile(filePath, "utf8");
+	return JSON.parse(content);
+};
+
+const buildTagSet = (schema, groupName) => {
+	const group = schema.tags.find((g) => g.name === groupName);
+	return new Set(group ? group.items.map((item) => item.id) : []);
+};
+
+const formatTagGroup = (group) => {
+	const lines = [group.instruction, ""];
+	for (const item of group.items) {
+		lines.push(`- \`${item.id}\`: ${item.description}`);
+	}
+	return lines.join("\n");
+};
+
+const formatScale = (scale) => {
+	const lines = [`\`${scale.key}\` (${scale.subtitle} — ${scale.description}):`, ""];
+	scale.levels.forEach((level, index) => {
+		lines.push(`- \`${index + 1}\` (${level.name}): ${level.description}`);
+	});
+	return lines.join("\n");
+};
+
+const fillRubricTemplate = (template, schema) => {
+	let result = template;
+	for (const group of schema.tags) {
+		result = result.replaceAll(`{{tags:${group.name}}}`, formatTagGroup(group));
+	}
+	for (const scale of schema.scales) {
+		result = result.replaceAll(`{{scales:${scale.key}}}`, formatScale(scale));
+	}
+	return result;
+};
 
 const parseArgs = (argv) => {
 	const options = {
 		tipsDir: DEFAULT_TIPS_DIR,
 		rubricFile: DEFAULT_RUBRIC_FILE,
+		schemaFile: DEFAULT_SCHEMA_FILE,
 		samplePerMonth: DEFAULT_SAMPLE_PER_MONTH,
 		months: undefined,
 		model: DEFAULT_MODEL,
@@ -118,6 +117,9 @@ const parseArgs = (argv) => {
 			index += 1;
 		} else if (arg === "--rubric") {
 			options.rubricFile = requireValue(arg, next);
+			index += 1;
+		} else if (arg === "--schema") {
+			options.schemaFile = requireValue(arg, next);
 			index += 1;
 		} else if (arg === "--sample-per-month") {
 			options.samplePerMonth = parsePositiveInteger(requireValue(arg, next), arg);
@@ -475,12 +477,12 @@ const normalizeScore = (value, fieldName) => {
 	return score;
 };
 
-const normalizeAnalysis = (rawAnalysis) => {
-	const problemTags = normalizeTags(rawAnalysis.problem_tags, PROBLEM_TAGS, "problem_tags");
-	const techniqueTags = normalizeTags(rawAnalysis.technique_tags, TECHNIQUE_TAGS, "technique_tags");
+const normalizeAnalysis = (rawAnalysis, schema) => {
+	const problemTags = normalizeTags(rawAnalysis.problem_tags, buildTagSet(schema, "problem_tags"), "problem_tags");
+	const techniqueTags = normalizeTags(rawAnalysis.technique_tags, buildTagSet(schema, "technique_tags"), "technique_tags");
 	const artifactType = normalizeLabel(rawAnalysis.artifact_type);
 
-	if (!ARTIFACT_TYPES.has(artifactType)) {
+	if (!buildTagSet(schema, "artifact_type").has(artifactType)) {
 		throw new Error(`artifact_type is invalid: ${artifactType}`);
 	}
 
@@ -523,7 +525,9 @@ const main = async () => {
 		throw new Error(`Missing API key. Set ${apiKeyEnv} or pass --api-key-env.`);
 	}
 
-	const rubric = await fs.readFile(options.rubricFile, "utf8");
+	const rubricTemplate = await fs.readFile(options.rubricFile, "utf8");
+	const schema = await loadSchema(options.schemaFile);
+	const rubric = fillRubricTemplate(rubricTemplate, schema);
 
 	if (options.dryRun) {
 		console.log(`dry run: analyzing ${selectedFileNames.length} files via ${provider} (${options.model}) — no files will be written\n`);
@@ -550,7 +554,7 @@ const main = async () => {
 				fileName,
 				markdown,
 			});
-			const analysis = normalizeAnalysis(rawAnalysis);
+			const analysis = normalizeAnalysis(rawAnalysis, schema);
 
 			if (options.dryRun) {
 				console.log(formatAnalysisForDisplay(filePath, analysis));
@@ -606,7 +610,8 @@ const printHelp = () => {
 
 Options:
   --tips <dir>                 Tips Markdown directory. Default: tips
-  --rubric <file>              Rubric prompt file. Default: prompts/tip-analysis-rubric.md
+  --rubric <file>              Rubric prompt template file. Default: prompts/tip-analysis-rubric.md
+  --schema <file>              Analysis schema JSON file. Default: prompts/tip-analysis-schema.json
   --sample-per-month <count>   Evenly sample this many files per month. Default: 4
   --months <months>            Comma-separated month filter, e.g. 2025-06,2026-06
   --model <model>              Chat model. Default: AI_MODEL, OPENAI_MODEL, GEMINI_MODEL, or gpt-5.4-mini

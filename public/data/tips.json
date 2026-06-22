@@ -1811,7 +1811,7 @@
 			],
 			"technique_tags": [
 				"context_engineering",
-				"memory_knowledge_base",
+				"knowledge_base",
 				"prompt_structure"
 			],
 			"artifact_type": "workflow",
@@ -2087,7 +2087,7 @@
 				"workflow_reliability"
 			],
 			"technique_tags": [
-				"memory_knowledge_base",
+				"knowledge_base",
 				"context_engineering"
 			],
 			"artifact_type": "tool_tutorial",
@@ -2451,7 +2451,7 @@
 			],
 			"technique_tags": [
 				"interaction_loop",
-				"memory_knowledge_base",
+				"knowledge_base",
 				"prompt_structure"
 			],
 			"artifact_type": "workflow",
@@ -2553,7 +2553,7 @@
 				"role_prompting",
 				"prompt_structure",
 				"interaction_loop",
-				"memory_knowledge_base"
+				"knowledge_base"
 			],
 			"artifact_type": "prompt_template",
 			"agency_level": 2,
@@ -2678,7 +2678,7 @@
 			],
 			"technique_tags": [
 				"context_engineering",
-				"memory_knowledge_base",
+				"knowledge_base",
 				"prompt_structure"
 			],
 			"artifact_type": "workflow",
@@ -3934,7 +3934,7 @@
 			"technique_tags": [
 				"model_routing",
 				"tool_routing",
-				"memory_knowledge_base"
+				"knowledge_base"
 			],
 			"artifact_type": "workflow",
 			"agency_level": 2,
@@ -4037,7 +4037,7 @@
 			"technique_tags": [
 				"interaction_loop",
 				"prompt_structure",
-				"memory_knowledge_base"
+				"knowledge_base"
 			],
 			"artifact_type": "conversation_pattern",
 			"agency_level": 2,
@@ -4144,7 +4144,7 @@
 			],
 			"technique_tags": [
 				"context_engineering",
-				"memory_knowledge_base"
+				"knowledge_base"
 			],
 			"artifact_type": "conceptual_advice",
 			"agency_level": 4,
@@ -4284,7 +4284,7 @@
 			"technique_tags": [
 				"context_engineering",
 				"prompt_structure",
-				"memory_knowledge_base"
+				"knowledge_base"
 			],
 			"artifact_type": "conceptual_advice",
 			"agency_level": 3,
@@ -4338,7 +4338,7 @@
 				"domain_tool_use"
 			],
 			"technique_tags": [
-				"memory_knowledge_base",
+				"knowledge_base",
 				"context_engineering"
 			],
 			"artifact_type": "tool_tutorial",
@@ -4872,7 +4872,7 @@
 				"domain_tool_use"
 			],
 			"technique_tags": [
-				"memory_knowledge_base",
+				"knowledge_base",
 				"context_engineering",
 				"interaction_loop"
 			],
@@ -4928,7 +4928,7 @@
 			"technique_tags": [
 				"interaction_loop",
 				"tool_routing",
-				"memory_knowledge_base",
+				"knowledge_base",
 				"prompt_structure"
 			],
 			"artifact_type": "conversation_pattern",
@@ -5184,7 +5184,7 @@
 				"domain_tool_use"
 			],
 			"technique_tags": [
-				"memory_knowledge_base",
+				"knowledge_base",
 				"interaction_loop",
 				"tool_routing"
 			],
@@ -5293,7 +5293,7 @@
 			],
 			"technique_tags": [
 				"interaction_loop",
-				"memory_knowledge_base",
+				"knowledge_base",
 				"human_review"
 			],
 			"artifact_type": "conceptual_advice",
@@ -5551,7 +5551,7 @@
 			],
 			"technique_tags": [
 				"tool_routing",
-				"memory_knowledge_base"
+				"knowledge_base"
 			],
 			"artifact_type": "tool_tutorial",
 			"agency_level": 4,
@@ -5818,7 +5818,7 @@
 				"domain_tool_use"
 			],
 			"technique_tags": [
-				"memory_knowledge_base",
+				"knowledge_base",
 				"tool_routing",
 				"context_engineering"
 			],
@@ -5988,7 +5988,7 @@
 				"workflow_reliability"
 			],
 			"technique_tags": [
-				"memory_knowledge_base",
+				"knowledge_base",
 				"prompt_structure",
 				"role_prompting"
 			],

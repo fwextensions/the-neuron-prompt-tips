@@ -1,5 +1,5 @@
 import type { Tip } from "../types";
-import { StackedBarChart } from "./StackedBarChart";
+import { TagChart } from "./TagChart.tsx";
 import { ScoreTrendChart } from "./ScoreTrendChart";
 import { DistributionChart } from "./DistributionChart";
 
@@ -14,13 +14,13 @@ export function Overview({ tips }: Props) {
 				<div className="p-[18px] border border-line rounded-[20px] bg-panel-strong">
 					<h3 className="m-0 mb-3.5 text-base font-bold tracking-tight">Problem tags over time</h3>
 					<div className="w-full overflow-x-auto">
-						<StackedBarChart tips={tips} tagField="problem_tags" />
+						<TagChart tips={tips} tagField="problem_tags" />
 					</div>
 				</div>
 				<div className="p-[18px] border border-line rounded-[20px] bg-panel-strong">
 					<h3 className="m-0 mb-3.5 text-base font-bold tracking-tight">Technique tags over time</h3>
 					<div className="w-full overflow-x-auto">
-						<StackedBarChart tips={tips} tagField="technique_tags" />
+						<TagChart tips={tips} tagField="technique_tags" />
 					</div>
 				</div>
 				<div className="p-[18px] border border-line rounded-[20px] bg-panel-strong">

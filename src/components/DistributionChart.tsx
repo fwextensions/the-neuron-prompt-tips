@@ -37,7 +37,7 @@ export function DistributionChart({ tips }: Props) {
 			y: {
 				label: null,
 				tickSize: 0,
-				tickFormat: () => "",
+				domain: data.map((d) => d.label),
 			},
 			color: {
 				domain: data.map((d) => d.tag),
@@ -48,7 +48,6 @@ export function DistributionChart({ tips }: Props) {
 					x: "count",
 					y: "label",
 					fill: "tag",
-					sort: { y: "data", reverse: true },
 					title: (d) => `${d.label}: ${d.count}`,
 				}),
 				Plot.text(data, {

@@ -37,7 +37,7 @@ Use one or more of these exact values:
 - `governance_layer`: adds review, risk classification, receipts, auditability, sandboxing, flags, or human approval.
 - `context_engineering`: improves context through documents, examples, constraints, background, memory, or clarifying questions.
 - `multimodal_context`: uses screenshots, images, audio, video, camera, screen share, sketches, or visual references.
-- `memory_knowledge_base`: uses persistent memory, project knowledge, reusable rules, docs, or skills.
+- `knowledge_base`: uses persistent memory, project knowledge, reusable rules, docs, or skills.
 - `human_review`: specifies what a person should inspect, approve, compare, rewrite, or decide.
 
 ## Artifact types

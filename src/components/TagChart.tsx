@@ -10,18 +10,24 @@ interface Props {
 	tagField: "problem_tags" | "technique_tags";
 }
 
-export function StackedBarChart({ tips, tagField }: Props) {
+export function TagChart({ tips, tagField }: Props) {
 	const { data, allTags, colorDomain, colorRange } = useMemo(() => {
 		const months = [...new Set(tips.map((t) => t.month))].sort();
 		const allTags = [...new Set(tips.flatMap((t) => t[tagField] ?? []))].sort();
 
-		const data: { month: string; tag: string; count: number }[] = [];
+		const monthTotals = new Map<string, number>();
+		for (const month of months) {
+			monthTotals.set(month, tips.filter((t) => t.month === month).length);
+		}
+
+		const data: { month: string; tag: string; count: number; proportion: number }[] = [];
 		for (const month of months) {
 			const tipsInMonth = tips.filter((t) => t.month === month);
+			const total = monthTotals.get(month) ?? 1;
 			for (const tag of allTags) {
 				const count = tipsInMonth.filter((t) => (t[tagField] ?? []).includes(tag)).length;
 				if (count > 0) {
-					data.push({ month, tag, count });
+					data.push({ month, tag, count, proportion: count / total });
 				}
 			}
 		}
@@ -40,31 +46,44 @@ export function StackedBarChart({ tips, tagField }: Props) {
 
 	const options: PlotOptions = {
 		width: 680,
-		marginLeft: 50,
+		padding: 0,
+		grid: true,
+		marginTop: 45,
+		marginLeft: 120,
 		marginBottom: 45,
+		style: "font-size: 12",
 		x: {
 			type: "band",
+			axis: "top",
 			tickRotate: -40,
 			tickSize: 0,
 			label: null,
+			grid: false,
 		},
 		y: {
-			label: "Tips",
+			label: null,
 			tickSize: 0,
+			grid: false,
 		},
 		color: {
 			domain: colorDomain,
 			range: colorRange,
-			legend: true,
+			legend: false,
+		},
+		opacity: {
+			domain: [0, 1],
+			range: [0.08, 1],
 		},
 		marks: [
-			Plot.barY(data, {
+			Plot.cell(data, {
 				x: "month",
-				y: "count",
+				y: "tag",
 				fill: "tag",
-				title: (d) => `${formatTagLabel(d.tag)} — ${d.month}: ${d.count}`,
+				fillOpacity: "proportion",
+				inset: 1.5,
+				title: (d) =>
+					`${d.month}: ${formatTagLabel(d.tag)}: ${d.count} (${Math.round(d.proportion * 100)}%)`,
 			}),
-			Plot.ruleY([0]),
 		],
 	};
 

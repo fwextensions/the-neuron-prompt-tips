@@ -79,7 +79,7 @@ const TECHNIQUE_TAGS = new Set([
 	"governance_layer",
 	"context_engineering",
 	"multimodal_context",
-	"memory_knowledge_base",
+	"knowledge_base",
 	"human_review",
 ]);
 const ARTIFACT_TYPES = new Set([

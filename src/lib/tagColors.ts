@@ -21,7 +21,7 @@ const TAG_COLORS: Record<string, string> = {
 	governance_layer: "#b33a3a",
 	context_engineering: "#2a7a3a",
 	multimodal_context: "#c46a8f",
-	memory_knowledge_base: "#3a5a8f",
+	knowledge_base: "#3a5a8f",
 	human_review: "#8f5a2a",
 };
 

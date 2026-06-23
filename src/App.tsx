@@ -1,9 +1,30 @@
 import { useEffect, useMemo, useState } from "react";
-import type { TipsData } from "./types";
+import type { Tip, TipsData } from "./types";
 import { Hero } from "./components/Hero";
 import { Overview } from "./components/Overview";
 import { MonthPanel } from "./components/MonthPanel";
 import { TipsPanel } from "./components/TipsPanel";
+import { formatTagLabel } from "./lib/tagColors";
+
+const tipHasTag = (tip: Tip, tag: string): boolean => {
+	const fields = [
+		tip.problem_tags,
+		tip.technique_tags,
+		tip.custom_tags,
+		tip.context_strategy,
+		tip.tool_model_specificity,
+		tip.domains,
+	];
+	for (const field of fields) {
+		if (Array.isArray(field) && field.includes(tag)) {
+			return true;
+		}
+	}
+	if (tip.artifact_type === tag) {
+		return true;
+	}
+	return false;
+};
 
 export default function App() {
 	const [data, setData] = useState<TipsData | null>(null);
@@ -11,7 +32,10 @@ export default function App() {
 
 	const [selectedMonth, setSelectedMonth] = useState<string>("");
 	const [query, setQuery] = useState("");
+	const [debouncedQuery, setDebouncedQuery] = useState("");
 	const [tab, setTab] = useState<"tips" | "trends">("tips");
+	const [searchAllMonths, setSearchAllMonths] = useState(false);
+	const [activeTag, setActiveTag] = useState<string | null>(null);
 
 	useEffect(() => {
 		fetch("./data/tips.json")
@@ -31,6 +55,11 @@ export default function App() {
 			.catch((err) => setError(err.message));
 	}, []);
 
+	useEffect(() => {
+		const timer = setTimeout(() => setDebouncedQuery(query), 500);
+		return () => clearTimeout(timer);
+	}, [query]);
+
 	const analyzedTips = useMemo(
 		() => (data?.tips ?? []).filter((tip) => tip.problem_tags),
 		[data],
@@ -41,24 +70,40 @@ export default function App() {
 		[data, selectedMonth],
 	);
 
+	const isAllMonths = searchAllMonths || activeTag !== null;
+
 	const visibleTips = useMemo(() => {
 		if (!data) {
 			return [];
 		}
-		const q = query.trim().toLowerCase();
+		const q = debouncedQuery.trim().toLowerCase();
 		return data.tips
-			.filter((tip) => tip.month === selectedMonth)
+			.filter((tip) => (isAllMonths ? true : tip.month === selectedMonth))
+			.filter((tip) => (activeTag ? tipHasTag(tip, activeTag) : true))
 			.filter((tip) => {
 				if (!q) {
 					return true;
 				}
 				return `${tip.date} ${tip.title} ${tip.markdown}`.toLowerCase().includes(q);
-			});
-	}, [data, selectedMonth, query]);
+			})
+			.sort((a, b) => b.date.localeCompare(a.date));
+	}, [data, selectedMonth, debouncedQuery, isAllMonths, activeTag]);
 
 	const handleSelectMonth = (month: string) => {
 		setSelectedMonth(month);
+		setSearchAllMonths(false);
+		setActiveTag(null);
 		window.history.replaceState(undefined, "", `#${month}`);
+	};
+
+	const handleTagClick = (tag: string) => {
+		setActiveTag((prev) => (prev === tag ? null : tag));
+		setTab("tips");
+		window.scrollTo({ top: 0, behavior: "smooth" });
+	};
+
+	const handleClearTag = () => {
+		setActiveTag(null);
 	};
 
 	useEffect(() => {
@@ -66,6 +111,8 @@ export default function App() {
 			const hashMonth = window.location.hash.replace(/^#/, "");
 			if (data?.months.some((m) => m.month === hashMonth)) {
 				setSelectedMonth(hashMonth);
+				setSearchAllMonths(false);
+				setActiveTag(null);
 			}
 		};
 		window.addEventListener("hashchange", onHashChange);
@@ -92,6 +139,13 @@ export default function App() {
 		);
 	}
 
+	const panelTitle = activeTag
+		? `Tagged: ${formatTagLabel(activeTag)}`
+		: isAllMonths
+			? "All months"
+			: selectedMonthData.label;
+	const panelSubtitle = `${visibleTips.length} tip${visibleTips.length === 1 ? "" : "s"}`;
+
 	return (
 		<div className="w-[min(1440px,calc(100%-32px))] mx-auto py-8">
 			<Hero
@@ -99,43 +153,81 @@ export default function App() {
 				monthCount={data.months.length}
 				analyzedCount={analyzedTips.length}
 			/>
-			<div className="flex gap-2 mt-6 mb-2">
-				<button
-					type="button"
-					onClick={() => setTab("tips")}
-					className={`px-5 py-2 rounded-full text-sm font-bold border border-line shadow-lg transition-colors ${
-						tab === "tips"
-							? "bg-accent text-white"
-							: "bg-panel/85 backdrop-blur-xl text-muted hover:text-ink"
-					}`}
-				>
-					Tips
-				</button>
-				<button
-					type="button"
-					onClick={() => setTab("trends")}
-					className={`px-5 py-2 rounded-full text-sm font-bold border border-line shadow-lg transition-colors ${
-						tab === "trends"
-							? "bg-accent text-white"
-							: "bg-panel/85 backdrop-blur-xl text-muted hover:text-ink"
-					}`}
-				>
-					Trends
-				</button>
+			<div className="flex flex-col sm:flex-row sm:items-center gap-3 mt-6 mb-2">
+				<div className="flex gap-2">
+					<button
+						type="button"
+						onClick={() => setTab("tips")}
+						className={`px-5 py-2 rounded-full text-sm font-bold border border-line shadow-lg transition-colors ${
+							tab === "tips"
+								? "bg-accent text-white"
+								: "bg-panel/85 backdrop-blur-xl text-muted hover:text-ink"
+						}`}
+					>
+						Tips
+					</button>
+					<button
+						type="button"
+						onClick={() => setTab("trends")}
+						className={`px-5 py-2 rounded-full text-sm font-bold border border-line shadow-lg transition-colors ${
+							tab === "trends"
+								? "bg-accent text-white"
+								: "bg-panel/85 backdrop-blur-xl text-muted hover:text-ink"
+						}`}
+					>
+						Trends
+					</button>
+				</div>
+				{tab === "tips" && (
+					<div className="flex flex-1 items-center gap-3 min-w-0">
+						<input
+							type="search"
+							placeholder="Search tips…"
+							value={query}
+							onChange={(e) => setQuery(e.target.value)}
+							className="flex-1 min-w-0 border border-line rounded-full bg-panel-strong text-ink px-4 py-2 text-sm outline-none focus:border-accent focus:shadow-[0_0_0_3px_rgba(217,109,46,0.14)]"
+						/>
+						<button
+							type="button"
+							onClick={() => setSearchAllMonths((v) => !v)}
+							className={`shrink-0 px-4 py-2 rounded-full text-sm font-bold border border-line transition-colors ${
+								searchAllMonths
+									? "bg-accent text-white"
+									: "bg-panel/85 backdrop-blur-xl text-muted hover:text-ink"
+							}`}
+						>
+							All months
+						</button>
+						{activeTag && (
+							<button
+								type="button"
+								onClick={handleClearTag}
+								className="shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-full text-sm font-bold bg-[#fff4e8] text-accent-dark border border-accent/30"
+							>
+								{formatTagLabel(activeTag)}
+								<span className="text-base leading-none">×</span>
+							</button>
+						)}
+					</div>
+				)}
 			</div>
 			{tab === "trends" && analyzedTips.length > 0 && <Overview tips={analyzedTips} />}
 			{tab === "tips" && (
-				<main className="grid grid-cols-1 lg:grid-cols-[320px_minmax(0,1fr)] gap-6 mt-6">
-					<MonthPanel
-						months={data.months}
-						selectedMonth={selectedMonth}
-						onSelect={handleSelectMonth}
-					/>
+				<main className={`grid grid-cols-1 gap-6 mt-6 ${isAllMonths ? "" : "lg:grid-cols-[320px_minmax(0,1fr)]"}`}>
+					{!isAllMonths && (
+						<MonthPanel
+							months={data.months}
+							selectedMonth={selectedMonth}
+							onSelect={handleSelectMonth}
+						/>
+					)}
 					<TipsPanel
-						month={selectedMonthData}
+						title={panelTitle}
+						subtitle={panelSubtitle}
 						tips={visibleTips}
-						query={query}
-						onQueryChange={setQuery}
+						showMonth={isAllMonths}
+						onTagClick={handleTagClick}
+						activeTag={activeTag}
 					/>
 				</main>
 			)}

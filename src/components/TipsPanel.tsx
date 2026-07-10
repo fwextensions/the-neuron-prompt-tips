@@ -6,12 +6,11 @@ interface Props {
 	title: string;
 	subtitle: string;
 	tips: Tip[];
-	showMonth?: boolean;
 	onTagClick?: (tag: string) => void;
 	activeTag?: string | null;
 }
 
-export const TipsPanel = memo(function TipsPanel({ title, subtitle, tips, showMonth, onTagClick, activeTag }: Props) {
+export const TipsPanel = memo(function TipsPanel({ title, subtitle, tips, onTagClick, activeTag }: Props) {
 	return (
 		<section aria-live="polite" className="min-w-0 p-6 border border-line rounded-[28px] bg-panel/85 backdrop-blur-xl shadow-lg">
 			<div className="sticky top-0 z-5 -m-6 p-6 mb-5 border-b border-line rounded-[28px_28px_0_0] bg-panel/90 backdrop-blur-xl">
@@ -34,7 +33,6 @@ export const TipsPanel = memo(function TipsPanel({ title, subtitle, tips, showMo
 						<TipCard
 							key={tip.id}
 							tip={tip}
-							showMonth={showMonth}
 							onTagClick={onTagClick}
 							activeTag={activeTag}
 						/>

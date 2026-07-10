@@ -62,8 +62,10 @@ self.addEventListener("message", async (event: MessageEvent<SearchMessage>) => {
 		const { embeddings } = await model(inputs);
 		if (requestId !== latestRequestId) return;
 		const queryVector = embeddings.tolist()[0] as number[];
+		const MIN_SCORE = 0.2;
 		const scores = index.vectors
 			.map(({ id, vector }) => ({ id, score: dotProduct(queryVector, vector) }))
+			.filter(({ score }) => score >= MIN_SCORE)
 			.sort((first, second) => second.score - first.score)
 			.slice(0, 50);
 

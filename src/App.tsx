@@ -299,7 +299,6 @@ export default function App() {
 						title={panelTitle}
 						subtitle={panelSubtitle}
 						tips={visibleTips}
-						showMonth={isAllMonths}
 						onTagClick={handleTagClick}
 						activeTag={activeTag}
 					/>

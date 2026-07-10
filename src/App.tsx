@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Tip, TipsData } from "./types";
 import { Hero } from "./components/Hero";
 import { Overview } from "./components/Overview";
@@ -36,6 +36,11 @@ export default function App() {
 	const [tab, setTab] = useState<"tips" | "trends">("tips");
 	const [searchAllMonths, setSearchAllMonths] = useState(false);
 	const [activeTag, setActiveTag] = useState<string | null>(null);
+	const [semanticScores, setSemanticScores] = useState<Map<string, number> | null>(null);
+	const [semanticSearchStatus, setSemanticSearchStatus] = useState<"idle" | "loading" | "ready" | "error">("idle");
+	const semanticWorkerRef = useRef<Worker | null>(null);
+	const semanticIndexRef = useRef<{ vectors: Array<{ id: string; vector: number[] }> } | null>(null);
+	const semanticRequestIdRef = useRef(0);
 
 	useEffect(() => {
 		fetch("./data/tips.json")
@@ -60,6 +65,60 @@ export default function App() {
 		return () => clearTimeout(timer);
 	}, [query]);
 
+	useEffect(() => {
+		const trimmedQuery = debouncedQuery.trim();
+
+		if (!trimmedQuery) {
+			setSemanticScores(null);
+			setSemanticSearchStatus("idle");
+			return;
+		}
+
+		const requestId = semanticRequestIdRef.current + 1;
+		semanticRequestIdRef.current = requestId;
+		setSemanticSearchStatus("loading");
+
+		const loadSemanticSearch = async () => {
+			if (!semanticIndexRef.current) {
+				const response = await fetch("./data/tip-embeddings.json");
+				if (!response.ok) {
+					throw new Error(`Failed to load semantic index: ${response.status}`);
+				}
+				semanticIndexRef.current = await response.json();
+			}
+
+			if (!semanticWorkerRef.current) {
+				semanticWorkerRef.current = new Worker(
+					new URL("./lib/semanticSearch.worker.ts", import.meta.url),
+					{ type: "module" },
+				);
+			}
+
+			const worker = semanticWorkerRef.current;
+			worker.onmessage = (event: MessageEvent<{ type: string; requestId?: number; scores?: Array<{ id: string; score: number }> }>) => {
+				if (event.data.requestId !== undefined && event.data.requestId !== requestId) return;
+				if (requestId !== semanticRequestIdRef.current) return;
+				if (event.data.type === "loading") {
+					setSemanticSearchStatus("loading");
+					return;
+				}
+				if (event.data.type === "results") {
+					setSemanticScores(new Map(event.data.scores?.map(({ id, score }) => [id, score])));
+					setSemanticSearchStatus("ready");
+					return;
+				}
+				setSemanticSearchStatus("error");
+			};
+			worker.postMessage({ type: "search", requestId, query: trimmedQuery, index: semanticIndexRef.current });
+		};
+
+		loadSemanticSearch().catch(() => {
+			if (requestId === semanticRequestIdRef.current) setSemanticSearchStatus("error");
+		});
+	}, [debouncedQuery]);
+
+	useEffect(() => () => semanticWorkerRef.current?.terminate(), []);
+
 	const analyzedTips = useMemo(
 		() => (data?.tips ?? []).filter((tip) => tip.problem_tags),
 		[data],
@@ -70,24 +129,32 @@ export default function App() {
 		[data, selectedMonth],
 	);
 
-	const isAllMonths = searchAllMonths || activeTag !== null;
+	const isAllMonths = searchAllMonths || activeTag !== null || semanticScores !== null || semanticSearchStatus === "error";
 
 	const visibleTips = useMemo(() => {
-		if (!data) {
-			return [];
-		}
+		if (!data) return [];
 		const q = debouncedQuery.trim().toLowerCase();
+		const getTextScore = (tip: Tip) => {
+			if (!q) return 0;
+			const searchableText = [tip.date, tip.title, tip.summary, tip.markdown, tip.problem_tags?.join(" "), tip.technique_tags?.join(" "), tip.domains?.join(" "), tip.custom_tags?.join(" ")]
+				.filter(Boolean)
+				.join(" ")
+				.toLowerCase();
+			return searchableText.includes(q) ? 0.15 : 0;
+		};
 		return data.tips
 			.filter((tip) => (isAllMonths ? true : tip.month === selectedMonth))
 			.filter((tip) => (activeTag ? tipHasTag(tip, activeTag) : true))
-			.filter((tip) => {
-				if (!q) {
-					return true;
+			.filter((tip) => !q || !semanticScores || semanticScores.has(tip.id) || getTextScore(tip) > 0)
+			.sort((first, second) => {
+				if (q && semanticScores) {
+					const firstScore = (semanticScores.get(first.id) ?? 0) + getTextScore(first);
+					const secondScore = (semanticScores.get(second.id) ?? 0) + getTextScore(second);
+					return secondScore - firstScore;
 				}
-				return `${tip.date} ${tip.title} ${tip.markdown}`.toLowerCase().includes(q);
-			})
-			.sort((a, b) => b.date.localeCompare(a.date));
-	}, [data, selectedMonth, debouncedQuery, isAllMonths, activeTag]);
+				return second.date.localeCompare(first.date);
+			});
+	}, [data, selectedMonth, debouncedQuery, isAllMonths, activeTag, semanticScores]);
 
 	const handleSelectMonth = (month: string) => {
 		setSelectedMonth(month);
@@ -96,11 +163,11 @@ export default function App() {
 		window.history.replaceState(undefined, "", `#${month}`);
 	};
 
-	const handleTagClick = (tag: string) => {
+	const handleTagClick = useCallback((tag: string) => {
 		setActiveTag((prev) => (prev === tag ? null : tag));
 		setTab("tips");
 		window.scrollTo({ top: 0, behavior: "smooth" });
-	};
+	}, []);
 
 	const handleClearTag = () => {
 		setActiveTag(null);
@@ -182,11 +249,18 @@ export default function App() {
 					<div className="flex flex-1 items-center gap-3 min-w-0">
 						<input
 							type="search"
-							placeholder="Search tips…"
+							placeholder="Search by topic or describe a problem…"
 							value={query}
 							onChange={(e) => setQuery(e.target.value)}
 							className="flex-1 min-w-0 border border-line rounded-full bg-panel-strong text-ink px-4 py-2 text-sm outline-none focus:border-accent focus:shadow-[0_0_0_3px_rgba(217,109,46,0.14)]"
 						/>
+						{query.trim() && (
+							<span className="shrink-0 text-xs font-bold text-muted" role="status">
+								{semanticSearchStatus === "loading" && "Preparing semantic search…"}
+								{semanticSearchStatus === "ready" && "Semantic search"}
+								{semanticSearchStatus === "error" && "Text search only"}
+							</span>
+						)}
 						<button
 							type="button"
 							onClick={() => setSearchAllMonths((v) => !v)}

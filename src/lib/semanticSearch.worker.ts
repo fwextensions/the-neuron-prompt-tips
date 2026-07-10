@@ -1,0 +1,78 @@
+import { AutoModel, AutoTokenizer, Tensor } from "@huggingface/transformers";
+
+const MODEL_ID = "minishlab/potion-base-8M";
+
+interface SemanticIndex {
+	vectors: Array<{
+		id: string;
+		vector: number[];
+	}>;
+}
+
+interface SearchMessage {
+	type: "search";
+	requestId: number;
+	query: string;
+	index: SemanticIndex;
+}
+
+const dotProduct = (first: number[], second: number[]) => first.reduce(
+	(total, value, index) => total + value * (second[index] ?? 0),
+	0,
+);
+
+const createModelInputs = async (tokenizer: Awaited<ReturnType<typeof AutoTokenizer.from_pretrained>>, texts: string[]) => {
+	const { input_ids } = await tokenizer(texts, {
+		add_special_tokens: false,
+		return_tensor: false,
+	});
+	const offsets = [0];
+	const flattenedInputIds: number[] = [];
+
+	for (const inputId of input_ids as number[][]) {
+		flattenedInputIds.push(...inputId);
+		offsets.push(flattenedInputIds.length);
+	}
+
+	return {
+		input_ids: new Tensor("int64", flattenedInputIds, [flattenedInputIds.length]),
+		offsets: new Tensor("int64", offsets.slice(0, -1), [offsets.length - 1]),
+	};
+};
+
+let latestRequestId = 0;
+
+const modelPromise = Promise.all([
+	AutoTokenizer.from_pretrained(MODEL_ID),
+	AutoModel.from_pretrained(MODEL_ID, {
+		config: { model_type: "bert" } as never,
+		dtype: "fp32",
+	}),
+]);
+
+self.addEventListener("message", async (event: MessageEvent<SearchMessage>) => {
+	const { requestId, query, index } = event.data;
+	latestRequestId = requestId;
+
+	try {
+		self.postMessage({ type: "loading" });
+		const [tokenizer, model] = await modelPromise;
+		if (requestId !== latestRequestId) return;
+		const inputs = await createModelInputs(tokenizer, [query]);
+		const { embeddings } = await model(inputs);
+		if (requestId !== latestRequestId) return;
+		const queryVector = embeddings.tolist()[0] as number[];
+		const scores = index.vectors
+			.map(({ id, vector }) => ({ id, score: dotProduct(queryVector, vector) }))
+			.sort((first, second) => second.score - first.score)
+			.slice(0, 50);
+
+		self.postMessage({ type: "results", requestId, scores });
+	} catch (error) {
+		self.postMessage({
+			type: "error",
+			requestId,
+			message: error instanceof Error ? error.message : "Semantic search could not be initialized.",
+		});
+	}
+});

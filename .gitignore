@@ -5,4 +5,7 @@ tips-2026-sample
 .idea
 .env
 dist/
+docs/
+public/ort/
+tmp/
 *.tsbuildinfo

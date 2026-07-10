@@ -94,6 +94,10 @@ export default function App() {
 				);
 			}
 
+			// Absolute URL of the onnxruntime-web runtime dir served from public/ort/.
+			// document.baseURI keeps this correct under a GitHub Pages project subpath.
+			const wasmDir = new URL(`${import.meta.env.BASE_URL}ort/`, document.baseURI).href;
+
 			const worker = semanticWorkerRef.current;
 			worker.onmessage = (event: MessageEvent<{ type: string; requestId?: number; scores?: Array<{ id: string; score: number }> }>) => {
 				if (event.data.requestId !== undefined && event.data.requestId !== requestId) return;
@@ -109,7 +113,7 @@ export default function App() {
 				}
 				setSemanticSearchStatus("error");
 			};
-			worker.postMessage({ type: "search", requestId, query: trimmedQuery, index: semanticIndexRef.current });
+			worker.postMessage({ type: "search", requestId, query: trimmedQuery, index: semanticIndexRef.current, wasmDir });
 		};
 
 		loadSemanticSearch().catch(() => {

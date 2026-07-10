@@ -1,4 +1,4 @@
-import { AutoModel, AutoTokenizer, Tensor } from "@huggingface/transformers";
+import { AutoModel, AutoTokenizer, Tensor, env } from "@huggingface/transformers";
 
 const MODEL_ID = "minishlab/potion-base-8M";
 
@@ -14,6 +14,11 @@ interface SearchMessage {
 	requestId: number;
 	query: string;
 	index: SemanticIndex;
+	// Absolute URL of the directory holding the onnxruntime-web runtime files
+	// (ort-wasm-simd-threaded.asyncify.{mjs,wasm}). Computed on the main thread
+	// so it stays correct in dev, in the built site, and under a GitHub Pages
+	// subpath. Must be applied before the model loads.
+	wasmDir: string;
 }
 
 const dotProduct = (first: number[], second: number[]) => first.reduce(
@@ -42,20 +47,31 @@ const createModelInputs = async (tokenizer: Awaited<ReturnType<typeof AutoTokeni
 
 let latestRequestId = 0;
 
-const modelPromise = Promise.all([
-	AutoTokenizer.from_pretrained(MODEL_ID),
-	AutoModel.from_pretrained(MODEL_ID, {
-		config: { model_type: "bert" } as never,
-		dtype: "fp32",
-	}),
-]);
+// Loading the model eagerly would initialize the onnx wasm backend before we
+// know where its runtime files are served from, so defer it until the first
+// search message tells us the wasm directory.
+let modelPromise: ReturnType<typeof loadModel> | null = null;
+
+const loadModel = (wasmDir: string) => {
+	if (env.backends?.onnx?.wasm) {
+		env.backends.onnx.wasm.wasmPaths = wasmDir;
+	}
+	return Promise.all([
+		AutoTokenizer.from_pretrained(MODEL_ID),
+		AutoModel.from_pretrained(MODEL_ID, {
+			config: { model_type: "bert" } as never,
+			dtype: "fp32",
+		}),
+	]);
+};
 
 self.addEventListener("message", async (event: MessageEvent<SearchMessage>) => {
-	const { requestId, query, index } = event.data;
+	const { requestId, query, index, wasmDir } = event.data;
 	latestRequestId = requestId;
 
 	try {
 		self.postMessage({ type: "loading" });
+		if (!modelPromise) modelPromise = loadModel(wasmDir);
 		const [tokenizer, model] = await modelPromise;
 		if (requestId !== latestRequestId) return;
 		const inputs = await createModelInputs(tokenizer, [query]);
